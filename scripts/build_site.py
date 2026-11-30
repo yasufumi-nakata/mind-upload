@@ -14,6 +14,9 @@ spec = importlib.util.spec_from_file_location('site_content', ROOT / 'content/si
 content = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(content)
 PAGES = content.PAGES
+PATHS = runpy.run_path(str(ROOT / 'content/paths.py'))
+page_url = PATHS['page_url']
+page_file = PATHS['page_file']
 REFS = json.loads((ROOT / 'content/references.json').read_text())
 LITERATURE = runpy.run_path(str(ROOT / 'content/literature_index.py'))
 reference_errors = LITERATURE['validate_references'](REFS)
@@ -33,6 +36,7 @@ H = html.escape
 NAV = [('science', '科学', 'Science'), ('progress', '到達点', 'Evidence'),
        ('carboncopies', 'Carboncopies', 'Carboncopies'), ('validation', '検証', 'Validation'),
        ('future', '戦略と展望', 'Strategy'), ('action', '研究を始める', 'Research'),
+       ('projects/index', 'プロジェクト', 'Projects'),
        ('history', '歴史・2050', 'History & 2050'), ('resources', '文献', 'Library')]
 
 DIAGRAMS = {
@@ -350,9 +354,10 @@ def expand_body(body,lang):
 
 def build_page(key,p,lang):
     prefix='/ja/' if lang=='ja' else '/'
-    path=prefix if key=='index' else prefix+key+'.html'
-    enpath='/' if key=='index' else '/'+key+'.html'
-    japath='/ja/' if key=='index' else '/ja/'+key+'.html'
+    path=page_url(key,lang)
+    enpath=page_url(key,'en')
+    japath=page_url(key,'ja')
+    is_project=key.startswith('projects/')
     title=p['title'][lang];desc=p['lead'][lang]
     terms_seen = set()
     lead = annotate_terms(H(desc), lang, terms_seen)
@@ -368,10 +373,10 @@ def build_page(key,p,lang):
         if section['id'] != 'citation-rights':
             body=annotate_terms(body,lang,terms_seen)
         sections.append(f'<section id="{section["id"]}"><h2>{H(section["title"][lang])}</h2>{body}</section>')
-    refs='<section id="references"><h2>'+('参考文献' if lang=='ja' else 'References')+'</h2><ol class="refs">'+''.join(f'<li id="ref-{k}">{citation_record(REFS[k],lang)}</li>' for k in used)+'</ol></section>'
-    nav=''.join(f'<a href="{prefix+k}.html"'+(' aria-current="page"' if k==key else '')+f'>{ja if lang=="ja" else en}</a>' for k,ja,en in NAV)
+    refs=('<section id="references"><h2>'+('参考文献' if lang=='ja' else 'References')+'</h2><ol class="refs">'+''.join(f'<li id="ref-{k}">{citation_record(REFS[k],lang)}</li>' for k in used)+'</ol></section>') if used else ''
+    nav=''.join(f'<a href="{page_url(k,lang)}"'+(' aria-current="page"' if k==key or (is_project and k=='projects/index') else '')+f'>{ja if lang=="ja" else en}</a>' for k,ja,en in NAV)
     toc='<nav class="toc" aria-label="'+('目次' if lang=='ja' else 'On this page')+'"><span class="tag">'+('このページの内容' if lang=='ja' else 'On this page')+'</span><ol>'+''.join(f'<li><a href="#{s["id"]}">{H(s["title"][lang])}</a></li>' for s in p['sections'])+'</ol></nav>'
-    if key == 'index':
+    if key == 'index' or p.get('project_index'):
         toc = ''
     elif key == 'history':
         jump = [('distance', '実現までの距離', 'Distance to the goal'), ('dashboard', '6領域の進捗', 'Six-domain status'), ('roadmap2050', '2050年への道筋', 'Path to 2050'), ('target', '完成の条件', 'Success criteria'), ('timeline', '技術の歴史', 'Technical history')]
@@ -379,6 +384,20 @@ def build_page(key,p,lang):
     schema={'@context':'https://schema.org','@type':'WebSite' if key=='index' else 'Article','name':SITE_TITLE if key=='index' else title,'headline':title,'description':desc,'url':BASE+path,'inLanguage':lang,'dateModified':DATE,'author':{'@type':'Person','name':'yasufumi-nakata','url':'https://github.com/yasufumi-nakata'},'isPartOf':{'@type':'WebSite','name':SITE_TITLE,'url':BASE+'/'},'citation':[REFS[k]['url'] for k in used if REFS[k].get('url')]}
     other='/ja/' if lang=='en' else '/'
     badge=('研究ガイド · ' + EDITION['EDITION_JA']) if lang=='ja' else ('Research guide · ' + EDITION['EDITION_EN'])
+    project_assets = f'<link rel="stylesheet" href="/assets/projects.css?v={ASSET_VERSION}"><script src="/assets/projects.js?v={ASSET_VERSION}" defer></script>' if is_project else ''
+    breadcrumb = project_heading = ''
+    if is_project:
+        badge = '研究開発プロジェクト' if lang == 'ja' else 'Research & development projects'
+    if p.get('project'):
+        project_text = p['project'][lang]
+        badge = H(project_text['status'])
+        label = 'プロジェクト一覧' if lang == 'ja' else 'All projects'
+        breadcrumb = f'<nav class="project-breadcrumb" aria-label="{"パンくず" if lang == "ja" else "Breadcrumb"}"><a href="{prefix}projects/">{label}</a><span aria-hidden="true">/</span><span>{H(title)}</span></nav>'
+        if project_text['subtitle'] != title:
+            project_heading += f'<p class="project-subtitle">{H(project_text["subtitle"])}</p>'
+        project_heading += f'<p class="project-tagline">{H(project_text["tagline"])}</p>'
+    meta_description = ('目的・現在の取り組み・研究範囲を紹介' if lang == 'ja' else 'Purpose, current work, and research scope') if is_project else ('研究論文・技術報告・公式情報を区別して解説' if lang == 'ja' else 'Research, technical reviews and official statements distinguished')
+    intro = p.get('intro', {}).get(lang, '')
     footer='yasufumi-nakataによる個人サイトです。Carboncopies Foundationの公開資料を引用し、実証研究・理論・公開計画を区別して紹介しています。同財団の公式サイトではありません。' if lang=='ja' else 'A personal site by yasufumi-nakata, citing public materials from the Carboncopies Foundation. Experiments, theory and published plans are distinguished. This is not an official Foundation website.'
     footer_links=f'<a href="{prefix}resources.html#repository">'+('作成者・ソース' if lang=='ja' else 'Author &amp; source')+f'</a> · <a href="{prefix}resources.html#citation-rights">'+('引用・利用条件' if lang=='ja' else 'Citation &amp; reuse')+'</a> · <a href="/CITATION.cff">CITATION.cff</a>'
     out=f'''<!doctype html>
@@ -386,13 +405,13 @@ def build_page(key,p,lang):
 <title>{H(title)} | Mind Uploading</title><meta name="description" content="{H(desc,quote=True)}">
 <link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+enpath}"><link rel="alternate" hreflang="ja" href="{BASE+japath}"><link rel="alternate" hreflang="x-default" href="{BASE+enpath}">
 <meta property="og:title" content="{H(title,quote=True)}"><meta property="og:description" content="{H(desc,quote=True)}"><meta property="og:type" content="{'website' if key=='index' else 'article'}"><meta property="og:url" content="{BASE+path}"><meta property="og:locale" content="{'ja_JP' if lang=='ja' else 'en_US'}"><meta property="og:image" content="{BASE}/assets/og-image.png?v={ASSET_VERSION}"><meta property="og:image:alt" content="{H(SITE_TITLE,quote=True)}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a0d14">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/assets/research.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/assets/routes.css?v={ASSET_VERSION}"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script><script src="/assets/site.js?v={ASSET_VERSION}" defer></script><script src="/assets/research.js?v={ASSET_VERSION}" defer></script></head>
-<body id="top" data-page="{key}"><a class="skip-link" href="#main">{'本文へ移動' if lang=='ja' else 'Skip to content'}</a><div id="progress"></div>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/assets/research.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/assets/routes.css?v={ASSET_VERSION}">{project_assets}<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script><script src="/assets/site.js?v={ASSET_VERSION}" defer></script><script src="/assets/research.js?v={ASSET_VERSION}" defer></script></head>
+<body id="top" data-page="{key}"{' class="project-page"' if is_project else ''}><a class="skip-link" href="#main">{'本文へ移動' if lang=='ja' else 'Skip to content'}</a><div id="progress"></div>
 <header class="site-header"><div class="nav-inner"><a class="brand" href="{prefix}"><span class="dot"></span>Mind Uploading</a><nav class="primary-nav" aria-label="{'主要ページ' if lang=='ja' else 'Main pages'}">{nav}</nav><div class="lang-switch" role="group" aria-label="Language / 言語"><a href="{enpath}" hreflang="en" {'aria-current="true"' if lang=='en' else ''}>EN</a><a href="{japath}" hreflang="ja" lang="ja" {'aria-current="true"' if lang=='ja' else ''}>日本語</a></div><button class="nav-toggle" aria-label="{'メニュー' if lang=='ja' else 'Menu'}" aria-expanded="false">☰</button></div></header>
-<main id="main"><section class="ch-hero"><span class="badge">{badge}</span><h1>{H(title)}</h1><p class="lead">{lead}</p><div class="ch-meta"><span>{'更新日' if lang=='ja' else 'Updated'}: {H(EDITION['DATE_JA' if lang=='ja' else 'DATE_EN'])}</span><span>{'研究論文・技術報告・公式情報を区別して解説' if lang=='ja' else 'Research, technical reviews and official statements distinguished'}</span></div>{toc}</section>{''.join(sections)}{refs}</main>
+<main id="main">{breadcrumb}<section class="ch-hero"><span class="badge">{badge}</span><h1>{H(title)}</h1>{project_heading}<p class="lead">{lead}</p><div class="ch-meta"><span>{'更新日' if lang=='ja' else 'Updated'}: {H(EDITION['DATE_JA' if lang=='ja' else 'DATE_EN'])}</span><span>{meta_description}</span></div>{toc}{intro}</section>{''.join(sections)}{refs}</main>
 <footer class="site-footer"><div class="footer-inner"><a class="brand" href="{prefix}">Mind Uploading</a><p>{footer}</p><nav class="footer-nav">{nav}</nav><p class="small">{footer_links}</p><p class="small">{'図版の出典・利用条件は各図の下に記載しています。' if lang=='ja' else 'Figure sources and reuse terms appear in each caption.'} · <a href="#top">{'ページ上部へ' if lang=='ja' else 'Back to top'}</a></p></div></footer></body></html>'''
-    dest=ROOT/('ja' if lang=='ja' else '')/(key+'.html')
-    dest.parent.mkdir(exist_ok=True)
+    dest=ROOT/page_file(key,lang)
+    dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(out)
     return path
 

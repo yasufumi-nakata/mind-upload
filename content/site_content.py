@@ -426,3 +426,442 @@ for section in PAGES['resources']['sections']:
     if section['id'] == 'changes':
         section['body']['ja'] = '<p>2026年11月9日：35件の検索式による横断探索から6資料を採用しました。広域電位計測、海馬の保存後機能、校正の版管理、活動・モデルの共有、身体モデルを研究計画へ接続しました。六つの実験案、機械可読の文献索引、DOI重複検査を追加しました。配点・達成判定は変更していません。</p>' + section['body']['ja']
         section['body']['en'] = '<p>9 November 2026: adopted six sources after a 35-query cross-domain search. Connected distributed voltage imaging, post-preservation hippocampal function, proofreading versioning, data/model exchange and embodiment to six proposed experiments. Added a machine-readable citation index and DOI-duplicate checks. Achievement weights and adjudications are unchanged.</p>' + section['body']['en']
+
+
+# Research and development project descriptions.
+PROJECTS = [{'id': 'unsolved',
+  'group': 'questions',
+  'related': ['theory', 'leanneuro'],
+  'links': [],
+  'ja': {'title': 'Unsolved',
+         'subtitle': '神経科学の未解決問題',
+         'status': '課題整理・文献照合',
+         'tagline': '何が分かれば，問いは前に進むのか．',
+         'summary': '神経科学の未解決問題を整理する問題集です．関連文献と検証課題を結び，解決に向けた研究へつなげます．',
+         'role': '問いと証拠の整理',
+         'question': '神経科学のどこに未解決の問いが残り，どの証拠や検証が理解を前に進めるのでしょうか．問題の名前だけでなく，分かっていること，分かっていないこと，次に確かめることを整理します．',
+         'work': ['神経コード，記憶，学習，構造と機能などに関する問題の整理', '問題と関連文献・根拠・利用可能な研究資料の対応付け', '反証条件や評価の観点を含む，具体的な検証課題の整理'],
+         'relation': 'マインドアップロードに関わる研究課題を探すための入口です．理論研究が個別の問いに対するモデルや論証を検討するのに対し，Unsolvedは問い・証拠・検証方法を探すための索引を整えます．',
+         'boundary': '問題の収録や文献の整理は，その問題を解決したことを意味しません．未解決とする根拠や研究の進展も，継続して見直す対象です．',
+         'next': '範囲を限定した問題について，何を確かめれば一歩前進したと言えるかを明示し，着手しやすい検証課題へ具体化することを検討します．'},
+  'en': {'title': 'Unsolved',
+         'subtitle': 'Open problems in neuroscience',
+         'status': 'Problem mapping & literature review',
+         'tagline': 'What would move a question forward?',
+         'summary': 'We organize a collection of open problems in neuroscience, linking relevant '
+                    'literature to concrete tests and helping turn unresolved questions into work toward '
+                    'solutions.',
+         'role': 'Organizing questions and evidence',
+         'question': 'Where do open questions remain in neuroscience, and what evidence or tests would '
+                     'advance our understanding? We organize what is known, what remains unknown, and what '
+                     'to examine next, alongside the questions themselves.',
+         'work': ['Organizing problems concerning neural coding, memory, learning, and the relationship '
+                  'between structure and function',
+                  'Connecting problems to relevant literature, evidence, and available research resources',
+                  'Defining concrete questions for investigation, including evaluation criteria and '
+                  'conditions that could refute a claim'],
+         'relation': 'This collection offers a starting point for finding research questions relevant to '
+                     'mind uploading. Theoretical Research examines models and arguments for individual '
+                     'questions; Unsolved organizes an index of questions, evidence, and methods for '
+                     'investigating them.',
+         'boundary': 'Including a problem or organizing its literature does not mean the problem has been '
+                     'solved. The evidence for treating it as unresolved, and subsequent research '
+                     'developments, remain subject to review.',
+         'next': 'We are considering how to turn narrowly scoped problems into practical investigations, '
+                 'making clear what finding would count as progress.'}},
+ {'id': 'theory',
+  'group': 'questions',
+  'related': ['unsolved', 'leanneuro'],
+  'links': [],
+  'ja': {'title': '理論研究',
+         'subtitle': 'Theoretical Research',
+         'status': '理論検討',
+         'tagline': '何を仮定すれば，何が言えるのか．',
+         'summary': '観測から分かること，学習・計算の限界，機能の同等性を，明示的な仮定と数理モデルの下で検討します．',
+         'role': '仮定・モデル・論証の検討',
+         'question': '何を再現すれば機能が保存され，どの情報があれば状態を区別できるのでしょうか．マインドアップロードに関する大きな問いを，条件を明示して扱える研究課題に分けます．',
+         'work': ['観測可能性，状態の同定，構造と機能の関係に関する課題の定式化',
+                  '機能の同等性，近似誤差，学習・計算の条件の検討',
+                  '仮説，論証の候補，反例，生物学的に確かめる条件の整理'],
+         'relation': '実装や実験の前提になる「何を測り，何を比較するか」を明確にする基礎研究です．Unsolvedで整理する問いに対して，特定の仮定から導ける結論や限界を検討します．',
+         'boundary': '数理モデル内の結論と，実際の脳についての実証的な主張を区別します．意識や主体の連続性については，仮定と検証可能性を明示しながら検討します．',
+         'next': '仮定を限定して扱える問いを選び，結論だけでなく，反例や実験で判定できる条件も示すことを検討します．'},
+  'en': {'title': 'Theoretical Research',
+         'subtitle': 'Theoretical Research',
+         'status': 'Theoretical investigation',
+         'tagline': 'What follows from which assumptions?',
+         'summary': 'We examine what observations can reveal, the limits of learning and computation, and '
+                    'functional equivalence under explicit assumptions and mathematical models.',
+         'role': 'Examining assumptions, models, and arguments',
+         'question': 'What must be reproduced to preserve function, and what information allows states to '
+                     'be distinguished? We break broad questions about mind uploading into research '
+                     'problems with explicit conditions.',
+         'work': ['Formulating questions about observability, state identification, and the relationship '
+                  'between structure and function',
+                  'Examining functional equivalence, approximation error, and the conditions for learning '
+                  'and computation',
+                  'Organizing hypotheses, candidate arguments, counterexamples, and conditions requiring '
+                  'biological tests'],
+         'relation': 'This foundational research clarifies what to measure and compare before '
+                     'implementation or experimentation. For questions organized in Unsolved, it examines '
+                     'the conclusions and limits that follow from particular assumptions.',
+         'boundary': 'We distinguish conclusions within mathematical models from empirical claims about '
+                     'real brains. Questions about continuity of consciousness and of the experiencing '
+                     'subject are examined with explicit assumptions and attention to what can be tested.',
+         'next': 'We are considering questions that can be addressed under limited assumptions, with '
+                 'counterexamples and experimentally testable conditions made explicit alongside any '
+                 'conclusions.'}},
+ {'id': 'leanneuro',
+  'group': 'questions',
+  'related': ['theory', 'unsolved'],
+  'links': [],
+  'ja': {'title': 'LeanNeuro',
+         'subtitle': '神経科学モデルの形式化',
+         'status': '初期実装',
+         'tagline': '前提と結論を，確かめられる形で残す．',
+         'summary': '神経科学の数理モデルをLeanで記述し，状態の復元や機能の保存に関する条件を，機械検証できる形で蓄積します．',
+         'role': '定義・命題の形式化',
+         'question': 'モデルの前提から結論までの論理を，曖昧さを減らして確かめられるでしょうか．神経科学のモデルを，証明支援系Leanで扱える定義と命題として記述します．',
+         'work': ['離散的なニューロンモデルと，入力・状態・観測の定義', '観測から状態を区別・復元できる条件の形式化', 'モデル間の機能保存と近似誤差に関する定義・命題の整備'],
+         'relation': '「この条件が満たされるなら，この性質が保たれる」という主張を明確にする取り組みです．理論上の仮定と結論を追える形にし，議論やモデル比較の土台を整えます．',
+         'boundary': '形式的な証明が保証するのは，定義した数理モデル内の性質です．モデルが実際の脳に適合するかどうかには，別の検証が必要です．',
+         'next': '観測や学習に関するモデルを広げながら，どの仮定を実験で確認する必要があるかを対応付けることを検討します．生物学・物理学の数理モデルとの接続も，将来の方向として視野に入れています．'},
+  'en': {'title': 'LeanNeuro',
+         'subtitle': 'Formalizing neuroscience models',
+         'status': 'Initial implementation',
+         'tagline': 'Make assumptions and conclusions checkable.',
+         'summary': 'We express mathematical models of neuroscience in Lean and build a body of '
+                    'machine-checkable conditions for state reconstruction and the preservation of '
+                    'function.',
+         'role': 'Formalizing definitions and propositions',
+         'question': "Can the logic connecting a model's assumptions to its conclusions be checked with "
+                     'less ambiguity? We express neuroscience models as definitions and propositions that '
+                     'can be handled by the Lean proof assistant.',
+         'work': ['Defining discrete neuron models and their inputs, states, and observations',
+                  'Formalizing conditions for distinguishing and reconstructing states from observations',
+                  'Developing definitions and propositions about preservation of function and '
+                  'approximation error between models'],
+         'relation': 'This work makes conditional claims explicit: if specified conditions hold, a '
+                     'particular property is preserved. It makes theoretical assumptions and conclusions '
+                     'traceable, providing a foundation for discussion and model comparison.',
+         'boundary': 'Formal proofs establish properties within the defined mathematical models. Whether '
+                     'those models fit real brains requires separate validation.',
+         'next': 'We are considering how to extend models of observation and learning and identify which '
+                 'assumptions need experimental testing. Future directions also include connections to '
+                 'models in biology and physics.'}},
+ {'id': 'neurocore',
+  'group': 'systems',
+  'related': ['resources', 'theory'],
+  'links': ['https://github.com/yasufumi-nakata/NeuroCore'],
+  'ja': {'title': 'NeuroCore',
+         'subtitle': '脳波からAI・操作支援へ',
+         'status': '研究開発',
+         'tagline': '観測した信号を，意図と行動につなぐ．',
+         'summary': '脳波などの観測から意図を推定し，AIやソフトウェアの操作につなげる研究と，信号処理・推定モデルを接続する基盤を開発します．',
+         'role': '神経情報とAIの接続',
+         'question': '脳波などの観測から，利用者の意図をどこまで推定できるでしょうか．信号の読み込みから，推定モデルへの入力，操作支援への接続までを研究対象にします．',
+         'work': ['脳波の読み込み・前処理・品質確認・ストリーミングを扱う基盤',
+                  '外部の意図推定モデルと，AI・ソフトウェア操作を接続する仕組み',
+                  '脳波を用いるAIの表現学習や，他の情報との統合に関する研究'],
+         'relation': '計測した神経情報を，計算モデルと行動に結び付ける方法を扱います．脳活動から推定できる機能と，推定のために必要な観測・評価条件を検討する研究です．',
+         'boundary': '意図推定や操作支援は，特定個人の脳・記憶・人格の再現とは区別されます．また，信号処理の基盤と，接続する推定モデルの性能は別々に評価します．',
+         'next': '未学習の人や課題に対する性能と，脳波を加えることで得られる効果を分けて評価することを検討します．'},
+  'en': {'title': 'NeuroCore',
+         'subtitle': 'From EEG to AI and interaction support',
+         'status': 'Research & development',
+         'tagline': 'Connect observed signals to intent and action.',
+         'summary': 'We research how to infer intent from EEG and other observations and connect it to AI '
+                    'and software interaction, while developing infrastructure that connects signal '
+                    'processing to inference models.',
+         'role': 'Connecting neural information and AI',
+         'question': "How much of a user's intent can be inferred from EEG and other observations? Our "
+                     'research covers the path from signal input through inference models to support for '
+                     'software interaction.',
+         'work': ['Infrastructure for EEG input, preprocessing, quality checks, and streaming',
+                  'Mechanisms connecting external intent inference models to AI and software actions',
+                  'Research on representation learning with EEG and integration with other information'],
+         'relation': 'This research examines methods for connecting measured neural information to '
+                     'computational models and actions. It investigates which functions can be inferred '
+                     'from brain activity and the observation and evaluation conditions needed to do so.',
+         'boundary': 'Intent inference and interaction support are distinct from reproducing a particular '
+                     "person's brain, memories, or personality. The signal processing infrastructure and "
+                     'the performance of the connected inference models are also evaluated separately.',
+         'next': 'We are considering how to evaluate performance on people and tasks not seen during '
+                 'training, separately from the contribution made by adding EEG.'}},
+ {'id': 'resources',
+  'group': 'systems',
+  'related': ['neurocore', 'distributed'],
+  'links': ['https://github.com/yasufumi-nakata/human-data-lib'],
+  'ja': {'title': '生体・神経科学リソース',
+         'subtitle': 'Biological & Neuroscience Resources',
+         'status': '資料整備・基盤開発',
+         'tagline': '研究に必要な資源へ，根拠をたどって進む．',
+         'summary': '解析ソフトウェア，標準，データ関連資料を，出典と利用条件から探せるように整理します．生体信号を扱うHumanFluxもここに含めます．',
+         'role': '研究資源の探索と再利用',
+         'question': '研究課題に合う観測・解析・モデル化の手段を，どこから探せばよいでしょうか．公開情報に基づく資源のカタログと，生体信号を扱うための共通基盤を整えます．',
+         'work': ['生体解析ライブラリ・ツール・標準・ワークフローの目録整備',
+                  '分野，データ種別，処理目的，出典や利用条件の整理',
+                  'HumanFluxによる，生体信号の派生指標と共通表現を扱う基盤の開発'],
+         'relation': '課題に必要なデータや解析手段を探し，既存の研究資源を再利用するための入口です．資源を見つけることと，目的に合うかを確認することを結び付けます．',
+         'boundary': '目録への掲載は，原データの保有，再配布の許可，性能，全項目の動作確認を保証するものではありません．利用条件は各資源の提供元で確認します．',
+         'next': '資源の更新状況と利用条件を確認しながら，研究課題から必要な資源へたどれる対応関係を充実させることを検討します．',
+         'component': {'title': 'HumanFlux',
+                       'subtitle': '生体信号を扱う共通基盤',
+                       'body': '異なる生体信号から，根拠のある派生指標や特徴量を導き，共通の形式で扱うための研究用ライブラリです．各変換の前提と限界を示し，対応していない信号間の変換も明示します．'}},
+  'en': {'title': 'Biological & Neuroscience Resources',
+         'subtitle': 'Biological & Neuroscience Resources',
+         'status': 'Catalog & infrastructure development',
+         'tagline': 'Find research resources and follow their evidence.',
+         'summary': 'We organize analysis software, standards, and data-related resources so their sources '
+                    'and terms of use can be checked. This area also includes HumanFlux for working with '
+                    'physiological signals.',
+         'role': 'Finding and reusing research resources',
+         'question': 'Where can researchers find measurement, analysis, and modeling tools suited to their '
+                     'questions? We are developing a catalog based on public information and shared '
+                     'infrastructure for working with physiological signals.',
+         'work': ['Cataloging libraries, tools, standards, and workflows for analyzing biological data',
+                  'Organizing resources by field, data type, processing purpose, source, and terms of use',
+                  'Developing HumanFlux infrastructure for derived physiological measures and common '
+                  'representations'],
+         'relation': 'This area offers a starting point for finding data and analysis methods and reusing '
+                     'existing research resources. It connects resource discovery with checking whether a '
+                     'resource is suitable for a particular question.',
+         'boundary': 'A catalog entry does not guarantee possession of the original data, permission to '
+                     'redistribute it, performance, or operational testing of every listed resource. Terms '
+                     'of use should be checked with each provider.',
+         'next': 'We are considering how to improve the connections between research questions and '
+                 'relevant resources while reviewing updates and terms of use.',
+         'component': {'title': 'HumanFlux',
+                       'subtitle': 'Shared infrastructure for physiological signals',
+                       'body': 'A research library for deriving evidence-based measures and features from '
+                               'different physiological signals and handling them in a common format. It '
+                               "makes each transformation's assumptions and limits explicit, including "
+                               'transformations between signals that it does not support.'}}},
+ {'id': 'distributed',
+  'group': 'systems',
+  'related': ['unsolved', 'resources'],
+  'links': [],
+  'ja': {'title': '分散マインドアップロード',
+         'subtitle': 'Distributed Mind Uploading',
+         'status': '構想・設計',
+         'tagline': '小さな貢献を，検証できる研究へつなぐ．',
+         'summary': '計算資源や大規模言語モデル（LLM）の利用資源を持ち寄り，シミュレーション，解析，文献整理などへ貢献できる分散研究基盤を構想しています．',
+         'role': '分散研究の仕組みづくり',
+         'question': '離れた場所からの計算や研究支援を，確認可能な成果にまとめるには，どのような仕組みが必要でしょうか．作業の分割と，結果の評価方法を併せて設計します．',
+         'work': ['計算資源とLLMの利用資源を，研究タスクへ提供する方法の検討',
+                  'シミュレーション，解析，文献整理などのタスク候補の整理',
+                  '結果の出典，再確認の方法，評価条件を残す仕組みの検討'],
+         'relation': '研究に必要な計算や資料整理を，参加しやすい単位へ分けるための基盤構想です．作業量だけでなく，研究課題に対して何が確かめられたかを重視します．',
+         'boundary': '現在は構想・設計段階です．計算量や生成された文章量そのものを，科学的な正しさやマインドアップロードの達成度とはみなしません．',
+         'next': '小さく分割でき，結果を再確認できる課題を選び，実行から評価までを試せる最小構成を検討します．'},
+  'en': {'title': 'Distributed Mind Uploading',
+         'subtitle': 'Distributed Mind Uploading',
+         'status': 'Concept & design',
+         'tagline': 'Connect small contributions to research that can be checked.',
+         'summary': 'We are designing a distributed research platform where contributed computing '
+                    'resources and large language model (LLM) capacity can support simulations, analysis, '
+                    'and literature work.',
+         'role': 'Designing distributed research infrastructure',
+         'question': 'What infrastructure can turn remote contributions of computing and research support '
+                     'into results that can be checked? We are designing ways to divide tasks and evaluate '
+                     'their results.',
+         'work': ['Exploring ways to contribute computing resources and LLM capacity to research tasks',
+                  'Identifying candidate tasks in simulation, analysis, and literature organization',
+                  'Considering ways to preserve the provenance of results, methods for checking them '
+                  'again, and evaluation conditions'],
+         'relation': 'This infrastructure concept divides research computation and literature work into '
+                     'manageable units for participation. It focuses on what has been established about a '
+                     'research question as well as the amount of work completed.',
+         'boundary': 'The project is currently at the concept and design stage. Computing volume and '
+                     'generated text volume are not, by themselves, measures of scientific correctness or '
+                     'progress toward achieving mind uploading.',
+         'next': 'We are considering a minimal setup for trying the process from execution to evaluation, '
+                 'using tasks that can be divided into small units and whose results can be checked '
+                 'again.'}},
+ {'id': 'openri',
+  'group': 'practice',
+  'related': ['unsolved', 'resources'],
+  'links': ['https://github.com/yasufumi-nakata/openri'],
+  'ja': {'title': 'OpenRI',
+         'subtitle': 'Open Research Integrity',
+         'status': '公開プロトタイプ',
+         'tagline': '研究の主張を，根拠と一緒に点検する．',
+         'summary': '論文の統計・引用・研究透明性などを検査し，確認が必要な箇所を根拠とともに提示する，査読前の研究支援ツールです．',
+         'role': '研究原稿の確認支援',
+         'question': '研究原稿のどこに，人が改めて確かめるべき点があるでしょうか．統計や引用の整合性，報告上の不足などを，根拠をたどれる形で提示します．',
+         'work': ['統計の記載や数値の整合性に関する確認', '引用・参考文献・研究透明性に関する確認', '確認事項と根拠をまとめ，人による判断につなぐレポートの生成'],
+         'relation': '研究成果を評価・共有する際の確認作業を支える基盤です．マインドアップロードに関連する研究も含め，主張と証拠を点検する作業に活用することを目指します．',
+         'boundary': '検査の通過は，研究の真偽，再現性，科学的妥当性を保証しません．研究不正の認定や論文の採否を確定するものでもありません．',
+         'next': '見逃しや誤検出を含めて検査性能を評価し，ツールで確認できる範囲を分かりやすく示すことを検討します．'},
+  'en': {'title': 'OpenRI',
+         'subtitle': 'Open Research Integrity',
+         'status': 'Public prototype',
+         'tagline': 'Inspect research claims alongside their evidence.',
+         'summary': 'A research support tool for use before peer review. It checks statistics, citations, '
+                    'and research transparency in manuscripts and presents issues that need attention '
+                    'alongside supporting evidence.',
+         'role': 'Supporting manuscript checks',
+         'question': 'Where does a research manuscript need further examination by a person? We present '
+                     'statistical and citation consistency issues and reporting gaps in a form that allows '
+                     'their evidence to be traced.',
+         'work': ['Checking statistical reporting and numerical consistency',
+                  'Checking citations, references, and research transparency',
+                  'Generating reports that bring together findings and evidence to support human judgment'],
+         'relation': 'This infrastructure supports checks performed when evaluating and sharing research. '
+                     'It aims to help examine claims and evidence, including in research related to mind '
+                     'uploading.',
+         'boundary': 'Passing these checks does not guarantee that research is true, reproducible, or '
+                     'scientifically valid. The tool does not determine research misconduct or a '
+                     "manuscript's acceptance or rejection.",
+         'next': 'We are considering how to evaluate detection performance, including missed issues and '
+                 "false positives, and clearly communicate the scope of the tool's checks."}},
+ {'id': 'engram',
+  'group': 'practice',
+  'related': ['unsolved', 'theory'],
+  'links': [],
+  'ja': {'title': 'ENGRAM',
+         'subtitle': '記憶をつなぐ研究所',
+         'status': '開発中',
+         'tagline': '研究する日々から，記憶と未来を考える．',
+         'summary': 'マインドアップロードをめぐる研究や選択を題材にした，研究・生活ゲームです．観察や記録を通じて，研究の考え方に触れる入口を目指します．',
+         'role': '研究に触れる体験づくり',
+         'question': '研究の問いや不確かさを，体験を通してどう伝えられるでしょうか．研究所での生活，観察，実験記録の比較，物語の中の選択を組み合わせます．',
+         'work': ['研究作業と生活を組み合わせたゲームの開発', '観察や実験記録の比較を通じて，問いを考える体験の設計', '科学的な説明と，作品としての未来の設定を区別する構成の検討'],
+         'relation': '研究の課題や考え方に触れる入口をつくる取り組みです．専門的な問いを，実験や日々の選択という体験から考えられる作品を目指します．',
+         'boundary': 'ゲーム内の出来事や達成は作品上の設定です．現実の技術の実証や，マインドアップロードの実現時期の予測を意味しません．',
+         'next': '内容の確認とプレイテストを通じて，研究の理解につながる説明や体験を改善することを検討します．'},
+  'en': {'title': 'ENGRAM',
+         'subtitle': 'A laboratory connecting memories',
+         'status': 'In development',
+         'tagline': 'Explore memory and the future through a life in research.',
+         'summary': 'A game about research and everyday life, centered on the questions and choices '
+                    'surrounding mind uploading. It aims to introduce ways of thinking about research '
+                    'through observation and record keeping.',
+         'role': 'Creating ways to experience research',
+         'question': 'How can an experience communicate research questions and uncertainty? The game '
+                     'combines life in a laboratory, observation, comparisons of experimental records, and '
+                     'choices within a story.',
+         'work': ['Developing a game that combines research activities with everyday life',
+                  'Designing experiences that explore questions through observation and comparisons of '
+                  'experimental records',
+                  "Considering how to distinguish scientific explanations from the game's fictional future "
+                  'setting'],
+         'relation': 'This project creates an entry point into research questions and ways of thinking. It '
+                     'aims to make specialized questions approachable through experiences of '
+                     'experimentation and everyday choices.',
+         'boundary': 'Events and achievements within the game belong to its fictional setting. They are '
+                     'not demonstrations of real technology or predictions of when mind uploading will '
+                     'become possible.',
+         'next': 'We are considering how to improve explanations and experiences that support '
+                 'understanding of research through content review and playtesting.'}}]
+
+
+PROJECT_GROUPS = [
+    ('questions', '課題と理論', 'Questions & theory',
+     '問いを整理し，仮定を明らかにして，検証できる形にします．',
+     'Organize questions, make assumptions explicit, and define ways to test them.'),
+    ('systems', '実装と研究基盤', 'Systems & resources',
+     '観測・解析・計算を，研究に使える仕組みへつなげます．',
+     'Connect measurement, analysis, and computation to practical research tools.'),
+    ('practice', '研究の確認と学び', 'Review & experience',
+     '根拠を点検し，研究に触れる機会を広げます．',
+     'Examine evidence and create ways to engage with research.'),
+]
+
+
+def project_url(project_id, lang):
+    prefix = '/ja/' if lang == 'ja' else '/'
+    return prefix + 'projects/' + project_id + '/'
+
+
+def project_cards(group_id, lang):
+    from html import escape
+    cards = []
+    for project in PROJECTS:
+        if project['group'] != group_id:
+            continue
+        text = project[lang]
+        title = escape(text['title'])
+        url = project_url(project['id'], lang)
+        subtitle = f'<p class="project-subtitle">{escape(text["subtitle"])}</p>' if text['subtitle'] != text['title'] else ''
+        label = '詳細を読む' if lang == 'ja' else 'Read project overview'
+        cards.append(f'<article class="project-card" data-project="{project["id"]}"><p class="project-status">{escape(text["status"])}</p><h3><a href="{url}">{title}</a></h3>{subtitle}<p class="project-summary">{escape(text["summary"])}</p><div class="project-card-footer"><span>{escape(text["role"])}</span><a href="{url}" aria-label="{title} — {label}">{label}</a></div></article>')
+    return '<div class="project-grid">' + ''.join(cards) + '</div>'
+
+
+def project_filter(lang):
+    labels = [('all', 'すべて' if lang == 'ja' else 'All', len(PROJECTS))]
+    labels += [(key, ja if lang == 'ja' else en, sum(p['group'] == key for p in PROJECTS)) for key, ja, en, _, _ in PROJECT_GROUPS]
+    buttons = ''.join(f'<button type="button" data-project-filter="{key}" aria-pressed="{str(key == "all").lower()}">{label}<span>{count}</span></button>' for key, label, count in labels)
+    aria = 'プロジェクトのカテゴリで絞り込む' if lang == 'ja' else 'Filter projects by category'
+    count = '8件のプロジェクト' if lang == 'ja' else '8 projects'
+    return f'<div class="project-filters" role="group" aria-label="{aria}" hidden>{buttons}<p id="project-count" aria-live="polite" aria-atomic="true">{count}</p></div>'
+
+
+def project_paragraph(value):
+    from html import escape
+    return '<p>' + escape(value) + '</p>'
+
+
+def project_work(project, lang):
+    from html import escape
+    return '<ul class="project-work">' + ''.join('<li>' + escape(item) + '</li>' for item in project[lang]['work']) + '</ul>'
+
+
+def project_related(project, lang):
+    from html import escape
+    cards = []
+    for project_id in project['related']:
+        related = next(p for p in PROJECTS if p['id'] == project_id)
+        text = related[lang]
+        cards.append(f'<a href="{project_url(project_id, lang)}"><strong>{escape(text["title"])}</strong><span>{escape(text["role"])}</span></a>')
+    return '<div class="project-related">' + ''.join(cards) + '</div>'
+
+
+project_sections = []
+for group_id, ja_title, en_title, ja_intro, en_intro in PROJECT_GROUPS:
+    project_sections.append(s(group_id, ja_title, en_title,
+        project_paragraph(ja_intro) + project_cards(group_id, 'ja'),
+        project_paragraph(en_intro) + project_cards(group_id, 'en')))
+page('projects/index', 'プロジェクト', 'Projects',
+     'マインドアップロードに関わる研究と，それを支える実装・資料・体験を紹介します．研究開発，資料整備，構想段階にある8つの取り組みをまとめています．',
+     'Explore eight projects related to mind uploading and the software, resources, and experiences that support this research. They span research and development, resource curation, and concept design.',
+     project_sections)
+PAGES['projects/index']['project_index'] = True
+PAGES['projects/index']['intro'] = {lang: project_filter(lang) for lang in ('ja', 'en')}
+
+for project in PROJECTS:
+    ja, en = project['ja'], project['en']
+    sections = [
+        s('question', '取り組む問い', 'The research question',
+          project_paragraph(ja['question']), project_paragraph(en['question'])),
+        s('current-work', '現在の取り組み', 'Current work',
+          project_work(project, 'ja'), project_work(project, 'en')),
+    ]
+    if ja.get('component'):
+        component_ja, component_en = ja['component'], en['component']
+        sections.append(s('humanflux', 'HumanFlux｜生体信号を扱う共通基盤', 'HumanFlux: shared infrastructure for physiological signals',
+            '<div class="project-component">' + project_paragraph(component_ja['body']) + '</div>',
+            '<div class="project-component">' + project_paragraph(component_en['body']) + '</div>'))
+    sections += [
+        s('connection', 'マインドアップロードとの関わり', 'Connection to mind uploading',
+          project_paragraph(ja['relation']), project_paragraph(en['relation'])),
+        s('next-questions', '今後の検討課題', 'Next questions',
+          project_paragraph(ja['next']), project_paragraph(en['next'])),
+        s('scope', '研究の位置付け', 'Research scope',
+          '<div class="project-scope">' + project_paragraph(ja['boundary']) + '</div>',
+          '<div class="project-scope">' + project_paragraph(en['boundary']) + '</div>'),
+    ]
+    if project['links']:
+        from html import escape
+        public_links = '<ul class="project-public-links">' + ''.join(f'<li><a href="{escape(url, quote=True)}" rel="noopener noreferrer">GitHub · {escape(url.rsplit("/", 1)[1])}</a></li>' for url in project['links']) + '</ul>'
+        sections.append(s('public-source', '公開ソース', 'Public source', public_links, public_links))
+    sections.append(s('related-projects', '関連する取り組み', 'Related projects',
+        project_related(project, 'ja'), project_related(project, 'en')))
+    key = 'projects/' + project['id'] + '/index'
+    page(key, ja['title'], en['title'], ja['summary'], en['summary'], sections)
+    PAGES[key]['project'] = {'ja': {'status': ja['status'], 'subtitle': ja['subtitle'], 'tagline': ja['tagline']}, 'en': {'status': en['status'], 'subtitle': en['subtitle'], 'tagline': en['tagline']}}
+
+PAGES['index']['sections'].append(s('project-directory', '関連する研究開発プロジェクト', 'Research and development projects',
+    '<p>未解決問題の整理，数理モデルの形式化，脳波とAIの接続，研究資源の整備など，8つの取り組みを紹介します．各プロジェクトの目的と現在の段階，次に検討する課題を確認できます．</p><p><a class="button" href="/ja/projects/">プロジェクト一覧</a></p>',
+    '<p>Explore eight projects spanning open problems, formal models, EEG and AI, research resources, and more. Each overview explains its purpose, current stage, and questions for further work.</p><p><a class="button" href="/projects/">Explore projects</a></p>'))

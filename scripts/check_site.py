@@ -14,6 +14,9 @@ DATE = EDITION['DATE']
 SITE_TITLE = EDITION['SITE_TITLE']
 TERMINOLOGY = runpy.run_path(str(ROOT / 'content/terms.py'))
 TERMS = TERMINOLOGY['TERMS']
+PATHS = runpy.run_path(str(ROOT / 'content/paths.py'))
+page_url = PATHS['page_url']
+page_file = PATHS['page_file']
 
 
 class Document(HTMLParser):
@@ -216,7 +219,7 @@ def terminology_warnings(body, lang):
             if old in editorial:
                 warnings.append(f'表記の確認: {old} → {preferred}')
         # Inline links/strong tags do not split a sentence; block boundaries do.
-        for sentence in re.split(r'[。！？\n]', prose):
+        for sentence in re.split(r'[。．！？\n]', prose):
             compact = re.sub(r'\s+|\[\d+\]', '', sentence)
             if len(compact) > 80 and re.search(r'[ぁ-んァ-ヶ一-龯]', compact):
                 warnings.append(f'長い文（{len(compact)}字）: {compact[:55]}…')
@@ -253,7 +256,8 @@ def glossary_errors(documents):
 
 
 def main():
-    files = sorted(ROOT.glob('*.html')) + sorted((ROOT/'ja').glob('*.html'))
+    files = sorted(ROOT.rglob('*.html'))
+    page_sources = runpy.run_path(str(ROOT/'content/site_content.py'))['PAGES']
     docs = {p.resolve(): Document(p) for p in files}
     errors, warnings = [], []
     for path, d in docs.items():
@@ -269,7 +273,7 @@ def main():
                 errors.append(f'{label}: edition date missing')
             if len(d.json_ld) != 1 or not isinstance(d.json_ld[0], dict) or d.json_ld[0].get('isPartOf', {}).get('name') != SITE_TITLE:
                 errors.append(f'{label}: JSON-LD site title differs from citation metadata')
-            elif path.stem == 'index' and d.json_ld[0].get('name') != SITE_TITLE:
+            elif path in (ROOT/'index.html', ROOT/'ja/index.html') and d.json_ld[0].get('name') != SITE_TITLE:
                 errors.append(f'{label}: JSON-LD WebSite name differs from citation metadata')
             if d.og_image_alts != [SITE_TITLE]:
                 errors.append(f'{label}: OG image title differs from citation metadata')
@@ -292,15 +296,19 @@ def main():
                 errors.append(f'{label}: broken fragment {href}')
         body = path.read_text()
         if path.stem not in ('philosophy', 'scenario'):
-            warnings.extend(f'{label}: {warning}' for warning in terminology_warnings(body, 'ja' if path.parent.name == 'ja' else 'en'))
+            warnings.extend(f'{label}: {warning}' for warning in terminology_warnings(body, 'ja' if path.relative_to(ROOT).parts[0] == 'ja' else 'en'))
         if re.search(r'\[\[[A-Z0-9_]+\]\]|\{\{[a-z_]+\}\}', body):
             errors.append(f'{label}: unresolved template')
         if any(x in body for x in ('/Users/', 'link_6a23', 'drive.google.com/drive/folders/')):
             errors.append(f'{label}: private collection detail leaked')
-    for stem in ('index','science','progress','carboncopies','validation','future','action','history','resources'):
-        en, ja = docs[ROOT/(stem+'.html')], docs[ROOT/'ja'/(stem+'.html')]
+    for stem in page_sources:
+        en, ja = docs[ROOT/page_file(stem,'en')], docs[ROOT/page_file(stem,'ja')]
         if {x for x in en.ids if x.startswith('ref-')} != {x for x in ja.ids if x.startswith('ref-')}:
             errors.append(f'{stem}: EN/JA reference mismatch')
+        expected_languages = {'en': 'https://mind-upload.com' + page_url(stem,'en'), 'ja': 'https://mind-upload.com' + page_url(stem,'ja'), 'x-default': 'https://mind-upload.com' + page_url(stem,'en')}
+        for lang, document in (('en', en), ('ja', ja)):
+            if document.canon != [expected_languages[lang]] or document.langs != expected_languages:
+                errors.append(f'{stem}/{lang}: canonical or language URL does not match its page')
     refs = json.loads((ROOT/'assets/references.json').read_text())
     if len(refs) != len({r['id'] for r in refs}):
         errors.append('Duplicate bibliography identifiers')
@@ -313,7 +321,6 @@ def main():
             errors.append(f'Missing full-text review scope: {r["id"]}')
     published_ids = {r['id'] for r in refs}
     index_tools = runpy.run_path(str(ROOT/'content/literature_index.py'))
-    page_sources = runpy.run_path(str(ROOT/'content/site_content.py'))['PAGES']
     source_refs = json.loads((ROOT/'content/references.json').read_text())
     errors.extend(index_tools['validate_references'](source_refs))
     index_path = ROOT/'data/literature-index.json'
@@ -348,8 +355,10 @@ def main():
     if published_ids != cited_ids:
         errors.append(f'Bibliography and used citations differ: {published_ids ^ cited_ids}')
     sitemap = ET.parse(ROOT/'sitemap.xml')
-    if len(sitemap.getroot()) != 18:
-        errors.append('Expected 18 canonical sitemap pages')
+    sitemap_urls = [node.text for node in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+    expected_urls = {'https://mind-upload.com' + page_url(key,lang) for key in page_sources for lang in ('en','ja')}
+    if set(sitemap_urls) != expected_urls or len(sitemap_urls) != len(expected_urls):
+        errors.append('Sitemap must contain every canonical bilingual page exactly once')
     if any(node.text != DATE for node in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')):
         errors.append('Sitemap dates do not match the edition')
     if errors:

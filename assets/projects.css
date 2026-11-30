@@ -1,0 +1,50 @@
+/* Research project directory and project overviews. */
+.project-page .ch-hero{padding-top:44px}
+.project-page h1{line-height:1.45;overflow-wrap:anywhere}
+.project-page .lead{max-width:76ch;font-size:1.0625rem;line-height:1.95}
+.project-page .ch-meta{color:var(--muted);font-size:.875rem;font-family:var(--sans)}
+.project-page .badge{font-size:.875rem}
+.project-page .project-subtitle{font-size:.875rem;line-height:1.7;color:var(--muted);margin:6px 0 14px}
+.project-page .project-tagline{font-size:1.25rem;color:var(--ink);line-height:1.8;margin:20px 0 16px;font-weight:600}
+.project-page .project-status{display:inline-block;align-self:flex-start;padding:4px 10px;background:rgba(94,216,198,.055);border:1px solid rgba(94,216,198,.22);border-radius:5px;color:#b6e4dd;font-size:.875rem;line-height:1.65;margin:0 0 18px}
+.project-page .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:23px}
+.project-page .project-card{display:flex;flex-direction:column;padding:23px;border:1px solid var(--line-2);border-radius:14px;background:linear-gradient(145deg,var(--panel),var(--panel-3));min-width:0;transition:border-color .16s}
+.project-page .project-card:hover{border-color:rgba(94,216,198,.4)}
+.project-page .project-card h3{font-size:1.375rem;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.project-page .project-card h3 a{text-decoration:none}
+.project-page .project-card h3 a:hover{color:var(--brand)}
+.project-page .project-card .project-subtitle{min-height:1.7em}
+.project-page .project-summary{font-size:1rem;line-height:1.95;color:#c1ccdc;margin:10px 0 24px;flex:1}
+.project-page .project-card-footer{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.project-page .project-card-footer span{font-size:.8125rem;color:var(--muted)}
+.project-page .project-card-footer a{font-size:.875rem;color:var(--brand);font-weight:600;text-underline-offset:4px;min-height:24px}
+.project-page #practice .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project-page .project-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:25px 0 0}
+.project-page .project-filters[hidden],.project-page section[hidden]{display:none}
+.project-page .project-filters button{font:inherit;font-size:.875rem;color:var(--muted);border:1px solid var(--line-2);border-radius:7px;background:transparent;padding:10px 13px;display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px}
+.project-page .project-filters button span{font-family:var(--mono);font-size:.8125rem}
+.project-page .project-filters button:hover{color:var(--ink);border-color:rgba(94,216,198,.4)}
+.project-page .project-filters button[aria-pressed="true"]{background:rgba(94,216,198,.09);border-color:rgba(94,216,198,.45);color:#c1eee7}
+.project-page #project-count{margin:0 0 0 auto;color:var(--muted);font-size:.875rem}
+.project-page .project-breadcrumb{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:28px;font-size:.875rem;color:var(--muted)}
+.project-page .project-breadcrumb a{color:var(--brand);text-underline-offset:4px}
+.project-page .project-work{font-size:1rem;padding-left:24px;line-height:1.95}
+.project-page .project-work li{padding-left:5px;margin:10px 0}
+.project-page .project-work li::marker{color:var(--brand)}
+.project-page .project-component,.project-page .project-scope{border:1px solid var(--line-2);background:var(--panel-3);border-radius:12px;padding:24px 27px;margin-top:20px;font-size:1rem;line-height:1.95}
+.project-page .project-component{border-left:3px solid var(--brand);background:rgba(94,216,198,.04)}
+.project-page .project-component p:last-child,.project-page .project-scope p:last-child{margin-bottom:0}
+.project-page .project-public-links{padding-left:24px;font-size:1rem}
+.project-page .project-public-links a{color:var(--brand);text-underline-offset:4px}
+.project-page .project-related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.project-page .project-related a{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line-2);border-radius:12px;background:var(--panel-3);text-decoration:none;overflow-wrap:anywhere}
+.project-page .project-related a:hover{border-color:rgba(94,216,198,.4)}
+.project-page .project-related strong{font-size:1.125rem;color:var(--ink)}
+.project-page .project-related span{font-size:.875rem;color:var(--muted)}
+.project-page a:focus-visible,.project-page button:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
+.project-page .toc .tag{font-size:.8125rem;color:var(--muted)}
+.project-page .toc li{font-size:1rem}
+.primary-nav a[aria-current="page"]{color:var(--brand)}
+@media(max-width:1000px){.project-page .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-page .project-card{padding:22px}.project-page .project-filters{gap:8px}.project-page #project-count{width:100%;text-align:right}}
+@media(max-width:600px){.project-page .ch-hero{padding-top:32px}.project-page .project-grid,.project-page #practice .project-grid,.project-page .project-related{grid-template-columns:1fr}.project-page .project-card{padding:23px}.project-page .project-filters button{padding:9px 11px;gap:8px}.project-page .project-breadcrumb{font-size:.8125rem;margin-top:22px}.project-page .project-tagline{font-size:1.125rem}.project-page .project-component,.project-page .project-scope{padding:21px}.project-page .project-card .project-subtitle{min-height:0}}
+@media print{.project-page .project-filters{display:none}.project-page .project-grid,.project-page #practice .project-grid{display:block}.project-page .project-card{display:block;break-inside:avoid;margin-bottom:15px;border:1px solid #aaa;background:white}.project-page .project-status,.project-page .project-card-footer a{color:#111}.project-page .project-summary,.project-page .project-subtitle,.project-page .project-card-footer span{color:#333}.project-page .project-related a,.project-page .project-scope,.project-page .project-component{background:white;border-color:#aaa}.project-page .project-related strong,.project-page .project-related span{color:#111}}
