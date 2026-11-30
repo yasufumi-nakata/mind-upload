@@ -1,0 +1,53 @@
+name: 参加クライアントの再生成と署名
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'participation/**'
+      - 'scripts/build_participation.py'
+      - 'contribute/mindupload.pyz*'
+      - '.github/workflows/participant-release.yml'
+  pull_request:
+    paths:
+      - 'participation/**'
+      - 'scripts/build_participation.py'
+      - 'contribute/mindupload.pyz*'
+      - '.github/workflows/participant-release.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.10'
+      - run: python scripts/build_participation.py
+      - run: python contribute/mindupload.pyz join --help
+      - run: python -m unittest discover -s tests -p test_participation_client.py -v
+      - run: git diff --exit-code -- contribute/mindupload.pyz contribute/mindupload.pyz.sha256
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: node --test tests/control.test.mjs
+  attest:
+    needs: reproduce
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a
+        with:
+          subject-path: contribute/mindupload.pyz

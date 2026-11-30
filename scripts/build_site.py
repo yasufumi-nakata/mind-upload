@@ -376,7 +376,7 @@ def build_page(key,p,lang):
     refs=('<section id="references"><h2>'+('参考文献' if lang=='ja' else 'References')+'</h2><ol class="refs">'+''.join(f'<li id="ref-{k}">{citation_record(REFS[k],lang)}</li>' for k in used)+'</ol></section>') if used else ''
     nav=''.join(f'<a href="{page_url(k,lang)}"'+(' aria-current="page"' if k==key or (is_project and k=='projects/index') else '')+f'>{ja if lang=="ja" else en}</a>' for k,ja,en in NAV)
     toc='<nav class="toc" aria-label="'+('目次' if lang=='ja' else 'On this page')+'"><span class="tag">'+('このページの内容' if lang=='ja' else 'On this page')+'</span><ol>'+''.join(f'<li><a href="#{s["id"]}">{H(s["title"][lang])}</a></li>' for s in p['sections'])+'</ol></nav>'
-    if key == 'index' or p.get('project_index'):
+    if key in ('index', 'contribute/index') or p.get('project_index'):
         toc = ''
     elif key == 'history':
         jump = [('distance', '実現までの距離', 'Distance to the goal'), ('dashboard', '6領域の進捗', 'Six-domain status'), ('roadmap2050', '2050年への道筋', 'Path to 2050'), ('target', '完成の条件', 'Success criteria'), ('timeline', '技術の歴史', 'Technical history')]
@@ -385,6 +385,8 @@ def build_page(key,p,lang):
     other='/ja/' if lang=='en' else '/'
     badge=('研究ガイド · ' + EDITION['EDITION_JA']) if lang=='ja' else ('Research guide · ' + EDITION['EDITION_EN'])
     project_assets = f'<link rel="stylesheet" href="/assets/projects.css?v={ASSET_VERSION}"><script src="/assets/projects.js?v={ASSET_VERSION}" defer></script>' if is_project else ''
+    if key == 'contribute/index':
+        project_assets = f'<link rel="stylesheet" href="/assets/contribute.css?v={ASSET_VERSION}"><script src="/assets/contribute.js?v={ASSET_VERSION}" defer></script>'
     breadcrumb = project_heading = ''
     if is_project:
         badge = '研究開発プロジェクト' if lang == 'ja' else 'Research & development projects'

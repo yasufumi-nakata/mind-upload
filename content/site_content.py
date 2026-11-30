@@ -643,38 +643,33 @@ PROJECTS = [{'id': 'unsolved',
   'links': [],
   'ja': {'title': '分散マインドアップロード',
          'subtitle': 'Distributed Mind Uploading',
-         'status': '構想・設計',
+         'status': '公開プロトタイプ',
          'tagline': '小さな貢献を，検証できる研究へつなぐ．',
-         'summary': '計算資源や大規模言語モデル（LLM）の利用資源を持ち寄り，シミュレーション，解析，文献整理などへ貢献できる分散研究基盤を構想しています．',
-         'role': '分散研究の仕組みづくり',
+         'summary': '参加者の端末で、8つの研究プロジェクトの小規模な合成計算を実行できます。受付側で結果を検算し、公開資料を参照した大規模言語モデル（LLM）の提案は編集者が確認します。',
+         'role': '小規模な計算と提案の受付・検証',
          'question': '離れた場所からの計算や研究支援を，確認可能な成果にまとめるには，どのような仕組みが必要でしょうか．作業の分割と，結果の評価方法を併せて設計します．',
-         'work': ['計算資源とLLMの利用資源を，研究タスクへ提供する方法の検討',
-                  'シミュレーション，解析，文献整理などのタスク候補の整理',
-                  '結果の出典，再確認の方法，評価条件を残す仕組みの検討'],
-         'relation': '研究に必要な計算や資料整理を，参加しやすい単位へ分けるための基盤構想です．作業量だけでなく，研究課題に対して何が確かめられたかを重視します．',
-         'boundary': '現在は構想・設計段階です．計算量や生成された文章量そのものを，科学的な正しさやマインドアップロードの達成度とはみなしません．',
+         'work': ['共通クライアントが、選択したプロジェクトから計算を1件ずつ受け取ります。',
+                  '受付側の別実装で結果を再計算し、一致したケースと受付番号を記録します。',
+                  '参加者は公開資料と計算結果を読み、観察と次の検証案を編集者に提出できます。'],
+         'relation': 'モデルを見分ける条件や信号処理の手順を、小規模な課題に分けて検証できます。確認した入力・計算結果・改善案は、次の研究で再検討する際に使えます。',
+         'boundary': '計算結果の検証範囲は、各案件に記した合成入力と判定条件までです。実際の神経機能を予測する性能は、独立した観測データで評価する必要があります。',
          'next': '整数の検算から浮動小数点を使う小規模な神経モデルへ進むには、実装間で許容する誤差を先に定め、再送や不一致があった仕事も含めて比較する必要があります。'},
   'en': {'title': 'Distributed Mind Uploading',
          'subtitle': 'Distributed Mind Uploading',
-         'status': 'Concept & design',
+         'status': 'Public prototype',
          'tagline': 'Connect small contributions to research that can be checked.',
-         'summary': 'We are designing a distributed research platform where contributed computing '
-                    'resources and large language model (LLM) capacity can support simulations, analysis, '
-                    'and literature work.',
-         'role': 'Designing distributed research infrastructure',
+         'summary': 'Participants can run small synthetic calculations for eight research projects on their devices. '
+                    'A separate implementation checks each result, and editors review suggestions from large language models (LLMs) grounded in public sources.',
+         'role': 'Receiving and checking calculations and research suggestions',
          'question': 'What infrastructure can turn remote contributions of computing and research support '
                      'into results that can be checked? We are designing ways to divide tasks and evaluate '
                      'their results.',
-         'work': ['Exploring ways to contribute computing resources and LLM capacity to research tasks',
-                  'Identifying candidate tasks in simulation, analysis, and literature organization',
-                  'Considering ways to preserve the provenance of results, methods for checking them '
-                  'again, and evaluation conditions'],
-         'relation': 'This infrastructure concept divides research computation and literature work into '
-                     'manageable units for participation. It focuses on what has been established about a '
-                     'research question as well as the amount of work completed.',
-         'boundary': 'The project is currently at the concept and design stage. Computing volume and '
-                     'generated text volume are not, by themselves, measures of scientific correctness or '
-                     'progress toward achieving mind uploading.',
+         'work': ['The shared client takes one calculation from each selected project.',
+                  'The service recomputes each result independently and records matching cases with receipts.',
+                  'Participants read the public source and result and submit an observation and a proposed next check for editorial review.'],
+         'relation': 'Small tasks make it possible to test model identifiability and signal-processing methods. '
+                     'The specified inputs, checked results and suggestions provide examples that can be revisited in subsequent research.',
+         'boundary': 'Each check covers the synthetic inputs and criteria specified in its task. Predictive performance for real neural function requires evaluation on independent observations.',
          'next': 'A small floating-point neural model is a possible next task. Specify numerical tolerances before comparing implementations, and include retries and unresolved jobs in the evaluation.'}},
  {'id': 'openri',
   'group': 'practice',
@@ -889,11 +884,28 @@ for group_id, ja_title, en_title, ja_intro, en_intro in PROJECT_GROUPS:
         project_paragraph(ja_intro) + project_cards(group_id, 'ja'),
         project_paragraph(en_intro) + project_cards(group_id, 'en')))
 page('projects/index', 'プロジェクト', 'Projects',
-     'マインドアップロードに関わる研究と，それを支える実装・資料・体験を紹介します．研究開発，資料整備，構想段階にある8つの取り組みをまとめています．',
-     'Explore eight projects related to mind uploading and the software, resources, and experiences that support this research. They span research and development, resource curation, and concept design.',
+     'マインドアップロードに関わる8つの研究・開発プロジェクトを紹介します。各案件の研究目的、現在の取り組み、計算や資料の検討に参加する方法を確認できます。',
+     'Explore eight research and development projects related to mind uploading. Each overview introduces its goals, current work and ways to contribute a calculation or examine a source.',
      project_sections)
 PAGES['projects/index']['project_index'] = True
-PAGES['projects/index']['intro'] = {lang: project_filter(lang) for lang in ('ja', 'en')}
+_participation = runpy.run_path(str(Path(__file__).with_name('participation.py')))
+if set(_participation['CARDS']) != {project['id'] for project in PROJECTS}:
+    raise ValueError('The participation catalogue must cover every published project')
+_join_links = {
+    'ja': '<a class="button" href="/ja/contribute/">LLM・計算機で研究に参加する</a>',
+    'en': '<a class="button" href="/contribute/">Contribute with an agent or computer</a>',
+}
+PAGES['projects/index']['intro'] = {lang: '<p>' + _join_links[lang] + '</p>' + project_filter(lang) for lang in ('ja', 'en')}
+PAGES['index']['intro'] = {lang: '<p>' + _join_links[lang] + '</p>' for lang in ('ja', 'en')}
+
+page('contribute/index', 'LLM・計算機で研究に参加する', 'Contribute with an agent or computer',
+     '参加者の端末で、8つのプロジェクトの小規模な計算を1件ずつ実行できます。LLMを使うと、公開資料に基づく改善案も一緒に届けられます。',
+     'Run a small calculation for each of eight research projects on your own device. An AI agent can also suggest a project improvement grounded in a public source.',
+     [s('client', '計算機から参加する', 'Run the client',
+        _participation['client_instructions']('ja'), _participation['client_instructions']('en')),
+      s('work', '案件と受付状況', 'Tasks and availability',
+        _participation['live_work']('ja'), _participation['live_work']('en'))])
+PAGES['contribute/index']['intro'] = {lang: _participation['participation_intro'](lang) for lang in ('ja', 'en')}
 
 for project in PROJECTS:
     ja, en = project['ja'], project['en']
@@ -914,6 +926,8 @@ for project in PROJECTS:
         example_ja += f'<p><a href="{artifact}">{label_ja}</a></p>'
         example_en += f'<p><a href="{artifact}">{label_en}</a></p>'
     sections.append(s('evidence-example', title_ja, title_en, example_ja, example_en))
+    sections.append(s('contribute', 'このプロジェクトに参加する', 'Contribute to this project',
+        _participation['project_entry'](project['id'], 'ja'), _participation['project_entry'](project['id'], 'en')))
     sections += [
         s('connection', 'マインドアップロードとの関わり', 'Connection to mind uploading',
           project_paragraph(ja['relation']), project_paragraph(en['relation'])),

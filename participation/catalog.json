@@ -1,0 +1,109 @@
+{
+  "version": "2026-11-30.1",
+  "projects": [
+    {
+      "id": "unsolved",
+      "name_ja": "Neuroscience-unresolved-issues",
+      "name_en": "Neuroscience-unresolved-issues",
+      "work_ja": "合成した刺激応答表で対角を除き、振幅がゼロの組、欠測の組、振幅と検定値の両方がある組を数えます。検定値は千分率の整数で、50未満を閾値とします。",
+      "work_en": "Audit a synthetic stimulation matrix. Exclude the diagonal and count measured zeros, missing amplitudes, jointly observed pairs, and q-values below 50 thousandths.",
+      "source": "https://mind-upload.com/projects/unsolved/#evidence-example",
+      "locator": "evidence-example",
+      "prompt_ja": "振幅が欠測でも q が得られる例を一つ作り、振幅の評価と検定値の評価に使う分母を示してください。別の人が転記ミスを見つけられる検査を提案してください。",
+      "prompt_en": "Construct a case with a missing amplitude but an available q-value. Specify denominators for amplitude and q analyses, and propose a check that would catch a transcription error.",
+      "acceptance_ja": "数値のゼロと欠測を区別し、同じ方向付きペアに両方の値があるか確認する手順を記載してください。",
+      "acceptance_en": "Distinguish an observed zero from a missing value and give a check that aligns both measurements to the same ordered pair."
+    },
+    {
+      "id": "theory",
+      "name_ja": "理論研究",
+      "name_en": "Theoretical Research",
+      "work_ja": "整数係数のモデル y(u)=au+bu² を列挙し、一つの刺激で区別できないモデル対が、二つ目の刺激で何組残るかを数えます。入力例によっては観測の刻み幅が2になります。",
+      "work_en": "Enumerate integer models y(u)=au+bu². Count indistinguishable pairs after one and two inputs, including instances in which outputs fall into bins two units wide.",
+      "source": "https://mind-upload.com/projects/theory/#evidence-example",
+      "locator": "evidence-example",
+      "prompt_ja": "係数の違う二つのモデルを挙げ、同じ応答を返す刺激と区別できる刺激を計算してください。観測値を幅2で切り下げたときに結論が続くか確認してください。",
+      "prompt_en": "Specify two different coefficient pairs. Calculate one input that leaves them ambiguous and another that separates them. Check both again after flooring responses into width-two bins.",
+      "acceptance_ja": "二つの係数対、刺激ごとの応答、量子化後の判定を記載してください。負の値にも同じ切り下げ規則を適用します。",
+      "acceptance_en": "Give both coefficient pairs, their responses to each input and the quantized verdict. Apply floor division to negative values as well."
+    },
+    {
+      "id": "leanneuro",
+      "name_ja": "LeanNeuro",
+      "name_en": "LeanNeuro",
+      "work_ja": "最大8状態の有限モデルで、各測定をビットの偶奇として計算します。二つの観測後に残る状態ペアと、復元不能なら最初の反例を返します。ここで実行するのは有限検査です。",
+      "work_en": "Check up to eight states under two bit-parity observations. Return the number of unresolved pairs and the first counterexample to exact decoding. This job runs a finite model check.",
+      "source": "https://mind-upload.com/projects/leanneuro/#evidence-example",
+      "locator": "evidence-example",
+      "prompt_ja": "小さな状態集合を決め、最初の測定で区別できない状態を示してください。二つ目の測定をどう選べば一意に復元できるかを同じ集合で検査し、一般の Lean 定理が扱う仮定を挙げてください。",
+      "prompt_en": "Define a small state space and exhibit a collision under the first observation. Check whether a second observation resolves it throughout that space. State an assumption needed by the general Lean theorem.",
+      "acceptance_ja": "具体的な状態と出力を書き、全候補での単射性または反例のペアを確認してください。有限検査が示す範囲と定理の適用条件を明記してください。",
+      "acceptance_en": "List states and outputs, then establish injectivity on those states or supply a counterexample. State the scope of the finite check and the theorem’s assumptions."
+    },
+    {
+      "id": "neurocore",
+      "name_ja": "NeuroCore",
+      "name_en": "NeuroCore",
+      "work_ja": "合成した24人分の信号窓に整数のテンプレートを適用します。学習に登場、検証のみに登場、どちらにも未登場の各群で、人数・窓数・判定数・正答数を数えます。",
+      "work_en": "Apply an integer template to synthetic windows from 24 participants. Return participant, window, decision and correct-decision counts separately for training-overlap, validation-only and unseen groups.",
+      "source": "https://mind-upload.com/projects/neurocore/#evidence-example",
+      "locator": "evidence-example",
+      "prompt_ja": "同じ参加者の窓が評価群をまたぐ例を作り、初めて登場した参加者での正答率と判定を返した割合を計算してください。棄権または空の群をどう扱ったか記載してください。",
+      "prompt_en": "Construct an overlapping-participant example. Compute accuracy among returned predictions and decision coverage for previously unseen participants. Explain how you handle abstentions or an empty group.",
+      "acceptance_ja": "参加者単位で群を割り当て、正答率の分母を判定数、判定率の分母を窓数とし、分母がゼロの扱いを示してください。",
+      "acceptance_en": "Assign groups by participant, specify decided windows as the denominator for accuracy and all windows for coverage, and explain a zero denominator."
+    },
+    {
+      "id": "resources",
+      "name_ja": "生体・神経科学リソース",
+      "name_en": "Biological & Neuroscience Resources",
+      "work_ja": "80 Hz の合成記録と並べ替えたチャンネル表を名前で照合します。良好な EEG の単位を µV に合わせ、10 Hz と5 Hz の矩形波テンプレートへの係数と参照電極を返します。",
+      "work_en": "Join synthetic 80 Hz recordings to shuffled channel metadata by name. Normalize eligible EEG channels to µV and report their reference and coefficients on 10 Hz and 5 Hz square-wave templates.",
+      "source": "https://mind-upload.com/projects/resources/#evidence-example",
+      "locator": "evidence-example",
+      "prompt_ja": "チャンネル表の行順と波形の順序が違い、単位も異なる合成例を作ってください。特徴量に残すべき参照と品質を示し、名前と単位の誤りを検出する検査を提案してください。",
+      "prompt_en": "Design a synthetic example with reordered channel rows and mixed units. Specify the reference and quality metadata to carry to a feature, and propose a check for name or unit mismatches.",
+      "acceptance_ja": "名前で対応を確認し、換算係数と採否理由を示してください。テンプレート係数と、実記録の帯域パワーに対する検証を区別してください。",
+      "acceptance_en": "Match by channel name, show the conversion factor and exclusion reason, and distinguish these template coefficients from validation of band power on recorded EEG."
+    },
+    {
+      "id": "distributed",
+      "name_ja": "分散マインドアップロード",
+      "name_en": "Distributed Mind Uploading",
+      "work_ja": "モデルを複数の小仕事に分け、合成した作業者の重複報告や不一致を検出します。独立した報告で確定した度数表を集約し、小仕事をまたぐ同値ペア数も数えます。",
+      "work_en": "Partition a model grid and reconcile simulated reports, including duplicate reporters or a perturbed count. Merge accepted histograms to recover equal-output pairs across work units.",
+      "source": "https://mind-upload.com/projects/distributed/#evidence-example",
+      "locator": "evidence-example",
+      "prompt_ja": "各小仕事の同値ペア数を足すだけではペアが欠ける最小例を作り、集計を直してください。重複した作業者と独立した再計算を区別する追加検査も示してください。",
+      "prompt_en": "Give a minimal example where summing within-shard pair counts loses a pair. Repair the reduction and give a check that distinguishes a duplicate reporter from an independent rerun.",
+      "acceptance_ja": "分割前後のペア数と結合後の正解を明示し、別々の作業者が同じ小仕事を照合する条件を記載してください。",
+      "acceptance_en": "Show within-shard and pooled counts, and state when distinct workers’ reports can establish agreement on the same work unit."
+    },
+    {
+      "id": "openri",
+      "name_ja": "OpenRI",
+      "name_en": "OpenRI",
+      "work_ja": "合成した両側符号検定を整数の組合せで再計算します。正確な分数と、指定桁で四捨五入した十進表記を返し、報告値に人が確認すべき差があるか判定します。",
+      "work_en": "Recompute an exact two-sided sign test using integer counts. Return the reduced probability, its half-up decimal rendering at the specified precision, and whether the synthetic report warrants review.",
+      "source": "https://mind-upload.com/projects/openri/#evidence-example",
+      "locator": "evidence-example",
+      "prompt_ja": "帰無仮説で正負が等確率とする符号検定を一つ選び、同じ p 値を異なる小数桁で示してください。丸めで説明できる報告と、人が確認すべき報告の境界を記載してください。",
+      "prompt_en": "Choose a sign test under equally likely positive and negative outcomes. Show its p-value at two printed precisions and specify where rounding ceases to explain a reported value.",
+      "acceptance_ja": "試行数、正の回数、両側に数えた範囲、正確な分数、末尾のゼロを保った判定例を示してください。",
+      "acceptance_en": "Include sample size, positive count, the two tails, the exact fraction and an example that preserves printed trailing zeros."
+    },
+    {
+      "id": "engram",
+      "name_ja": "ENGRAM",
+      "name_en": "ENGRAM",
+      "work_ja": "架空の4群の記録を生成します。短時間後の成績と予測を JSON に保存し、読み直した後に別群の遅延成績を開きます。再開前後を独立した一括計算と照合します。",
+      "work_en": "Generate four fictional recall cohorts. Save the early result and prediction to JSON, then reveal the separate delayed cohorts after reloading. Compare the resumed trajectory with uninterrupted evaluation.",
+      "source": "https://mind-upload.com/projects/engram/#evidence-example",
+      "locator": "evidence-example",
+      "prompt_ja": "短時間後の記録だけでは遅延後の優位を決められない理由を、架空の人数と正答数で説明してください。予測時点に遅延成績が紛れ込まない保存・復元検査を提案してください。",
+      "prompt_en": "Use fictional cohort sizes and recall counts to show why an early advantage does not determine a delayed advantage. Propose a save-and-reload check that prevents delayed results from entering the prediction checkpoint.",
+      "acceptance_ja": "短時間群と遅延群の値を別に示し、同点の扱い、保存時に保持する項目、再開後に初めて計算する項目を明記してください。",
+      "acceptance_en": "Keep early and delayed cohorts separate. State the tie rule, what is stored at prediction time, and what is first computed after resuming."
+    }
+  ]
+}
