@@ -433,7 +433,7 @@ PROJECTS = [{'id': 'unsolved',
   'group': 'questions',
   'related': ['theory', 'leanneuro'],
   'links': [],
-  'ja': {'title': 'Unsolved',
+  'ja': {'title': 'Neuroscience-unresolved-issues',
          'subtitle': '神経科学の未解決問題',
          'status': '課題整理・文献照合',
          'tagline': '何が分かれば，問いは前に進むのか．',
@@ -441,10 +441,10 @@ PROJECTS = [{'id': 'unsolved',
          'role': '問いと証拠の整理',
          'question': '神経科学のどこに未解決の問いが残り，どの証拠や検証が理解を前に進めるのでしょうか．問題の名前だけでなく，分かっていること，分かっていないこと，次に確かめることを整理します．',
          'work': ['神経コード，記憶，学習，構造と機能などに関する問題の整理', '問題と関連文献・根拠・利用可能な研究資料の対応付け', '反証条件や評価の観点を含む，具体的な検証課題の整理'],
-         'relation': 'マインドアップロードに関わる研究課題を探すための入口です．理論研究が個別の問いに対するモデルや論証を検討するのに対し，Unsolvedは問い・証拠・検証方法を探すための索引を整えます．',
+         'relation': 'マインドアップロードに関わる研究課題を探すための入口です．理論研究は，個別の問いに対するモデルや論証を検討します．Neuroscience-unresolved-issuesは，問い・証拠・検証方法を探すための索引を整えます．',
          'boundary': '問題の収録や文献の整理は，その問題を解決したことを意味しません．未解決とする根拠や研究の進展も，継続して見直す対象です．',
          'next': '範囲を限定した問題について，何を確かめれば一歩前進したと言えるかを明示し，着手しやすい検証課題へ具体化することを検討します．'},
-  'en': {'title': 'Unsolved',
+  'en': {'title': 'Neuroscience-unresolved-issues',
          'subtitle': 'Open problems in neuroscience',
          'status': 'Problem mapping & literature review',
          'tagline': 'What would move a question forward?',
@@ -462,7 +462,7 @@ PROJECTS = [{'id': 'unsolved',
                   'conditions that could refute a claim'],
          'relation': 'This collection offers a starting point for finding research questions relevant to '
                      'mind uploading. Theoretical Research examines models and arguments for individual '
-                     'questions; Unsolved organizes an index of questions, evidence, and methods for '
+                     'questions. Neuroscience-unresolved-issues organizes an index of questions, evidence, and methods for '
                      'investigating them.',
          'boundary': 'Including a problem or organizing its literature does not mean the problem has been '
                      'solved. The evidence for treating it as unresolved, and subsequent research '
@@ -483,7 +483,7 @@ PROJECTS = [{'id': 'unsolved',
          'work': ['観測可能性，状態の同定，構造と機能の関係に関する課題の定式化',
                   '機能の同等性，近似誤差，学習・計算の条件の検討',
                   '仮説，論証の候補，反例，生物学的に確かめる条件の整理'],
-         'relation': '実装や実験の前提になる「何を測り，何を比較するか」を明確にする基礎研究です．Unsolvedで整理する問いに対して，特定の仮定から導ける結論や限界を検討します．',
+         'relation': '実装や実験の前提になる「何を測り，何を比較するか」を明確にする基礎研究です．Neuroscience-unresolved-issuesで整理する問いに対して，特定の仮定から導ける結論や限界を検討します．',
          'boundary': '数理モデル内の結論と，実際の脳についての実証的な主張を区別します．意識や主体の連続性については，仮定と検証可能性を明示しながら検討します．',
          'next': '仮定を限定して扱える問いを選び，結論だけでなく，反例や実験で判定できる条件も示すことを検討します．'},
   'en': {'title': 'Theoretical Research',
@@ -503,7 +503,7 @@ PROJECTS = [{'id': 'unsolved',
                   'Organizing hypotheses, candidate arguments, counterexamples, and conditions requiring '
                   'biological tests'],
          'relation': 'This foundational research clarifies what to measure and compare before '
-                     'implementation or experimentation. For questions organized in Unsolved, it examines '
+                     'implementation or experimentation. For questions organized in Neuroscience-unresolved-issues, it examines '
                      'the conclusions and limits that follow from particular assumptions.',
          'boundary': 'We distinguish conclusions within mathematical models from empirical claims about '
                      'real brains. Questions about continuity of consciousness and of the experiencing '
