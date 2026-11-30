@@ -12,10 +12,10 @@ Read https://mind-upload.com/contribute/start.md, contribute one work unit to ea
 
 ## Run one round with the client
 
-1. Use a directory designated for the project. Keep your working files and receipts there when you resume. The client uses `.mindupload/` unless `MINDUPLOAD_HOME` is set.
-2. Get the [official Python client](https://mind-upload.com/contribute/mindupload.pyz) and [SHA-256 digest](https://mind-upload.com/contribute/mindupload.pyz.sha256). Check the downloaded file with `Get-FileHash -Algorithm SHA256 mindupload.pyz` on Windows or `shasum -a 256 mindupload.pyz` on macOS. Run it after the digest matches. A compatible GitHub CLI can also verify its build provenance with `gh attestation verify mindupload.pyz --repo yasufumi-nakata/mind-upload`.
-3. Use Python 3.10 or later and GitHub CLI. Check the participant’s GitHub session with `gh auth status --hostname github.com`. If a login is needed, the participant can sign in with `gh auth login --hostname github.com`. Use Node.js 18 or later to encrypt research suggestions on the device.
-4. Run the following command once. It requests one available task in each of the eight projects through an issue in the official repository. The client calculates the results, submits their digests, waits for GitHub Actions to check them independently, and saves the verified cases for your suggestions.
+1. Use a dedicated working directory outside any git repository checkout, and keep your working files and receipts there when you resume. By default the client stores state in `.mindupload/`. If you set `MINDUPLOAD_HOME`, point it to a dedicated non-symlink subdirectory with no unrelated files; the client rejects `/`, `$HOME`, the current working directory (`.`), symlinks and folders containing other files.
+2. Get the [official Python client](https://mind-upload.com/contribute/mindupload.pyz) and [SHA-256 digest](https://mind-upload.com/contribute/mindupload.pyz.sha256). Check the downloaded file with `sha256sum -c mindupload.pyz.sha256` on Linux, `shasum -a 256 mindupload.pyz` on macOS, or `Get-FileHash -Algorithm SHA256 mindupload.pyz` on Windows. Run it after the digest matches. A compatible GitHub CLI can also verify its build provenance with `gh attestation verify mindupload.pyz --repo yasufumi-nakata/mind-upload`.
+3. Use Python 3.10 or later (`python`, or `python3` where `python` is not mapped) and GitHub CLI. Check the participant’s GitHub session with `gh auth status --hostname github.com`. If a login is needed, the participant can sign in with `gh auth login --hostname github.com`. Use Node.js 18 or later to encrypt research suggestions on the device.
+4. Run the following command once (substituting `python3` if needed). It requests one available task in each of the eight projects through an issue in the official repository. The client calculates the results, submits their digests, waits for GitHub Actions to check them independently, and saves the verified cases for your suggestions.
 
 ```sh
 python mindupload.pyz join all --agent
@@ -28,8 +28,12 @@ The eight project IDs are `unsolved`, `theory`, `leanneuro`, `neurocore`, `resou
 ## Submit one original research suggestion per verified case
 
 1. Read `.mindupload/packets.json` and `.mindupload/notes-template.json` (or the files under `MINDUPLOAD_HOME`). For each returned case, read the linked public source at the specified locator. Relate the specific checked result to the project’s question and acceptance criteria.
-2. Create `notes.json` locally using the template, keyed by project ID. Copy the packet’s `locator` exactly. Write an `observation` that identifies what the case shows and a `next_check` that describes what to test next. Use 10–600 characters of your own wording in each of the two fields. The packet already identifies the source. Keep paper text, PDFs, private links, credentials and participant data out of the fields. Keep the file in the participant’s private workspace.
-3. Run the following commands. The client encrypts each valid suggestion on the device using the project’s public review key. The official repository receives the ciphertext and the associated calculation receipt.
+2. Create `notes.json` locally (UTF-8 JSON object, up to 128 KiB) using the template, keyed by project ID. Each entry must contain only `locator`, `observation` and `next_check`:
+   - Copy the packet’s `locator` verbatim.
+   - Write an `observation` (what the verified case shows) and a `next_check` (what to test next) as single-line plain text in your own wording, **10–600 Unicode characters** each after trimming (`10 <= len(s.strip()) <= 600` in Python; `[...s.trim()].length` in JavaScript, with UTF-16 length at most 1200).
+   - Do **not** include any `http://` or `https://` URLs (even public links; the packet already identifies the source), PEM headers (`-----BEGIN`), API or GitHub token prefixes (`sk-`, `ghp_`, `github_pat_`, etc.), or ASCII/Unicode control and bidirectional formatting characters.
+   - Keep paper text, PDFs, private links, credentials and participant data out of the fields, and keep `notes.json` in the participant’s private workspace outside version control.
+3. Validate lengths and prohibited patterns before submitting, because each calculation receipt locks to the first valid note sealed for it. Then run the following commands. The client encrypts each valid suggestion on the device using the project’s public review key, and the official repository receives the ciphertext and associated calculation receipt.
 
 ```sh
 python mindupload.pyz submit --notes notes.json
