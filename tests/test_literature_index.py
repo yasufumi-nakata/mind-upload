@@ -55,14 +55,24 @@ class LiteratureIndexTests(unittest.TestCase):
         self.assertEqual(len(REFS), sum(index['counts']['by_category'].values()))
 
     def test_mentions_are_real_bilingual_page_sections(self):
+        page_url = runpy.run_path(str(ROOT / 'content/paths.py'))['page_url']
+        page_for_url = {page_url(key, lang): key for key in PAGES for lang in ('ja', 'en')}
         for record in make_index(REFS, PAGES, DATE)['records']:
             self.assertEqual({'ja', 'en'}, {mention['lang'] for mention in record['mentions']})
             for mention in record['mentions']:
                 path, anchor = mention['url'].split('#')
-                page = Path(path).stem
+                page = page_for_url[path]
                 section = next(section for section in PAGES[page]['sections'] if section['id'] == anchor)
                 self.assertIn('[[' + record['id'] + ']]', section['body'][mention['lang']])
                 self.assertEqual(mention['lang'] == 'ja', path.startswith('/ja/'))
+
+    def test_project_examples_have_bilingual_citations(self):
+        index = make_index(REFS, PAGES, DATE)
+        urls = {m['url'] for rec in index['records'] for m in rec['mentions']}
+        for key in PAGES:
+            if key.startswith('projects/') and key != 'projects/index':
+                for prefix in ('/', '/ja/'):
+                    self.assertIn(prefix + key.removesuffix('index') + '#evidence-example', urls)
 
     def test_index_output_matches_the_source(self):
         self.assertEqual(make_index(REFS, PAGES, DATE), json.loads((ROOT / 'data/literature-index.json').read_text()))

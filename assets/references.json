@@ -4129,15 +4129,15 @@
     "type": "journalArticle",
     "url": "https://doi.org/10.1038/s41586-023-06683-4",
     "category": "同定・検証・逆問題",
-    "accessed": "2026-11-06",
+    "accessed": "2026-11-30",
     "metadata_verified": "Publisher/PMC full-text XML front matter, 2026-11-06",
     "fulltext_status": "text",
     "citation_eligible": true,
     "reading_status": "fulltext_reviewed",
     "publication_status": "peer_reviewed",
     "review_scope": {
-      "ja": "PMCの全文XML：本文・Methods・図説明・掲載された式・参考文献を確認しました。図像自体、別添補足、元データは今回確認していません。",
-      "en": "PMC full-text XML: article text, Methods, captions, displayed equations and references reviewed. Figure images, separate supplements and source data were not inspected in this update."
+      "ja": "先の本文XML確認に加え、2026年11月30日に図2aの説明、方法、付属のSource Data Fig. 2内の振幅・検定値の2行列を照合し、自己応答を除くペアを再集計しました。他の補足・生の試行画像は再解析の対象外です。",
+      "en": "In addition to the earlier full-text XML review, on 30 November 2026 we checked the Figure 2a caption and methods and recounted off-diagonal pairs in the two Figure 2a matrices in Source Data Fig. 2. Other supplements and raw trial images were outside this reanalysis."
     }
   },
   {
@@ -4776,6 +4776,226 @@
     "review_scope": {
       "ja": "eLifeのHTMLの導入、共通時刻にそろえた多モダリティ記録の結果、考察、ソフトウェア構成の方法を確認しました。今回の追補に必要な本文を確認しました。関連する図説明を読みました。図像の目視、別添補足、元データ、コードの実行・追試は確認範囲に含みません。",
       "en": "eLife full-text HTML: introduction, multimodal/common-clock results, discussion and software-architecture methods. Scoped full-text review for this update. Figure captions were read where relevant; figure pixels, separate supplements, raw data and executable code were not independently inspected or reproduced."
+    }
+  },
+  {
+    "id": "BROOKSHIRE2024",
+    "title": "Data leakage in deep learning studies of translational EEG",
+    "authors": [
+      "Geoffrey Brookshire",
+      "Jake Kasper",
+      "Nicholas M. Blauch",
+      "Yunan Charles Wu",
+      "Ryan Glatt",
+      "David A. Merrill",
+      "Spencer Gerrol",
+      "Keith J. Yoder",
+      "Colin Quirk",
+      "Ché Lucero"
+    ],
+    "author_display": [
+      "Brookshire G",
+      "Kasper J",
+      "Blauch NM",
+      "Wu YC",
+      "Glatt R",
+      "Merrill DA",
+      "Gerrol S",
+      "Yoder KJ",
+      "Quirk C",
+      "Lucero C"
+    ],
+    "bibtex_authors": [
+      "Brookshire, Geoffrey",
+      "Kasper, Jake",
+      "Blauch, Nicholas M.",
+      "Wu, Yunan Charles",
+      "Glatt, Ryan",
+      "Merrill, David A.",
+      "Gerrol, Spencer",
+      "Yoder, Keith J.",
+      "Quirk, Colin",
+      "Lucero, Ché"
+    ],
+    "year": "2024",
+    "doi": "10.3389/fnins.2024.1373515",
+    "venue": "Frontiers in Neuroscience",
+    "volume": "18",
+    "issue": "",
+    "pages": "1373515",
+    "type": "journalArticle",
+    "url": "https://doi.org/10.3389/fnins.2024.1373515",
+    "category": "神経プロテーゼ・BCI",
+    "accessed": "2026-11-30",
+    "metadata_verified": "Crossref and article identity checked; DOI resolved to a Scopus EID, 2026-11-30",
+    "fulltext_status": "pdf",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed",
+    "publication_status": "peer_reviewed",
+    "review_scope": {
+      "ja": "出版社版11頁中の方法2.4、結果3.1、考察4（PDF 3–8頁）で、参加者の分割と区間の分割を比較する条件・結果を確認しました。 図像、別添、元データの独立検証は対象外です。",
+      "en": "Publisher PDF, pp. 3–8 of 11. Methods 2.4, Results 3.1 and Discussion 4 were checked for the comparison of subject-wise and segment-wise splits. Figure images, separate supplements and raw data were outside this review."
+    }
+  },
+  {
+    "id": "PERNET2019",
+    "title": "EEG-BIDS, an extension to the brain imaging data structure for electroencephalography",
+    "authors": [
+      "Cyril R. Pernet",
+      "Stefan Appelhoff",
+      "Krzysztof J. Gorgolewski",
+      "Guillaume Flandin",
+      "Christophe Phillips",
+      "Arnaud Delorme",
+      "Robert Oostenveld"
+    ],
+    "author_display": [
+      "Pernet CR",
+      "Appelhoff S",
+      "Gorgolewski KJ",
+      "Flandin G",
+      "Phillips C",
+      "Delorme A",
+      "Oostenveld R"
+    ],
+    "bibtex_authors": [
+      "Pernet, Cyril R.",
+      "Appelhoff, Stefan",
+      "Gorgolewski, Krzysztof J.",
+      "Flandin, Guillaume",
+      "Phillips, Christophe",
+      "Delorme, Arnaud",
+      "Oostenveld, Robert"
+    ],
+    "year": "2019",
+    "doi": "10.1038/s41597-019-0104-8",
+    "venue": "Scientific Data",
+    "volume": "6",
+    "issue": "1",
+    "pages": "103",
+    "type": "journalArticle",
+    "url": "https://doi.org/10.1038/s41597-019-0104-8",
+    "category": "シミュレーション・計算基盤",
+    "accessed": "2026-11-30",
+    "metadata_verified": "Crossref and article identity checked; DOI resolved to a Scopus EID, 2026-11-30",
+    "fulltext_status": "pdf",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed",
+    "publication_status": "peer_reviewed",
+    "review_scope": {
+      "ja": "全5頁の本文で、電極とチャンネルの区別、データ構造、品質記述、検証例を確認し、図1の説明を読みました。 図像、別添、元データの独立検証は対象外です。",
+      "en": "Five-page article. We checked the electrode/channel distinction, file layout, quality metadata and validation examples in the text, and read the Figure 1 caption. Figure images, separate supplements and raw data were outside this review."
+    }
+  },
+  {
+    "id": "ANDERSON2020",
+    "title": "BOINC: A Platform for Volunteer Computing",
+    "authors": [
+      "David P. Anderson"
+    ],
+    "author_display": [
+      "Anderson DP"
+    ],
+    "bibtex_authors": [
+      "Anderson, David P."
+    ],
+    "year": "2020",
+    "doi": "10.1007/s10723-019-09497-9",
+    "venue": "Journal of Grid Computing",
+    "volume": "18",
+    "issue": "1",
+    "pages": "99-122",
+    "type": "journalArticle",
+    "url": "https://doi.org/10.1007/s10723-019-09497-9",
+    "category": "シミュレーション・計算基盤",
+    "accessed": "2026-11-30",
+    "metadata_verified": "Crossref and article identity checked; DOI resolved to a Scopus EID, 2026-11-30",
+    "fulltext_status": "pdf",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed",
+    "publication_status": "peer_reviewed",
+    "review_scope": {
+      "ja": "雑誌論文に対応する著者公開稿（arXiv:1903.01699）のPDF 8–9、16頁で、結果の比較、必要な一致数、計算環境による数値差の扱いを確認しました。 図像、別添、元データの独立検証は対象外です。",
+      "en": "Author manuscript (arXiv:1903.01699), PDF pp. 8–9 and 16. We checked replicated validation, quorum and treatment of numerical differences across environments. Figure images, separate supplements and raw data were outside this review."
+    }
+  },
+  {
+    "id": "NUIJTEN2016",
+    "title": "The prevalence of statistical reporting errors in psychology (1985–2013)",
+    "authors": [
+      "Michèle B. Nuijten",
+      "Chris H. J. Hartgerink",
+      "Marcel A. L. M. van Assen",
+      "Sacha Epskamp",
+      "Jelte M. Wicherts"
+    ],
+    "author_display": [
+      "Nuijten MB",
+      "Hartgerink CHJ",
+      "van Assen MALM",
+      "Epskamp S",
+      "Wicherts JM"
+    ],
+    "bibtex_authors": [
+      "Nuijten, Michèle B.",
+      "Hartgerink, Chris H. J.",
+      "van Assen, Marcel A. L. M.",
+      "Epskamp, Sacha",
+      "Wicherts, Jelte M."
+    ],
+    "year": "2016",
+    "doi": "10.3758/s13428-015-0664-2",
+    "venue": "Behavior Research Methods",
+    "volume": "48",
+    "issue": "4",
+    "pages": "1205-1226",
+    "type": "journalArticle",
+    "url": "https://doi.org/10.3758/s13428-015-0664-2",
+    "category": "同定・検証",
+    "accessed": "2026-11-30",
+    "metadata_verified": "Crossref and article identity checked; DOI resolved to a Scopus EID, 2026-11-30",
+    "fulltext_status": "pdf",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed",
+    "publication_status": "peer_reviewed",
+    "review_scope": {
+      "ja": "出版社版の方法（PDF 2–4頁）と結果・考察で、再計算の対象となる統計表記、丸めの扱い、自動検出の限界を確認しました。 図像、別添、元データの独立検証は対象外です。",
+      "en": "Publisher article, especially PDF pp. 2–4, results and discussion. We checked eligible statistical formats, rounding and limitations of automated detection. Figure images, separate supplements and raw data were outside this review."
+    }
+  },
+  {
+    "id": "ROEDIGER2006",
+    "title": "Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention",
+    "authors": [
+      "Henry L. Roediger III",
+      "Jeffrey D. Karpicke"
+    ],
+    "author_display": [
+      "Roediger HL III",
+      "Karpicke JD"
+    ],
+    "bibtex_authors": [
+      "Roediger, III, Henry L.",
+      "Karpicke, Jeffrey D."
+    ],
+    "year": "2006",
+    "doi": "10.1111/j.1467-9280.2006.01693.x",
+    "venue": "Psychological Science",
+    "volume": "17",
+    "issue": "3",
+    "pages": "249-255",
+    "type": "journalArticle",
+    "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+    "category": "記憶・可塑性",
+    "accessed": "2026-11-30",
+    "metadata_verified": "Crossref and article identity checked; DOI resolved to a Scopus EID, 2026-11-30",
+    "fulltext_status": "pdf",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed",
+    "publication_status": "peer_reviewed",
+    "review_scope": {
+      "ja": "著者公開の掲載版で、実験1・2の学習条件、保持間隔、自由再生の結果と総合考察を確認しました（誌面249–255頁）。 図像、別添、元データの独立検証は対象外です。",
+      "en": "Author-hosted published article, pp. 249–255. We checked the learning conditions, retention intervals, free-recall results and discussion of Experiments 1 and 2. Figure images, separate supplements and raw data were outside this review."
     }
   }
 ]

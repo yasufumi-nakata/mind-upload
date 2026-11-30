@@ -1,7 +1,11 @@
 """Derived, public bibliography index. Never ingest a private discovery queue."""
 import re
 from collections import Counter
+from pathlib import Path
+from runpy import run_path
 from urllib.parse import unquote
+
+page_url = run_path(str(Path(__file__).with_name('paths.py')))['page_url']
 
 
 def normalize_doi(value):
@@ -39,9 +43,7 @@ def make_index(refs, pages, edition):
             for section in page['sections']:
                 for lang in ('ja', 'en'):
                     if f'[[{key}]]' in section['body'][lang]:
-                        prefix = '/ja/' if lang == 'ja' else '/'
-                        filename = 'index.html' if page_id == 'index' else page_id + '.html'
-                        mentions.append({'lang': lang, 'url': prefix + filename + '#' + section['id']})
+                        mentions.append({'lang': lang, 'url': page_url(page_id, lang) + '#' + section['id']})
         records.append({'id': key, 'title': ref['title'], 'authors': ref.get('authors', []),
                         'year': ref.get('year', ''), 'accessed': ref.get('accessed', ''), 'doi': normalize_doi(ref.get('doi', '')),
                         'url': ref['url'], 'category': ref['category'],
