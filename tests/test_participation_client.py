@@ -20,7 +20,8 @@ from participation import client
 from scripts import build_participation
 
 ROOT = Path(__file__).resolve().parents[1]
-SLUGS = [p["id"] for p in client.catalogue()["projects"]]
+SLUGS = [p["id"] for p in client.catalogue()["projects"] if not p.get("retired")]
+RETIRED = [p["id"] for p in client.catalogue()["projects"] if p.get("retired")]
 NOTE = {"locator": "evidence-example", "observation": "The observed finite cases retain the excluded sample count.",
         "next_check": "Compare the excluded counts in two adjacent synthetic assignments."}
 BRIDGE = """
@@ -154,7 +155,7 @@ class ParticipantTest(unittest.TestCase):
         path.write_text(json.dumps(obj), encoding="utf-8")
         return str(path)
 
-    def test_all_eight_share_one_issue_and_one_independently_verified_result_comment(self):
+    def test_all_projects_share_one_issue_and_one_independently_verified_result_comment(self):
         self.assertEqual(self.cli("join", "all", "--agent"), 0)
         self.assertEqual([q["kind"] for _, q in self.git.posts], ["claim", "results"])
         self.assertEqual({n for n, _ in self.git.posts}, {1})
@@ -162,7 +163,7 @@ class ParticipantTest(unittest.TestCase):
         self.assertTrue(all(set(i) == {"project", "seed", "generation", "digest"} for i in self.git.posts[1][1]["items"]))
         self.assertEqual(set(self.packets()), set(SLUGS))
         self.assertTrue(all(v["receipt"] == v["receipt_id"] for v in self.packets().values()))
-        self.assertEqual(len({v["receipt_id"] for v in self.packets().values()}), 8)
+        self.assertEqual(len({v["receipt_id"] for v in self.packets().values()}), len(SLUGS))
         self.assertTrue(all(v == {"locator":"evidence-example", "observation":"", "next_check":""} for v in
                             json.loads((self.home / "notes-template.json").read_text()).values()))
         self.assertEqual(self.cli("join", "all"), 0)
@@ -179,6 +180,15 @@ class ParticipantTest(unittest.TestCase):
         if os.name != "nt":
             self.assertEqual(self.home.stat().st_mode & 0o777, 0o700)
             self.assertEqual((self.home / "github.sqlite3").stat().st_mode & 0o777, 0o600)
+
+    def test_a_retired_task_is_never_requested_and_reaches_no_issue(self):
+        self.assertEqual(RETIRED, ["engram"])
+        self.assertEqual(self.cli("join", "engram"), 1)
+        self.assertEqual(self.events[-1]["state"], "error")
+        self.assertEqual(self.git.posts, [])
+        self.assertEqual(self.cli("join", "all", "--agent"), 0)
+        self.assertNotIn("engram", self.git.posts[0][1]["projects"])
+        self.assertNotIn("engram", self.packets())
 
     def test_repeated_rounds_archive_all_projects_and_allow_targeted_earlier_notes(self):
         self.assertEqual(self.cli("join", "all", "--until-idle", "--rounds", "2", "--agent"), 0)
@@ -205,7 +215,7 @@ class ParticipantTest(unittest.TestCase):
             self.assertEqual(self.cli("join","all","--minutes","1","--rounds","5"), 0)
         self.assertEqual(self.events[-1]["reason"], "time_limit")
         self.assertEqual(len(self.git.issues), 1)
-        self.assertEqual(len(self.packets()), 8)
+        self.assertEqual(len(self.packets()), len(SLUGS))
         for flag in ("--rounds", "--minutes"):
             self.assertEqual(self.cli("join","all",flag,"0"), 1)
         self.assertEqual(len(self.git.issues), 1)
@@ -231,9 +241,9 @@ class ParticipantTest(unittest.TestCase):
                 return {"v":2, "kind":"claim", "id":rid, "jobs":[]}
             return exchange(db, rid, owner, login)
         with patch.object(client, "exchange", side_effect=finite_queue):
-            self.assertEqual(self.cli("join","engram","--until-idle"), 0)
+            self.assertEqual(self.cli("join","openri","--until-idle"), 0)
         self.assertEqual(self.events[-1], {"state":"session_finished", "reason":"no_work","rounds":2,
-                                           "accepted_by_project":{"engram":2}})
+                                           "accepted_by_project":{"openri":2}})
         self.assertEqual(len(empty_claims), 1)
 
     def test_pause_between_rounds_and_continue_with_next_seed(self):
@@ -268,7 +278,7 @@ class ParticipantTest(unittest.TestCase):
         self.assertEqual(self.cli("join", "all"), 1)
         self.assertEqual(self.cli("join", "all"), 1)
         self.assertEqual(self.cli("join", "all"), 0)
-        self.assertEqual(len(self.packets()), 8)
+        self.assertEqual(len(self.packets()), len(SLUGS))
         self.assertEqual(len(self.git.issues), 1)
         self.assertEqual(len(self.git.posts), 2)
 
@@ -278,7 +288,7 @@ class ParticipantTest(unittest.TestCase):
             runs = [pool.submit(self.cli, "join", "all") for _ in range(2)]
             self.assertEqual([j.result(timeout=20) for j in runs], [0, 0])
         self.assertEqual(len(self.git.posts), 2)
-        self.assertEqual(len(self.packets()), 8)
+        self.assertEqual(len(self.packets()), len(SLUGS))
 
     def test_forged_reply_on_first_page_is_ignored_and_late_actions_reply_can_resume(self):
         self.git.forgery = self.git.hide = True
@@ -316,7 +326,7 @@ class ParticipantTest(unittest.TestCase):
         self.assertEqual(self.cli("submit", "--notes", path), 0)
         batches = [q for _, q in self.git.posts if q["kind"] == "notes"]
         self.assertEqual(len(batches), 1)
-        self.assertEqual(len(batches[0]["items"]), 8)
+        self.assertEqual(len(batches[0]["items"]), len(SLUGS))
         self.assertTrue(all(set(i) == {"receipt_id", "envelope"} for i in batches[0]["items"]))
         self.assertNotIn(NOTE["observation"], json.dumps(self.git.posts) + json.dumps(self.events))
         self.assertNotIn(NOTE["observation"].encode(), (self.home / "github.sqlite3").read_bytes())
@@ -334,7 +344,7 @@ class ParticipantTest(unittest.TestCase):
         self.assertEqual(self.cli("submit", "--notes", path), 1)
         self.assertEqual(len(self.git.posts), 3)
 
-    def test_failed_gpu_sends_the_other_seven_and_later_completes_the_original_issue(self):
+    def test_failed_gpu_sends_the_other_projects_and_later_completes_the_original_issue(self):
         with patch.object(client.gpu, "solve_gpu", side_effect=client.gpu.GPUUnavailable("unavailable")):
             self.assertEqual(self.cli("join", "all", "--gpu"), 1)
         self.assertEqual(set(self.packets()), set(SLUGS) - {"neurocore"})
@@ -343,20 +353,20 @@ class ParticipantTest(unittest.TestCase):
             self.assertEqual(self.cli("join", "all", "--gpu"), 0)
             run.assert_called_once_with(0)
         self.assertEqual(self.packets()["neurocore"]["backend"], "gpu")
-        self.assertEqual([len(q["items"]) for _, q in self.git.posts if q["kind"] == "results"], [7, 1])
+        self.assertEqual([len(q["items"]) for _, q in self.git.posts if q["kind"] == "results"], [len(SLUGS) - 1, 1])
         self.assertEqual(self.cli("join", "theory", "--gpu"), 1)
 
     def test_lease_expiration_is_terminal_and_new_round_can_claim_a_new_generation(self):
         self.git.hide = True
-        self.assertEqual(self.cli("join", "engram"), 1)
+        self.assertEqual(self.cli("join", "openri"), 1)
         self.git.clock += 3601
         self.git.hide = False
-        self.assertEqual(self.cli("join", "engram"), 1)
+        self.assertEqual(self.cli("join", "openri"), 1)
         self.assertTrue(any("lease_expired" in e.get("reason","") for e in self.events))
-        self.assertEqual(self.cli("join", "engram"), 0)
-        self.assertEqual(self.packets()["engram"]["generation"], 2)
+        self.assertEqual(self.cli("join", "openri"), 0)
+        self.assertEqual(self.packets()["openri"]["generation"], 2)
 
-    def test_independent_rejection_of_one_bad_digest_preserves_the_other_seven_results(self):
+    def test_independent_rejection_of_one_bad_digest_preserves_the_other_results(self):
         with patch.object(client.gpu, "solve_gpu", return_value={"incorrect_fixture": 1}):
             self.assertEqual(self.cli("join", "all", "--gpu"), 1)
         self.assertEqual(set(self.packets()), set(SLUGS) - {"neurocore"})
@@ -383,11 +393,11 @@ class ParticipantTest(unittest.TestCase):
 
     def test_local_controls_and_status_do_not_change_github_credentials(self):
         self.assertEqual(self.cli("pause"), 0)
-        self.assertEqual(self.cli("join", "engram"), 1)
+        self.assertEqual(self.cli("join", "openri"), 1)
         self.assertEqual(self.cli("status"), 0)
         self.assertEqual(self.events[-1]["mode"], "paused")
         self.assertEqual(self.cli("resume"), 0)
-        self.assertEqual(self.cli("join", "engram"), 0)
+        self.assertEqual(self.cli("join", "openri"), 0)
         self.assertEqual(self.cli("stop"), 0)
         self.assertEqual(self.cli("resume"), 0)
         self.assertEqual(self.cli("revoke"), 0)

@@ -32,7 +32,8 @@
 
   function checkedCounts(data) {
     if (data.version !== grid.dataset.planVersion || !Number.isSafeInteger(data.updated_at) || data.updated_at <= 0 ||
-        !Array.isArray(data.projects) || data.projects.length !== cards.length) {
+        !Array.isArray(data.projects) || data.projects.length < cards.length || data.projects.length > 64) {
+      // The register also keeps rows for retired tasks, so it can be longer than this page.
       throw new Error('Incomplete register');
     }
     const counts = new Map();

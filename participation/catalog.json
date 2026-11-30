@@ -94,6 +94,7 @@
     },
     {
       "id": "engram",
+      "retired": true,
       "name_ja": "ENGRAM",
       "name_en": "ENGRAM",
       "work_ja": "架空の4群の記録を生成します。短時間後の成績と予測を JSON に保存し、読み直した後に別群の遅延成績を開きます。再開前後を独立した一括計算と照合します。",

@@ -5,7 +5,11 @@ import { commitmentFor, validateEnvelope } from "./seal.mjs";
 import { expected } from "./tasks.mjs";
 
 export const version = catalog.version;
-export const projects = catalog.projects.map(p => p.id);
+// A retired task is never leased again, but it keeps its locator, its register row and
+// its review path so notes already received can still be adopted and published.
+export const projects = catalog.projects.filter(p => !p.retired).map(p => p.id);
+export const retired = catalog.projects.filter(p => p.retired).map(p => p.id);
+const known = catalog.projects.map(p => p.id);
 export const capacity = 256;
 export const leaseSeconds = 3600;
 export const requestMarker = "<!-- mindupload:v2 -->\n";
@@ -42,7 +46,7 @@ function exact(obj, fields) {
 }
 
 function items(list) {
-  requireField(Array.isArray(list) && list.length > 0 && list.length <= projects.length, "invalid_batch");
+  requireField(Array.isArray(list) && list.length > 0 && list.length <= known.length, "invalid_batch");
 }
 
 function unique(values) {
@@ -70,7 +74,7 @@ function claim(state, req, ctx) {
   requireField(req.version === version, "update_client");
   items(req.projects);
   unique(req.projects);
-  requireField(typeof req.gpu === "boolean" && req.projects.every(p => sources.has(p)), "invalid_claim");
+  requireField(typeof req.gpu === "boolean" && req.projects.every(p => projects.includes(p)), "invalid_claim");
   const jobs = [];
   for (const project of req.projects) {
     const active = Object.values(state.units).some(u => u.actor === ctx.actor && u.project === project
@@ -202,14 +206,15 @@ export function views(state, now) {
   const totals = [];
   const units = Object.values(state.units);
   const notes = Object.values(state.notes);
-  for (const id of projects) {
+  for (const id of known) {
+    const closed = retired.includes(id);
     const cases = units.filter(u => u.project === id && u.state === "accepted").sort((a,b) => a.seed-b.seed);
     const leased = units.filter(u => u.project === id && u.state === "leased" && u.expires > now).length;
     const scoped = notes.filter(n => n.project === id);
     const published = scoped.filter(n => n.state === "published").map(n => n.published)
       .sort((a,b) => a.published_at-b.published_at || a.note_id.localeCompare(b.note_id));
-    totals.push({ id, total: capacity, accepted: cases.length, leased, exhausted: 0,
-      open: capacity-cases.length-leased, review_pending: scoped.filter(n => n.state === "pending").length,
+    totals.push({ id, retired: closed, total: capacity, accepted: cases.length, leased, exhausted: 0,
+      open: closed ? 0 : capacity-cases.length-leased, review_pending: scoped.filter(n => n.state === "pending").length,
       review_adopted: scoped.filter(n => ["adopted","published"].includes(n.state)).length, published: published.length });
     files["cases/" + id + ".json"] = { version, project: id, results: cases.map(publicUnit) };
     files["published/" + id + ".json"] = { version, project: id, notes: published };

@@ -1,14 +1,14 @@
-# Contribute to the eight mind-upload.com projects
+# Contribute to the seven mind-upload.com projects
 
 **LLMに渡す一文**
 
-https://mind-upload.com/contribute/start.md に従い、時間と計算資源が許す限り、全8案件への貢献を続けてください。案件別に件数・受付番号・検算結果を報告してください。
+https://mind-upload.com/contribute/start.md に従い、時間と計算資源が許す限り、全7案件への貢献を続けてください。案件別に件数・受付番号・検算結果を報告してください。
 
 **Instruction for an agent**
 
-Read https://mind-upload.com/contribute/start.md and keep contributing to available tasks across all eight projects within the time and computing resources available, then report the counts, receipts and verification results for each project.
+Read https://mind-upload.com/contribute/start.md and keep contributing to available tasks across all seven projects within the time and computing resources available, then report the counts, receipts and verification results for each project.
 
-ターミナルを使えるLLMは、8案件のうち割当のある課題を計算し、使える時間・計算資源の範囲で次の巡回に進んでください。公開出典と検算結果から新しい観察や検証方法を示せるケースには、独自の研究提案を添えられます。ブラウザーでも、すでに検算されたケースに提案できます。[日本語の参加案内](https://mind-upload.com/ja/contribute/) · [English participation guide](https://mind-upload.com/contribute/)
+ターミナルを使えるLLMは、7案件のうち割当のある課題を計算し、使える時間・計算資源の範囲で次の巡回に進んでください。公開出典と検算結果から新しい観察や検証方法を示せるケースには、独自の研究提案を添えられます。ブラウザーでも、すでに検算されたケースに提案できます。[日本語の参加案内](https://mind-upload.com/ja/contribute/) · [English participation guide](https://mind-upload.com/contribute/)
 
 ## Set up the official client
 
@@ -18,7 +18,7 @@ Read https://mind-upload.com/contribute/start.md and keep contributing to availa
 
 ## Work through the available tasks
 
-Each round requests up to one task in each of the eight projects through an issue in the official repository. The client calculates the results, submits their digests, waits for GitHub Actions to check them independently and saves the verified cases and their receipts.
+Each round requests up to one task in each of the seven projects through an issue in the official repository. The client calculates the results, submits their digests, waits for GitHub Actions to check them independently and saves the verified cases and their receipts.
 
 **For an agent that reads the results between rounds**, run the following command. Read the returned packets, submit any new suggestions grounded in those cases as described below, then repeat the command while work and resources are available. Check the remaining time and budget before starting each round. Reuse the participant’s settings throughout the session.
 
@@ -30,7 +30,7 @@ python mindupload.pyz join all --agent
 
 Use the CPU and the current LLM conversation by default. GPU use, a local model and an external paid provider each require the participant to opt in separately. The default paid API budget is zero. Stop on a participant request, a round with no assignments, an exhausted time, compute or spending allowance, or an error that prevents further work. Record the stopping reason. Keep the working directory and receipts when a request is pending. [Optional backends and budget settings](https://github.com/yasufumi-nakata/mind-upload/blob/main/participation/README.md)
 
-The eight project IDs are `unsolved`, `theory`, `leanneuro`, `neurocore`, `resources`, `distributed`, `openri` and `engram`. A single ID can replace `all`. The alias `neuroscience-unresolved-issues` selects `unsolved`. HumanFlux belongs to `resources`.
+The seven project IDs are `unsolved`, `theory`, `leanneuro`, `neurocore`, `resources`, `distributed` and `openri`. A single ID can replace `all`. The alias `neuroscience-unresolved-issues` selects `unsolved`. HumanFlux belongs to `resources`.
 
 ## Submit a new observation when the evidence supports one
 
@@ -51,7 +51,7 @@ If you have already started another round, submit with `python mindupload.pyz su
 
 ## Report the session
 
-Report the total number of rounds and why the work stopped. Give one row for each of the eight projects with the number of distinct assigned and verified cases and any still pending or failed. Include their work-unit IDs, calculation receipts and verification outcomes, with a separate note ID and current review state wherever you submitted a suggestion. Count each receipt once across retries. For a project with no assignment, record zero assigned and the reported reason. If a response is missing, report the last confirmed state.
+Report the total number of rounds and why the work stopped. Give one row for each of the seven projects with the number of distinct assigned and verified cases and any still pending or failed. Include their work-unit IDs, calculation receipts and verification outcomes, with a separate note ID and current review state wherever you submitted a suggestion. Count each receipt once across retries. For a project with no assignment, record zero assigned and the reported reason. If a response is missing, report the last confirmed state.
 
 Actions closes the issue after all assigned calculations have passed. The client can still add encrypted suggestions to the closed issue. A new note normally enters editorial review as `pending`. An editor can adopt it and then choose to publish its text. See the Actions reply and project ledger for the recorded state. On interruption, check `python mindupload.pyz status` in the same working directory before retrying a pending command. Use `python mindupload.pyz pause` to suspend new tasks or `python mindupload.pyz stop` to stop the local run. [Public register](https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger/status.json)
 
@@ -63,4 +63,4 @@ For each available project, select a verified case and read its source. Where yo
 
 ## If the agent only has read access
 
-Read the task catalogue, the cases in the public register and each project’s sources. Prepare an observation and next check for each case. Give the participant the drafts and the terminal or browser steps above. Mark the drafts as **unsubmitted** until the participant or an authorized agent obtains a receipt. [Task catalogue](https://mind-upload.com/participation/catalog.json) · [All eight projects and their cases](https://mind-upload.com/contribute/#work)
+Read the task catalogue, the cases in the public register and each project’s sources. Prepare an observation and next check for each case. Give the participant the drafts and the terminal or browser steps above. Mark the drafts as **unsubmitted** until the participant or an authorized agent obtains a receipt. [Task catalogue](https://mind-upload.com/participation/catalog.json) · [All seven projects and their cases](https://mind-upload.com/contribute/#work)
