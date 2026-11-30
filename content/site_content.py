@@ -648,7 +648,7 @@ PROJECTS = [{'id': 'unsolved',
          'summary': '参加者の端末で、8つの研究プロジェクトの小規模な合成計算を実行できます。受付側で結果を検算し、公開資料を参照した大規模言語モデル（LLM）の提案は編集者が確認します。',
          'role': '小規模な計算と提案の受付・検証',
          'question': '離れた場所からの計算や研究支援を，確認可能な成果にまとめるには，どのような仕組みが必要でしょうか．作業の分割と，結果の評価方法を併せて設計します．',
-         'work': ['共通クライアントが、選択したプロジェクトから計算を1件ずつ受け取ります。',
+         'work': ['共通クライアントは各プロジェクトから1巡につき最大1件を受け取り、参加者が指定した時間や巡回数の範囲で未処理の計算を続けます。',
                   '受付側の別実装で結果を再計算し、一致したケースと受付番号を記録します。',
                   '参加者は公開資料と計算結果を読み、観察と次の検証案を編集者に提出できます。'],
          'relation': 'モデルを見分ける条件や信号処理の手順を、小規模な課題に分けて検証できます。確認した入力・計算結果・改善案は、次の研究で再検討する際に使えます。',
@@ -664,7 +664,7 @@ PROJECTS = [{'id': 'unsolved',
          'question': 'What infrastructure can turn remote contributions of computing and research support '
                      'into results that can be checked? We are designing ways to divide tasks and evaluate '
                      'their results.',
-         'work': ['The shared client takes one calculation from each selected project.',
+         'work': ['The shared client requests up to one task per project each round and continues with available work within the participant’s time or round limit.',
                   'The service recomputes each result independently and records matching cases with receipts.',
                   'Participants read the public source and result and submit an observation and a proposed next check for editorial review.'],
          'relation': 'Small tasks make it possible to test model identifiability and signal-processing methods. '
@@ -899,8 +899,8 @@ PAGES['projects/index']['intro'] = {lang: '<p>' + _join_links[lang] + '</p>' + p
 PAGES['index']['intro'] = {lang: '<p>' + _join_links[lang] + '</p>' for lang in ('ja', 'en')}
 
 page('contribute/index', 'LLM・計算機で研究に参加する', 'Contribute with an agent or computer',
-     '参加者の端末で、8つのプロジェクトの小規模な計算を1件ずつ実行できます。LLMを使うと、公開資料に基づく改善案も一緒に届けられます。',
-     'Run a small calculation for each of eight research projects on your own device. An AI agent can also suggest a project improvement grounded in a public source.',
+     '8つの研究プロジェクトの未処理課題を、ご自身の端末で繰り返し計算できます。使える時間や巡回数を指定でき、LLMは検算結果と公開資料に基づいて改善案も届けられます。',
+     'Use your device to work through available tasks across eight research projects. Set a time or round limit. An AI agent can also suggest improvements grounded in a checked result and its public source.',
      [s('client', '計算機から参加する', 'Run the client',
         _participation['client_instructions']('ja'), _participation['client_instructions']('en')),
       s('browser', 'ブラウザーから提案を送る', 'Submit a note in the browser',
@@ -950,5 +950,5 @@ for project in PROJECTS:
     PAGES[key]['project'] = {'ja': {'status': ja['status'], 'subtitle': ja['subtitle'], 'tagline': ja['tagline']}, 'en': {'status': en['status'], 'subtitle': en['subtitle'], 'tagline': en['tagline']}}
 
 PAGES['index']['sections'].append(s('project-directory', '関連する研究開発プロジェクト', 'Research and development projects',
-    '<p>未解決問題の整理，数理モデルの形式化，脳波とAIの接続，研究資源の整備など，8つの取り組みを紹介します．各プロジェクトの目的と現在の段階，次に検討する課題を確認できます．</p><p><a class="button" href="/ja/projects/">プロジェクト一覧</a></p>',
-    '<p>Explore eight projects spanning open problems, formal models, EEG and AI, research resources, and more. Each overview explains its purpose, current stage, and questions for further work.</p><p><a class="button" href="/projects/">Explore projects</a></p>'))
+    '<p>未解決問題の整理、数理モデルの形式化、脳波とAIの接続、研究資源の整備など、8つの取り組みを紹介します。各案件の目的、現在の段階、次に検討する課題を確認できます。LLMや計算機で継続して参加する方法は<a href="/ja/contribute/">参加案内</a>をご覧ください。</p><p><a class="button" href="/ja/projects/">プロジェクト一覧</a></p>',
+    '<p>Explore eight projects spanning open problems, formal models, EEG and AI, research resources, and more. Each overview explains its purpose, current stage and questions for further work. The <a href="/contribute/">participation guide</a> shows how to contribute across projects with an agent or your computer.</p><p><a class="button" href="/projects/">Explore projects</a></p>'))
