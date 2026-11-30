@@ -5,13 +5,13 @@ from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((_ROOT / 'participation/catalog.json').read_text(encoding='utf-8'))
-CARDS = {card['id']: card for card in CATALOG['projects']}
+CARDS = {card['id']: card for card in CATALOG['projects'] if not card.get('retired')}
 REPOSITORY = 'https://github.com/yasufumi-nakata/mind-upload'
 LEDGER = 'https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger'
 STATUS_URL = LEDGER + '/status.json'
 PROMPTS = {
-    'ja': 'https://mind-upload.com/contribute/start.md に従い、時間と計算資源が許す限り、全8案件への貢献を続けてください。案件別に件数・受付番号・検算結果を報告してください。',
-    'en': 'Read https://mind-upload.com/contribute/start.md and keep contributing to available tasks across all eight projects within the time and computing resources available, then report the counts, receipts and verification results for each project.',
+    'ja': 'https://mind-upload.com/contribute/start.md に従い、時間と計算資源が許す限り、全7案件への貢献を続けてください。案件別に件数・受付番号・検算結果を報告してください。',
+    'en': 'Read https://mind-upload.com/contribute/start.md and keep contributing to available tasks across all seven projects within the time and computing resources available, then report the counts, receipts and verification results for each project.',
 }
 
 
@@ -39,7 +39,7 @@ def client_instructions(lang):
             '<ol class="join-steps"><li><a href="/contribute/mindupload.pyz" download>参加クライアントをダウンロード</a>し、'
             '<a href="/contribute/mindupload.pyz.sha256">SHA-256</a>を照合します。Python 3.10以降とGitHub CLIを使います。'
             '初回は <code>gh auth login --hostname github.com</code> で、ご自身のGitHubアカウントにログインしてください。</li>'
-            '<li><code>python mindupload.pyz join all --until-idle</code> で、8案件から受付中の課題を1件ずつ受け取り、'
+            '<li><code>python mindupload.pyz join all --until-idle</code> で、7案件から受付中の課題を1件ずつ受け取り、'
             '次の割当がなくなるまで巡回します。各巡回の計算結果をGitHub Actionsが検算し、ケースごとに受付番号を発行します。'
             'クライアントをインストール済みなら <code>mindupload join all --until-idle</code> でも実行できます。</li>'
             '<li>たとえば <code>join all --until-idle --rounds 3 --minutes 30</code> は、3巡または30分の早い方で次の割当を止めます。'
@@ -61,7 +61,7 @@ def client_instructions(lang):
         'and check its <a href="/contribute/mindupload.pyz.sha256">SHA-256 checksum</a>. Use Python 3.10 or later and GitHub CLI. '
         'On first use, sign in to your own GitHub account with <code>gh auth login --hostname github.com</code>.</li>'
         '<li>Run <code>python mindupload.pyz join all --until-idle</code>, or <code>mindupload join all --until-idle</code> with an installed client. '
-        'Each round requests one available task per project across all eight. The client continues until no tasks are assigned. '
+        'Each round requests one available task per project across all seven. The client continues until no tasks are assigned. '
         'GitHub Actions checks the results and issues a receipt for each verified case.</li>'
         '<li>For example, <code>join all --until-idle --rounds 3 --minutes 30</code> stops requesting tasks after three rounds or '
         '30 minutes, whichever comes first. A round already in progress finishes. To try a single round, use <code>join all</code>.</li>'
@@ -97,7 +97,7 @@ def browser_notes(lang):
     select_case = '検算済みのケース' if ja else 'Verified case'
     choice = '選択してください' if ja else 'Select a project'
     options = [f'<option value="">{choice}</option>']
-    for card in CATALOG['projects']:
+    for card in CARDS.values():
         slug = card['id']
         attrs = {
             'value': slug,
@@ -166,7 +166,7 @@ def live_work(lang):
         'published': '公開提案' if ja else 'Notes published',
     }
     panel = []
-    for card in CATALOG['projects']:
+    for card in CARDS.values():
         slug = card['id']
         project_path = f'{prefix}projects/{slug}/'
         source = card['source']

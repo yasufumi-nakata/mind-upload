@@ -645,7 +645,7 @@ PROJECTS = [{'id': 'unsolved',
          'subtitle': 'Distributed Mind Uploading',
          'status': '公開プロトタイプ',
          'tagline': '小さな貢献を，検証できる研究へつなぐ．',
-         'summary': '参加者の端末で、8つの研究プロジェクトの小規模な合成計算を実行できます。受付側で結果を検算し、公開資料を参照した大規模言語モデル（LLM）の提案は編集者が確認します。',
+         'summary': '参加者の端末で、7つの研究プロジェクトの小規模な合成計算を実行できます。受付側で結果を検算し、公開資料を参照した大規模言語モデル（LLM）の提案は編集者が確認します。',
          'role': '小規模な計算と提案の受付・検証',
          'question': '離れた場所からの計算や研究支援を，確認可能な成果にまとめるには，どのような仕組みが必要でしょうか．作業の分割と，結果の評価方法を併せて設計します．',
          'work': ['共通クライアントは各プロジェクトから1巡につき最大1件を受け取り、参加者が指定した時間や巡回数の範囲で未処理の計算を続けます。',
@@ -658,7 +658,7 @@ PROJECTS = [{'id': 'unsolved',
          'subtitle': 'Distributed Mind Uploading',
          'status': 'Public prototype',
          'tagline': 'Connect small contributions to research that can be checked.',
-         'summary': 'Participants can run small synthetic calculations for eight research projects on their devices. '
+         'summary': 'Participants can run small synthetic calculations for seven research projects on their devices. '
                     'A separate implementation checks each result, and editors review suggestions from large language models (LLMs) grounded in public sources.',
          'role': 'Receiving and checking calculations and research suggestions',
          'question': 'What infrastructure can turn remote contributions of computing and research support '
@@ -889,8 +889,8 @@ page('projects/index', 'プロジェクト', 'Projects',
      project_sections)
 PAGES['projects/index']['project_index'] = True
 _participation = runpy.run_path(str(Path(__file__).with_name('participation.py')))
-if set(_participation['CARDS']) != {project['id'] for project in PROJECTS}:
-    raise ValueError('The participation catalogue must cover every published project')
+if not {card['id'] for card in _participation['CATALOG']['projects']} <= {project['id'] for project in PROJECTS}:
+    raise ValueError('Every catalogued task must have a published project page')
 _join_links = {
     'ja': '<a class="button" href="/ja/contribute/">LLM・計算機で研究に参加する</a>',
     'en': '<a class="button" href="/contribute/">Contribute with an agent or computer</a>',
@@ -899,8 +899,8 @@ PAGES['projects/index']['intro'] = {lang: '<p>' + _join_links[lang] + '</p>' + p
 PAGES['index']['intro'] = {lang: '<p>' + _join_links[lang] + '</p>' for lang in ('ja', 'en')}
 
 page('contribute/index', 'LLM・計算機で研究に参加する', 'Contribute with an agent or computer',
-     '8つの研究プロジェクトの未処理課題を、ご自身の端末で繰り返し計算できます。使える時間や巡回数を指定でき、LLMは検算結果と公開資料に基づいて改善案も届けられます。',
-     'Use your device to work through available tasks across eight research projects. Set a time or round limit. An AI agent can also suggest improvements grounded in a checked result and its public source.',
+     '7つの研究プロジェクトの未処理課題を、ご自身の端末で繰り返し計算できます。使える時間や巡回数を指定でき、LLMは検算結果と公開資料に基づいて改善案も届けられます。',
+     'Use your device to work through available tasks across seven research projects. Set a time or round limit. An AI agent can also suggest improvements grounded in a checked result and its public source.',
      [s('client', '計算機から参加する', 'Run the client',
         _participation['client_instructions']('ja'), _participation['client_instructions']('en')),
       s('browser', 'ブラウザーから提案を送る', 'Submit a note in the browser',
@@ -928,8 +928,9 @@ for project in PROJECTS:
         example_ja += f'<p><a href="{artifact}">{label_ja}</a></p>'
         example_en += f'<p><a href="{artifact}">{label_en}</a></p>'
     sections.append(s('evidence-example', title_ja, title_en, example_ja, example_en))
-    sections.append(s('contribute', 'このプロジェクトに参加する', 'Contribute to this project',
-        _participation['project_entry'](project['id'], 'ja'), _participation['project_entry'](project['id'], 'en')))
+    if project['id'] in _participation['CARDS']:
+        sections.append(s('contribute', 'このプロジェクトに参加する', 'Contribute to this project',
+            _participation['project_entry'](project['id'], 'ja'), _participation['project_entry'](project['id'], 'en')))
     sections += [
         s('connection', 'マインドアップロードとの関わり', 'Connection to mind uploading',
           project_paragraph(ja['relation']), project_paragraph(en['relation'])),

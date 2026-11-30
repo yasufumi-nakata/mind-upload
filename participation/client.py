@@ -689,8 +689,10 @@ def run_round(db, root, cards, bid, owner, login, settings):
 
 def join(db, root, args, cat, cards, started):
     slug = ALIASES.get(args.project, args.project)
-    projects = list(cards) if slug == "all" else [slug]
-    if any(p not in cards for p in projects) or (args.gpu and "neurocore" not in projects):
+    # A retired task keeps its packets and its proposal route, but is never requested again.
+    offered = [p for p, card in cards.items() if not card.get("retired")]
+    projects = offered if slug == "all" else [slug]
+    if any(p not in offered for p in projects) or (args.gpu and "neurocore" not in projects):
         raise ClientError("対象の project slug を確認してください。GPU の対象は neurocore です。")
     if any(n is not None and n < 1 for n in (args.rounds, args.minutes)):
         raise ClientError("--rounds と --minutes は1以上の整数で指定してください。")

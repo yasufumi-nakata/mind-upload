@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { generateKeyPairSync, randomUUID } from "node:crypto";
 import test from "node:test";
 import publicKey from "../participation/review-key.json" with { type: "json" };
-import { applyRequest, checkedResult, initialState, leaseSeconds, projects, requestMarker, version, views } from "../participation/ledger.mjs";
+import { applyRequest, checkedResult, initialState, leaseSeconds, projects, requestMarker, retired, version, views } from "../participation/ledger.mjs";
 import { eventInput, transact } from "../participation/github-intake.mjs";
 import { openNote, sealNote } from "../participation/seal.mjs";
 
@@ -14,10 +14,10 @@ function answers(jobs) {
   return jobs.map(({project, seed, generation}) => ({project, seed, generation, digest: checkedResult(project,seed).digest}));
 }
 
-test("all eight jobs receive independent checks and stable public receipts", async () => {
+test("every job receives an independent check and a stable public receipt", async () => {
   const leased = await applyRequest(initialState(), claim(), owner);
   const jobs = leased.reply.jobs;
-  assert.equal(jobs.length, 8);
+  assert.equal(jobs.length, projects.length);
   assert.equal(jobs.filter(x => x.backend === "gpu")[0].project, "neurocore");
   const submitted = request("results", {items: answers(jobs)});
   const first = await applyRequest(leased.state, submitted, comment);
@@ -79,6 +79,34 @@ test("notes stay sealed through adoption; only a writer can publish the original
   assert.equal(views(published.state,owner.now)["published/theory.json"].notes[0].observation,privateText.observation);
   const declined = await applyRequest(posted.state,decision("decline"),editor);
   await assert.rejects(applyRequest(declined.state,decision("publish",{payload}),editor), /invalid_review_transition/);
+});
+
+test("a retired task is never leased again, yet keeps its register row and review route", async () => {
+  assert.deepEqual(retired, ["engram"]);
+  assert.ok(!projects.includes("engram"));
+  await assert.rejects(applyRequest(initialState(), claim(["engram"]), owner), /invalid_claim/);
+  const offered = await applyRequest(initialState(), claim(), owner);
+  assert.ok(offered.reply.jobs.every(job => job.project !== "engram"));
+
+  // A receipt accepted before the retirement, as the public register holds today.
+  const state = initialState();
+  const receipt_id = randomUUID();
+  state.units[version + "/engram/0"] = { project:"engram", seed:0, generation:1, backend:"cpu", state:"accepted",
+    actor:75, issue:100, receipt_id, digest:checkedResult("engram",0).digest, accepted_at:owner.now };
+  const privateText = {locator:"evidence-example",observation:"Synthetic editorial observation.",next_check:"Perform a second synthetic calculation."};
+  const pair = generateKeyPairSync("rsa",{modulusLength:3072});
+  const testKey = k => ({...k.export({format:"jwk"}),kid:publicKey.kid,alg:"RSA-OAEP-256"});
+  const envelope = await sealNote(testKey(pair.publicKey),privateText);
+  const payload = await openNote(testKey(pair.privateKey),envelope);
+  const posted = await applyRequest(state, request("notes",{items:[{receipt_id,envelope}]}), owner);
+  const note_id = posted.reply.notes[0].note_id;
+  const row = views(posted.state,owner.now)["status.json"].projects.find(p => p.id === "engram");
+  assert.deepEqual([row.retired,row.open,row.accepted,row.review_pending],[true,0,1,1]);
+
+  const editor = {...comment,editor:true,loadNote: async () => posted.files["notes/" + note_id + ".json"]};
+  const adopted = await applyRequest(posted.state, request("review",{decision:"adopt",note_id}), editor);
+  const published = await applyRequest(adopted.state, request("review",{decision:"publish",note_id,payload}), editor);
+  assert.equal(views(published.state,owner.now)["published/engram.json"].notes[0].observation, privateText.observation);
 });
 
 test("events ignore PRs, malformed envelopes, bot echoes and changed issue titles", () => {

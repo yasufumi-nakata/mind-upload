@@ -11,15 +11,20 @@ from participation import tasks
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECTS = ("unsolved", "theory", "leanneuro", "neurocore", "resources", "distributed", "openri", "engram")
+PROJECTS = ("unsolved", "theory", "leanneuro", "neurocore", "resources", "distributed", "openri")
+# engram は新規の割当から外した。受け取り済みの提案を査読・公開できるよう、
+# カタログの項目と解法は retired として残している。
+RETIRED = ("engram",)
 
 
 class WorkUnitTests(unittest.TestCase):
     def test_catalogue_offers_a_checkable_task_per_project(self):
         catalogue = json.loads((ROOT / "participation/catalog.json").read_text(encoding="utf-8"))
         self.assertEqual(catalogue["version"], "2026-11-30.1")
-        self.assertEqual([p["id"] for p in catalogue["projects"]], list(PROJECTS))
-        self.assertEqual(set(tasks.TASKS), set(PROJECTS))
+        self.assertEqual([p["id"] for p in catalogue["projects"]], list(PROJECTS + RETIRED))
+        self.assertEqual(set(tasks.TASKS), set(PROJECTS) | set(RETIRED))
+        self.assertEqual(tuple(p["id"] for p in catalogue["projects"] if not p.get("retired")), PROJECTS)
+        self.assertEqual(tuple(p["id"] for p in catalogue["projects"] if p.get("retired")), RETIRED)
         fields = {f"{base}_{lang}" for base in ("name", "work", "prompt", "acceptance") for lang in ("ja", "en")}
         for project in catalogue["projects"]:
             self.assertTrue(all(project[field].strip() for field in fields))
