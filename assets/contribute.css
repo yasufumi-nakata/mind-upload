@@ -37,5 +37,17 @@ body[data-page="contribute/index"] code {overflow-wrap:anywhere}
 .join-counts dd {margin:0;font:600 1rem var(--mono);color:var(--ink)}
 .join-counts [data-count="open"] {color:var(--brand)}
 body[data-page="contribute/index"] [hidden] {display:none!important}
+.join-note {max-width:46rem;margin:1.4rem 0;color:var(--ink)}
+.join-note label {display:block;margin:.85rem 0 .35rem;font-weight:600}
+.join-note select,.join-note textarea {display:block;box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:.65rem .8rem;color:var(--ink);background:var(--panel-2);border:1px solid var(--line-2);border-radius:6px;font:inherit}
+.join-note select {text-overflow:ellipsis}
+.join-note textarea {resize:vertical;line-height:1.6}
+.join-note pre,.join-note textarea[readonly] {font: .88rem/1.55 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+.join-note pre {max-height:20rem;overflow:auto;padding:1rem;background:var(--panel-3)}
+.join-note summary {cursor:pointer;color:var(--brand);margin:.8rem 0}
+.join-note #encrypt-note {min-height:44px;padding:.45rem .95rem;cursor:pointer;font:inherit;font-weight:600;border:1px solid var(--brand);border-radius:6px;background:var(--brand);color:var(--bg)}
+.join-note #encrypt-note:disabled {cursor:wait;opacity:.7}
+.join-note [role=status]:empty {display:none}
+.join-note .join-actions {margin-top:.7rem}
 @media(max-width:720px){.join-task-grid{grid-template-columns:1fr}.join-prompt{margin-top:1.1rem}.join-actions,.join-shortcuts{gap:.65rem 1rem}}
 @media print{.join-prompt,.join-task{break-inside:avoid}.join-actions button,.join-status-toolbar button{display:none}.join-task-grid{display:block}.join-task{margin-bottom:.6rem}}
