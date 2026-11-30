@@ -331,7 +331,10 @@ def main():
         for record in index_data.get('records', []):
             for mention in record['mentions']:
                 path, anchor = mention['url'].split('#', 1)
-                document = docs.get(ROOT/path.lstrip('/'))
+                target = ROOT/path.lstrip('/')
+                if path.endswith('/'):
+                    target = target/'index.html'
+                document = docs.get(target)
                 if not document or anchor not in document.ids:
                     errors.append(f"Literature index has an invalid citation location: {record['id']}")
     except (OSError, ValueError, KeyError) as exc:

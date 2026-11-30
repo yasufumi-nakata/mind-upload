@@ -424,8 +424,8 @@ PAGES['resources']['sections'].append(s('search-coverage-20261109',
 
 for section in PAGES['resources']['sections']:
     if section['id'] == 'changes':
-        section['body']['ja'] = '<p>2026年11月9日：35件の検索式による横断探索から6資料を採用しました。広域電位計測、海馬の保存後機能、校正の版管理、活動・モデルの共有、身体モデルを研究計画へ接続しました。六つの実験案、機械可読の文献索引、DOI重複検査を追加しました。配点・達成判定は変更していません。</p>' + section['body']['ja']
-        section['body']['en'] = '<p>9 November 2026: adopted six sources after a 35-query cross-domain search. Connected distributed voltage imaging, post-preservation hippocampal function, proofreading versioning, data/model exchange and embodiment to six proposed experiments. Added a machine-readable citation index and DOI-duplicate checks. Achievement weights and adjudications are unchanged.</p>' + section['body']['en']
+        section['body']['ja'] = '<p>2026年11月30日、8件のプロジェクトに文献を使った検証と教材を加えました。各課題に合わせて選んだ原著7件のDOIをScopusの文献IDと照合し、本文・書誌を確認しました。うち5件は文献一覧へ新たに加え、2件は既存項目を利用しました。探索範囲はこの8課題です。</p><p>2026年11月9日：35件の検索式による横断探索から6資料を採用しました。広域電位計測、海馬の保存後機能、校正の版管理、活動・モデルの共有、身体モデルを研究計画へ接続しました。六つの実験案、機械可読の文献索引、DOI重複検査を追加しました。配点・達成判定は変更していません。</p>' + section['body']['ja']
+        section['body']['en'] = '<p>On 30 November 2026, eight project pages gained worked examples. We checked seven primary papers against full text and bibliographic records and matched each DOI to a Scopus EID. Five records are new to the catalogue and two were already present. The search was scoped to the eight project questions.</p><p>9 November 2026: adopted six sources after a 35-query cross-domain search. Connected distributed voltage imaging, post-preservation hippocampal function, proofreading versioning, data/model exchange and embodiment to six proposed experiments. Added a machine-readable citation index and DOI-duplicate checks. Achievement weights and adjudications are unchanged.</p>' + section['body']['en']
 
 
 # Research and development project descriptions.
@@ -653,7 +653,7 @@ PROJECTS = [{'id': 'unsolved',
                   '結果の出典，再確認の方法，評価条件を残す仕組みの検討'],
          'relation': '研究に必要な計算や資料整理を，参加しやすい単位へ分けるための基盤構想です．作業量だけでなく，研究課題に対して何が確かめられたかを重視します．',
          'boundary': '現在は構想・設計段階です．計算量や生成された文章量そのものを，科学的な正しさやマインドアップロードの達成度とはみなしません．',
-         'next': '小さく分割でき，結果を再確認できる課題を選び，実行から評価までを試せる最小構成を検討します．'},
+         'next': '整数の検算から浮動小数点を使う小規模な神経モデルへ進むには、実装間で許容する誤差を先に定め、再送や不一致があった仕事も含めて比較する必要があります。'},
   'en': {'title': 'Distributed Mind Uploading',
          'subtitle': 'Distributed Mind Uploading',
          'status': 'Concept & design',
@@ -675,9 +675,7 @@ PROJECTS = [{'id': 'unsolved',
          'boundary': 'The project is currently at the concept and design stage. Computing volume and '
                      'generated text volume are not, by themselves, measures of scientific correctness or '
                      'progress toward achieving mind uploading.',
-         'next': 'We are considering a minimal setup for trying the process from execution to evaluation, '
-                 'using tasks that can be divided into small units and whose results can be checked '
-                 'again.'}},
+         'next': 'A small floating-point neural model is a possible next task. Specify numerical tolerances before comparing implementations, and include retries and unresolved jobs in the evaluation.'}},
  {'id': 'openri',
   'group': 'practice',
   'related': ['unsolved', 'resources'],
@@ -754,6 +752,73 @@ PROJECTS = [{'id': 'unsolved',
                      'become possible.',
          'next': 'We are considering how to improve explanations and experiences that support '
                  'understanding of research through content review and playtesting.'}}]
+
+
+# Each entry adds a worked example to an existing project page, in the same order in both languages.
+PROJECT_EVIDENCE = {
+    'unsolved': (
+        '線虫の応答を評価できる範囲', 'Count which worm responses can be scored',
+        '<p>Randiらは113個体の線虫の刺激応答を集約しました。図2aの付属表で両軸を照合し、同じ細胞を刺激・観測した対角を除くと、168細胞の順序付きペアは28,056組です。[[ISSUE283_RANDI2023]]</p>'
+        '<p>本プロジェクトの再集計では、振幅が数値の22,353組のうち822組が <i>q</i> &lt; 0.05 を満たしました。振幅が空欄の5,703組のうち、1組には閾値を通る検定値があります。振幅の評価からは空欄を外します。個体ごとの予測を検証するには、個体ID付きの試行が必要です。</p>',
+        '<p>Randi and colleagues pooled responses to stimulation across 113 worms. Matching the two axes of the Figure 2a source matrices and removing self-responses leaves 28,056 ordered pairs among 168 neurons.[[ISSUE283_RANDI2023]]</p>'
+        '<p>Our recount found 22,353 pairs with numeric amplitudes, of which 822 met <i>q</i> &lt; 0.05. One of the 5,703 blank amplitudes also had a test value passing that threshold. Exclude blanks when scoring amplitudes. Testing predictions for individual worms requires trials with animal IDs.</p>'),
+    'theory': (
+        'どの刺激を足すと係数を識別できるか', 'Which second input identifies both coefficients?',
+        '<p>Prinzらの計算モデルでは、回路パラメータが異なっても、甲殻類の幽門回路に似たリズムが得られました。観測を追加して候補を絞る方法を、次の二係数モデルで調べます。[[ADD190]]</p>'
+        '<p>応答を <i>y(u) = au + bu²</i> と置きます。係数をそれぞれ −2 から 2 の整数にすると25候補あります。刺激が +1 だけでは同じ応答を返す候補ペアが30組あり、反復しても30組です。−1 を加えると0組になります。これは同じ係数に対して二度測定できると仮定した全列挙の結果です。</p>',
+        '<p>Prinz and colleagues found similar pyloric rhythms in model circuits with different parameters. Our two-coefficient example asks which additional observation could distinguish competing explanations.[[ADD190]]</p>'
+        '<p>Let <i>y(u) = au + bu²</i>, with each coefficient an integer from −2 to 2. Among 25 candidates, 30 unordered pairs give identical responses to +1. Repeating +1 leaves all 30 pairs ambiguous. Adding −1 leaves zero. This enumeration assumes that both measurements probe the same fixed coefficients.</p>'),
+    'leanneuro': (
+        '二つの測定で状態を復元できる条件', 'When do two measurements determine the state?',
+        '<p>異なるパラメータが似た活動を生む計算例を手掛かりに、観測の追加で何が解消するかを形式化しました。[[ADD190]]</p>'
+        '<p>雑音のない非空の状態集合を考えます。第一の測定で同じ値を返す異なる状態のペアに着目します。こうしたペアを第二の測定ですべて区別できることが、二つの観測から状態を正確に復元するための必要十分条件です。二ビットの例で第一のビットを二度読む場合と両方を読む場合を Lean で検証しました。この定理は観測値の厳密な等号を扱います。</p>',
+        '<p>Simulations in which different parameters yield similar activity motivate a formal question about adding measurements.[[ADD190]]</p>'
+        '<p>For a nonempty, noiseless state space, an exact decoder for the paired observation exists if and only if the second measurement distinguishes every distinct pair left ambiguous by the first. Two Lean examples compare reading the first bit twice with reading both bits. The theorem uses exact equality of observations.</p>'),
+    'neurocore': (
+        '脳波のテストに初めて登場する参加者を区別する', 'Separate EEG results for previously unseen participants',
+        '<p>Brookshireらは臨床脳波の二つの分類課題で、同じ人の区間を学習とテストに分けると、初めて見る人での精度を過大評価しうることを示しました。[[BROOKSHIRE2024]]</p>'
+        '<p>NeuroCoreの評価では、記録した参加者IDに基づいて、テスト区間を「学習に登場」「検証のみに登場」「どちらにも未登場」に分けます。各群の人数、区間数、正答率、判定を返した割合を比較できます。最後の群が空なら、新しい参加者での成績は未評価です。</p>',
+        '<p>In two clinical EEG classification tasks, Brookshire and colleagues showed how assigning segments from the same people to training and testing can overestimate performance on new participants.[[BROOKSHIRE2024]]</p>'
+        '<p>NeuroCore groups test windows by recorded participant ID: seen in training, seen only in validation, or seen in neither. Compare participant counts, window counts, accuracy and decision coverage per group. An empty third group leaves performance on new participants unmeasured.</p>'),
+    'resources': (
+        '脳波の記録条件を解析結果まで引き継ぐ', 'Carry EEG recording conditions through to derived features',
+        '<p>EEG-BIDSは電極の位置と記録チャンネルを区別し、参照、単位、標本化周波数などを記述する方法を定めています。[[PERNET2019]]</p>'
+        '<p>資源カタログに EEG2BIDS Wizard と変換後の確認例を加えました。HumanFluxの合成例では、名前でチャンネルを照合し、128 Hzで測った10 Hzの信号から帯域パワーを求めます。品質が不良のチャンネルは、その理由とともに集計から外します。実データではデータセット固有の利用条件も確認します。</p>',
+        '<p>EEG-BIDS distinguishes electrode locations from recorded channels and specifies how to describe reference, units and sampling frequency.[[PERNET2019]]</p>'
+        '<p>The resource catalogue now includes EEG2BIDS Wizard and a post-conversion check. A HumanFlux example matches channels by name and computes band power for a synthetic 10 Hz trace sampled at 128 Hz. A channel marked bad is excluded with a recorded reason. Check the dataset-specific terms before using recordings.</p>'),
+    'distributed': (
+        '複数の計算結果を照合する最小例', 'Check independently submitted computation results',
+        '<p>BOINCでは同じ仕事を複数の計算機で実行し、結果が合意するまで再計算できます。浮動小数点の結果では、アプリケーションに合った一致の判定が必要です。[[ANDERSON2020]]</p>'
+        '<p>25個の整数モデルを5件に分け、独立した2台で計算しました。5件とも結果が一致し、区別できない候補ペアは合計30組でした。別の全列挙でも同じ数を得ました。同じ作業者の出力だけを二度渡すと、照合は保留されます。</p>'
+        '<p>Python 3.10以上で <code>python replica_validation.py</code> を実行できます。2台で再現するには、それぞれ <code>--worker A</code> または <code>--worker B</code> で出力を保存し、2ファイルを <code>--verify</code> に渡します。<a href="/assets/examples/replica_validation.py">実行例を開く</a></p>',
+        '<p>BOINC can send a job to multiple computers and request more runs until results agree. Floating-point outputs require an application-specific comparison.[[ANDERSON2020]]</p>'
+        '<p>We split 25 integer models into five jobs and computed them on two separate machines. All five results agreed, giving 30 indistinguishable pairs. A direct enumeration gave the same count. Submitting just one worker’s file twice left the jobs unconfirmed.</p>'
+        '<p>Run <code>python replica_validation.py</code> with Python 3.10 or later. To reproduce the two-machine check, save separate outputs with <code>--worker A</code> and <code>--worker B</code> and pass both files to <code>--verify</code>. <a href="/assets/examples/replica_validation.py">Open the example</a>.</p>'),
+    'openri': (
+        'p値の表示桁を考慮して統計表記を点検する', 'Check a reported p-value at its printed precision',
+        '<p>Nuijtenらは、原稿の統計量とp値を再計算で照合するときに、丸めを考慮する必要があることを示しました。[[NUIJTEN2016]]</p>'
+        '<p>両側検定の <i>z</i> = 1.97 に対応するp値は約0.04884です。小数第2位の表記は0.05、第3位なら0.049になります。OpenRIは等号で書かれたp値の桁を読み取り、この例では0.05を許容し、0.050を要確認とします。人が確認する際には、検定統計量自体の丸めも調べます。</p>',
+        '<p>Nuijten and colleagues showed why rounding matters when comparing reported statistics and p-values with a recalculation.[[NUIJTEN2016]]</p>'
+        '<p>A two-sided <i>z</i> of 1.97 gives a p-value of about 0.04884. This rounds to 0.05 at two decimals and 0.049 at three. OpenRI reads the printed precision of a p-value reported with an equals sign. In this example it accepts 0.05 and flags 0.050 for review. A reviewer should also consider rounding of the test statistic.</p>'),
+    'engram': (
+        '短時間後と一週間後の記憶を比べる教材', 'Compare recall after a short delay and after a week',
+        '<p>RoedigerとKarpickeの文章学習実験では、短時間後に有利だった読み直しと、遅延後に有利だった思い出す練習で、成績の順序が入れ替わりました。[[ROEDIGER2006]]</p>'
+        '<p>ゲームの研究ノート「科学と仮説」では、架空の5分後の記録から予測を選ぶと、1週間後に初めて測った別群の記録が開きます。二つの時点を比べて、最初の得点から予測できたことを説明する課題です。教材の数値はゲーム用に作成しました。</p>',
+        '<p>In passage-learning experiments by Roediger and Karpicke, restudying was advantageous at a short delay, while retrieval practice was advantageous after a longer delay.[[ROEDIGER2006]]</p>'
+        '<p>In the game notebook’s science and hypotheses tab, players read a fictional five-minute result, make a prediction and reveal results from separate groups first tested one week later. The exercise asks which conclusions the first measurement supported. The numbers were created for the game.</p>'),
+}
+
+
+PROJECT_ARTIFACTS = {
+    'leanneuro': ('Lean の証明と二ビットの検証例', 'Lean proof and two-bit examples',
+                  'https://github.com/yasufumi-nakata/LeanNeuro/pull/1'),
+    'neurocore': ('参加者別の評価手順とテスト', 'Participant-overlap evaluation and tests',
+                  'https://github.com/yasufumi-nakata/NeuroCore/pull/77'),
+    'resources': ('EEG2BIDS Wizard の採録と確認例', 'EEG2BIDS Wizard catalogue entry and checks',
+                  'https://github.com/yasufumi-nakata/human-data-lib/pull/87'),
+    'openri': ('丸めの検査と三つの回帰例', 'Rounding check and three regression cases',
+               'https://github.com/yasufumi-nakata/openri/pull/186'),
+}
 
 
 PROJECT_GROUPS = [
@@ -843,6 +908,12 @@ for project in PROJECTS:
         sections.append(s('humanflux', 'HumanFlux｜生体信号を扱う共通基盤', 'HumanFlux: shared infrastructure for physiological signals',
             '<div class="project-component">' + project_paragraph(component_ja['body']) + '</div>',
             '<div class="project-component">' + project_paragraph(component_en['body']) + '</div>'))
+    title_ja, title_en, example_ja, example_en = PROJECT_EVIDENCE[project['id']]
+    if project['id'] in PROJECT_ARTIFACTS:
+        label_ja, label_en, artifact = PROJECT_ARTIFACTS[project['id']]
+        example_ja += f'<p><a href="{artifact}">{label_ja}</a></p>'
+        example_en += f'<p><a href="{artifact}">{label_en}</a></p>'
+    sections.append(s('evidence-example', title_ja, title_en, example_ja, example_en))
     sections += [
         s('connection', 'マインドアップロードとの関わり', 'Connection to mind uploading',
           project_paragraph(ja['relation']), project_paragraph(en['relation'])),
