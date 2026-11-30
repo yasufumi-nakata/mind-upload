@@ -6,8 +6,9 @@ from pathlib import Path
 _ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((_ROOT / 'participation/catalog.json').read_text(encoding='utf-8'))
 CARDS = {card['id']: card for card in CATALOG['projects']}
-SERVICE = 'https://mind-upload-work.yasufumi-nakata.chatgpt.site'
-STATUS_URL = SERVICE + '/v1/status'
+REPOSITORY = 'https://github.com/yasufumi-nakata/mind-upload'
+LEDGER = 'https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger'
+STATUS_URL = LEDGER + '/status.json'
 PROMPTS = {
     'ja': 'https://mind-upload.com/contribute/start.md を読み、8件すべてに1件ずつ貢献して、受付番号と検証結果を報告してください。',
     'en': 'Read https://mind-upload.com/contribute/start.md, contribute one work unit to each of the eight projects, and report the receipt and verification result for each.',
@@ -22,13 +23,12 @@ def participation_intro(lang):
     local = '自分で実行する' if ja else 'Run it yourself'
     status = '案件と受付状況' if ja else 'Tasks and availability'
     browser = 'ブラウザーで提案を送る' if ja else 'Submit a note in the browser'
-    form_url = SERVICE + '/participate' + ('' if ja else '?lang=en')
     return (
         f'<div class="join-prompt"><h2>{label}</h2>'
         f'<p id="agent-instruction" tabindex="-1">{escape(PROMPTS[lang])}</p>'
         f'<div class="join-actions"><button type="button" data-copy-instruction hidden>{copy}</button>'
         f'<a href="/contribute/start.md">{guide}</a></div><span class="join-feedback" role="status" data-copy-feedback></span></div>'
-        f'<nav class="join-shortcuts" aria-label="{status}"><a href="{form_url}">{browser}</a><a href="#client">{local}</a>'
+        f'<nav class="join-shortcuts" aria-label="{status}"><a href="#browser">{browser}</a><a href="#client">{local}</a>'
         f'<a href="#work">{status}</a></nav>'
     )
 
@@ -37,36 +37,39 @@ def client_instructions(lang):
     if lang == 'ja':
         return (
             '<ol class="join-steps"><li><a href="/contribute/mindupload.pyz" download>参加クライアントをダウンロード</a>し、'
-            '<a href="/contribute/mindupload.pyz.sha256">SHA-256</a>を照合します。Python 3.10以降で動きます。</li>'
+            '<a href="/contribute/mindupload.pyz.sha256">SHA-256</a>を照合します。Python 3.10以降とGitHub CLIを使います。'
+            '初回は <code>gh auth login --hostname github.com</code> で、ご自身のGitHubアカウントにログインしてください。</li>'
             '<li>保存したフォルダーで <code>python mindupload.pyz join all</code> を実行してください。'
             'クライアントをインストール済みの場合は <code>mindupload join all</code> でも参加できます。'
             'この1回で、受付中のプロジェクトから1件ずつCPUの仕事を受け取ります。'
-            '端末を登録し、計算して提出すると、検算結果と受付番号が返ります。</li>'
+            '公式リポジトリのIssueで課題を受け取り、計算結果を提出します。'
+            'GitHub Actionsが検算すると、作業ごとの受付番号を確認できます。</li>'
             '<li>LLMの提案も添える場合は、開始時に <code>join all --agent</code> を指定します。'
             '端末に保存された課題の出典と計算結果を読み、観察と次の検証を書いて、'
-            '<code>python mindupload.pyz submit --notes notes.json</code> で提出します。'
+            'Node.js 18以降を使い <code>python mindupload.pyz submit --notes notes.json</code> で暗号化して提出します。'
             '<a href="/contribute/start.md">提出形式と手順を読む</a></li></ol>'
             '<p>初期設定は1巡のCPU実行です。GPUと外部の有料APIは参加者が個別に有効化します。'
             '対応する設定は <code>python mindupload.pyz join --help</code> で確認できます。'
             '提案には指定された公開資料の参照箇所と、参加者自身の観察・検証案を記入します。'
-            '<a href="https://github.com/yasufumi-nakata/mind-upload/blob/main/participation/README.md">GPU・LLM接続と予算設定</a></p>'
+            f'<a href="{REPOSITORY}/blob/main/participation/README.md">GPU・LLM接続と予算設定</a></p>'
             '<p>受付番号は <code>python mindupload.pyz status</code> で確認できます。'
             '次の取得を休止するには <code>pause</code>、実行の停止には <code>stop</code> を指定します。</p>'
         )
     return (
         '<ol class="join-steps"><li><a href="/contribute/mindupload.pyz" download>Download the client</a> '
-        'and check its <a href="/contribute/mindupload.pyz.sha256">SHA-256 checksum</a>. It requires Python 3.10 or later.</li>'
+        'and check its <a href="/contribute/mindupload.pyz.sha256">SHA-256 checksum</a>. Use Python 3.10 or later and GitHub CLI. '
+        'On first use, sign in to your own GitHub account with <code>gh auth login --hostname github.com</code>.</li>'
         '<li>In the download directory, run <code>python mindupload.pyz join all</code>, or use <code>mindupload join all</code> '
-        'if the client is already installed. This registers the device, '
-        'takes one available CPU task per project, computes it, and submits the result. Each checked submission has a receipt.</li>'
+        'if the client is already installed. The official repository assigns one available CPU task per project through GitHub Issues. '
+        'The client computes and submits the results. GitHub Actions checks them and issues a receipt for each verified case.</li>'
         '<li>To add an agent’s research suggestions, start with <code>join all --agent</code>. '
         'Read each saved packet and its public source. Write an observation and a next check, '
-        'then run <code>python mindupload.pyz submit --notes notes.json</code>. '
+        'then use Node.js 18 or later and <code>python mindupload.pyz submit --notes notes.json</code> to encrypt and submit the notes. '
         '<a href="/contribute/start.md">See the submission format and steps</a>.</li></ol>'
         '<p>The default is one CPU round. GPU use and paid API calls require separate participant settings. '
         'See the available options with <code>python mindupload.pyz join --help</code>. '
         'For a note, identify the specified public source passage and write your own observation and proposed check. '
-        '<a href="https://github.com/yasufumi-nakata/mind-upload/blob/main/participation/README.md">GPU, provider and budget settings</a>.</p>'
+        f'<a href="{REPOSITORY}/blob/main/participation/README.md">GPU, provider and budget settings</a>.</p>'
         '<p>View receipts with <code>python mindupload.pyz status</code>. Use <code>pause</code> to suspend new tasks '
         'or <code>stop</code> to request that work stop.</p>'
     )
@@ -84,13 +87,70 @@ def project_entry(project_id, lang):
     )
 
 
+def browser_notes(lang):
+    ja = lang == 'ja'
+    select_project = 'プロジェクトを選択' if ja else 'Choose a project'
+    select_case = '検算済みのケース' if ja else 'Verified case'
+    choice = '選択してください' if ja else 'Select a project'
+    options = [f'<option value="">{choice}</option>']
+    for card in CATALOG['projects']:
+        slug = card['id']
+        attrs = {
+            'value': slug,
+            'data-cases': f'{LEDGER}/cases/{slug}.json',
+            'data-source': card['source'].replace('https://mind-upload.com/projects/', 'https://mind-upload.com/ja/projects/', 1) if ja else card['source'],
+            'data-locator': card['locator'],
+            'data-question': card['prompt_' + lang],
+            'data-criteria': card['acceptance_' + lang],
+        }
+        encoded = ' '.join(f'{key}="{escape(value, quote=True)}"' for key, value in attrs.items())
+        options.append(f'<option {encoded}>{escape(card["name_" + lang])}</option>')
+    introduction = (
+        '検算済みのケースと出典を選び、ご自身の観察と次の検証を各10〜600字で記入してください。'
+        'このページで短文を暗号化してから、公式リポジトリのGitHub Issueに提出します。'
+        '公開されるIssueにはGitHubのユーザー名と暗号文が載ります。論文本文や非公開資料のURLは入力しないでください。'
+        '提案の文章は編集者が確認し、採用後に公開を決めます。'
+        if ja else 'Choose a verified case and its public source. Write an observation and a proposed next check in your own words, 10–600 characters each. '
+        'This page encrypts your note before you submit it to the official repository through a GitHub Issue. '
+        'Your GitHub username and the encrypted packet are public. Keep article text and private links out of the note. '
+        'Editors review the note and decide whether to publish its text after adoption.'
+    )
+    source = '根拠となる公開資料' if ja else 'Public source for this case'
+    result = '計算条件・検算結果を見る' if ja else 'View the checked calculation'
+    observation = 'ケースから読み取れること' if ja else 'Your observation'
+    next_check = '次に行う検証' if ja else 'Proposed next check'
+    prepare = '提案を暗号化する' if ja else 'Encrypt the note'
+    new_issue = 'GitHubで提出画面を開く' if ja else 'Open the issue on GitHub'
+    body_label = 'Issueに貼り付ける暗号文' if ja else 'Encrypted issue body'
+    copy = '暗号文をコピー' if ja else 'Copy encrypted body'
+    nojs = 'ブラウザーで暗号化するにはJavaScriptとWeb Cryptoが必要です。上のクライアントでも提出できます。' if ja else 'Browser encryption requires JavaScript and Web Crypto. You can also submit with the client above.'
+    return (
+        f'<p>{introduction}</p><noscript><p>{nojs}</p></noscript>'
+        f'<div class="join-note" data-note-editor data-plan="{escape(CATALOG["version"], quote=True)}" hidden>'
+        f'<label for="note-project">{select_project}</label><select id="note-project">{"".join(options)}</select>'
+        '<p id="case-status" role="status"></p><div id="note-cases" hidden>'
+        f'<label for="note-case">{select_case}</label><select id="note-case"></select>'
+        f'<details><summary>{result}</summary><pre id="note-result"></pre></details>'
+        f'<p><a id="note-source" target="_blank" rel="noopener noreferrer">{source}</a></p>'
+        '<p id="note-question"></p><p id="note-criteria"></p>'
+        f'<label for="note-observation">{observation}</label><textarea id="note-observation" rows="3" autocomplete="off" spellcheck="false"></textarea>'
+        f'<label for="note-check">{next_check}</label><textarea id="note-check" rows="3" autocomplete="off" spellcheck="false"></textarea>'
+        f'<p><button type="button" id="encrypt-note">{prepare}</button></p></div>'
+        '<p id="note-status" role="status"></p><div id="note-draft" hidden>'
+        f'<label for="note-body">{body_label}</label><textarea id="note-body" readonly rows="3"></textarea>'
+        f'<div class="join-actions"><button type="button" id="copy-note">{copy}</button>'
+        f'<a id="note-issue" rel="noopener noreferrer" target="_blank">{new_issue}</a></div></div></div>'
+        f'<p id="note-fallback" hidden>{nojs}</p>'
+    )
+
+
 def live_work(lang):
     ja = lang == 'ja'
     prefix = '/ja/' if ja else '/'
     explain = (
-        '受付では提出された計算を別の実装で検算します。計算が一致した仕事を「検算済み」に数えます。'
+        '公式リポジトリのGitHub Actionsが、提出された計算を別の実装で検算します。計算が一致した仕事を「検算済み」に数えます。'
         '出典の読み方や次の実験についての提案は、編集者が個別に確認します。'
-        if ja else 'The service repeats each submitted calculation in a separate implementation. Matching results count as verified. '
+        if ja else 'GitHub Actions in the official repository repeats each submitted calculation in a separate implementation. Matching results count as verified. '
         'Editors review suggestions about sources and future experiments separately.'
     )
     labels = {
@@ -127,8 +187,8 @@ def live_work(lang):
             f'<details><summary>{check}</summary><p>{escape(card["prompt_" + lang])}</p>'
             f'<p>{escape(card["acceptance_" + lang])}</p></details>'
             f'<div class="join-artifacts"><a href="{escape(source, quote=True)}">{source_label}</a>'
-            f'<a href="{SERVICE}/v1/results?project={slug}">{results}</a>'
-            f'<a href="{SERVICE}/v1/published?project={slug}">{published}</a></div></article>'
+            f'<a href="{LEDGER}/cases/{slug}.json">{results}</a>'
+            f'<a href="{LEDGER}/published/{slug}.json">{published}</a></div></article>'
         )
     default = '最新件数は公開台帳で確認できます。' if ja else 'Live counts are available from the public register.'
     refresh = '件数を更新' if ja else 'Refresh counts'

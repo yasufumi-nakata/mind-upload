@@ -1,44 +1,54 @@
 # 研究への参加と受付の運用
 
-LLMに渡す一文、8件の仕事、最新の募集状況は[参加ページ](https://mind-upload.com/ja/contribute/)で確認できます。配布クライアントはPython 3.10以降の標準ライブラリで動きます。一度の `join all` は公開カタログに記載された8件を一巡します。
+参加者は、自分の端末で8件の研究プロジェクトの合成データを計算できます。各プロジェクトには別々の問いと検算方法があります。公開資料を読んだ参加者やLLMは、計算結果の解釈や次に試す検証を提案できます。公式リポジトリのGitHub Issuesで受け付け、GitHub Actionsで検算し、同じリポジトリの台帳で進捗を公開します。[LLMに渡す一文と参加ページ](https://mind-upload.com/ja/contribute/) · [エージェント用の手順](https://mind-upload.com/contribute/start.md)
 
-## クライアントを使う
+## クライアントで8件を一巡する
 
-配布した `mindupload.pyz` とSHA-256を同じフォルダーに置きます。対応するGitHub CLIでは、GitHub Actionsが署名した生成元を `gh attestation verify mindupload.pyz --repo yasufumi-nakata/mind-upload` で検証できます。
+1. Python 3.10以降とGitHub CLIを用意します。初回は `gh auth login --hostname github.com` でご自身のGitHubアカウントにログインしてください。編集提案を暗号化する場合は、Node.js 18以降も使います。
+2. 同じフォルダーに配布ファイルとSHA-256を置き、ハッシュを照合してください。対応するGitHub CLIでは `gh attestation verify mindupload.pyz --repo yasufumi-nakata/mind-upload` でビルドの生成元も確認できます。[配布クライアント](https://mind-upload.com/contribute/mindupload.pyz) · [SHA-256](https://mind-upload.com/contribute/mindupload.pyz.sha256)
+3. `python mindupload.pyz join all --agent` を実行してください。クライアントは公式リポジトリのIssueで割当を受け、各案件を1件ずつ計算します。Actionsが提出された値のハッシュを独立に検算すると、端末で各ケースの受付番号を確認できます。受付可能な仕事がない案件には、その状態が表示されます。
+4. `.mindupload/packets.json` の出典、参照箇所、計算結果と問いを読み、`.mindupload/notes-template.json` に沿って手元に `notes.json` を作成してください。トップレベルのキーは案件IDです。`locator` は配布された参照箇所を写し、`observation` にご自身の観察を、`next_check` に次の検証を各10〜600字で記入します。論文本文、非公開リンク、認証情報を入力しないでください。
+5. `python mindupload.pyz submit --notes notes.json` で各提案を端末で暗号化して提出します。`python mindupload.pyz status` で計算の受付番号・提案IDを確認してください。計算の全件受理後、Actionsが対象Issueを閉じます。その後も同じIssueに暗号化した提案を提出し、Actionsの返信で受領状態を確認できます。
 
-```sh
-python mindupload.pyz join all --agent
-python mindupload.pyz submit --notes notes.json
-python mindupload.pyz status
-```
+CPUの計算だけで参加する場合は `python mindupload.pyz join all` で一巡できます。リポジトリ直下で `python -m pip install .` を実行した場合は `mindupload join all` でも参加できます。特定の案件を選ぶ例は `mindupload join openri` です。処理が中断した場合は同じ作業フォルダーで `status` を確認し、同じコマンドを再実行してください。保存先は `MINDUPLOAD_HOME` で指定できます。
 
-`--agent` は仕事ごとの合成計算を提出し、その検算結果と出典、観察の問いを `.mindupload/packets.json` に書き出します。LLMは各案件の公開出典を読み、`notes-template.json` の形式で独自の観察と次の検証を作成します。計算の受付番号と編集確認の状態は端末で確認できます。作業フォルダーを固定するには `MINDUPLOAD_HOME` を設定します。
+`pause` は次の取得を休止します。`stop` は端末での処理を止め、未提出の割当は期限後にほかの参加者が取得できます。`resume` は端末での参加を再開します。`revoke` はこの端末の作業状態での参加を終了します。GitHubの認証は `gh` で管理してください。
 
-リポジトリを取得した方は、リポジトリ直下で `python -m pip install .` を実行すると `mindupload join all` を使えます。特定の案件を選ぶ場合の例は `mindupload join openri` です。`pause` は新しい取得を休止し、`stop` は実行中の割当を返却します。`resume` は受付を再開し、`revoke` はその端末の認証を失効させます。
+## GPU・LLMを自分で選ぶ
 
-## 追加の計算・推論経路
+- **CPU** は初期設定です。1回のコマンドで1巡し、常駐プログラムは起動しません。
+- **GPU** を使う場合は `mindupload join neurocore --gpu` を実行してください。対応するOpenCL GPUでNeuroCoreの合成信号分類を実行します。`join all --gpu` ではNeuroCoreの課題にGPUを使います。
+- **現在のLLM** に観察を書いてもらう場合は `--agent` を使ってください。配布クライアントが有料APIへ支払う予算の初期値は0です。
+- **Ollama** は端末のループバックに接続します。指定版のモデル `qwen2.5:7b` を起動し、`{"provider":"ollama"}` をUTF-8の設定ファイルに保存してください。`mindupload join resources --gateway settings.json` で使えます。クライアントがモデルのダイジェストと出力長を確認します。
+- **OpenRouter** 経由のClaude Haiku 4.5は任意です。専用前払いキーを端末の `OPENROUTER_API_KEY` に設定します。設定項目は `provider`（`openrouter`）、`allow_paid`、`dedicated_prepaid_key`、`per_request_usd`、`daily_usd`、`monthly_usd` です。指定した上限と提供元の単価・残枠を照合し、現在の版では一要求あたり最大0.201280米ドルを予約します。通信が途切れて課金結果が不明な場合はその枠を保持します。日・月の台帳はUTCで、一つの前払い枠を1端末で扱います。[提供元の単価上限](https://openrouter.ai/docs/guides/routing/provider-selection#max-price)
 
-- 対応するOpenCL GPUでNeuroCoreの合成信号分類を実行するには `mindupload join neurocore --gpu` を使います。`join all --gpu` ではNeuroCoreだけにGPUを使います。
-- 現在のLLMに観察を書いてもらう場合は `--agent` を使います。このクライアントから有料推論を呼び出す費用の初期値は0です。
-- 端末で指定版のOllamaモデル `qwen2.5:7b` を起動している場合は、`{"provider":"ollama"}` をUTF-8の設定ファイルに保存し、`mindupload join resources --gateway settings.json` を実行します。接続先はループバック、モデルのダイジェストと出力長は固定です。
-- OpenRouter経由のClaude Haiku 4.5は任意です。専用前払いキーを端末の `OPENROUTER_API_KEY` に設定します。設定項目は `provider`（`openrouter`）、`allow_paid`、`dedicated_prepaid_key`、`per_request_usd`、`daily_usd`、`monthly_usd` です。明示した上限と提供元の単価・残枠を照合してから送信します。現在の版は一要求の最大額として0.201280米ドルを仮予約します。通信断で課金結果が不明な要求はその枠を保持します。日・月の台帳はUTC、契約の専用枠は1端末単位です。[提供元の単価上限](https://openrouter.ai/docs/guides/routing/provider-selection#max-price)
+## ブラウザーから提案する
 
-## 成果を確認・採用する
+参加ページで案件と検算済みのケースを選び、計算結果と公開出典をご確認ください。ご自身の観察と次の検証を入力し、「提案を暗号化する」を押すと、端末で公式の審査用公開鍵を使って暗号化します。GitHubにログインし、「GitHubで提出画面を開く」から公式リポジトリのIssueを作成してください。暗号文が長いときは画面のボタンでコピーし、提示されたタイトルのままIssueの本文に貼り付けます。参加者のアカウント名、受付番号と暗号文は公開されます。作成後はActionsの返信に表示される提案IDと状態をご確認ください。[ブラウザーの入力欄](https://mind-upload.com/ja/contribute/#browser)
 
-計算はカタログの固定版について各案件256個の有限ケースを割り当てます。公開台帳は `GET /v1/status`、検算済みケースは `GET /v1/results?project=theory` などで読めます。各結果にはケース番号、入力版、検算済みの値、SHA-256、受付番号があります。同じ結果の再送は同じ受付番号になります。計算例の適用範囲は各案件カードに記載しています。[受付状況](https://mind-upload-work.yasufumi-nakata.chatgpt.site/v1/status)
+## 計算台帳を読む
 
-ブラウザーでは公開済みの計算例を読み、出典に基づく短い提案を作成できます。原稿ファイル・論文の添付欄はありません。提案は非公開の編集待ちとして受領します。担当編集者はサインインし、根拠と再現手順を照合して採用または見送りを記録します。採用後に公開を選ぶと、その案件の `GET /v1/published?project=theory` などに掲載されます。[編集受付](https://mind-upload-work.yasufumi-nakata.chatgpt.site/review)
+カタログの各案件には、固定版の合成ケースが256件あります。割当の有効期間は60分です。検算済みのケースは受付番号と結果を保持し、未検算のケースは期限後に再割当できます。Pythonの計算器は `participation/tasks.py`、Actions側の独立検算器は `participation/tasks.mjs`、受付の判定は `participation/ledger.mjs` にあります。
 
-## 配布と独立検証
+公開台帳は公式リポジトリの `participation-ledger` ブランチにあります。`status.json` には台帳の更新日時と案件別の受付可能数、実行中の件数、検算済み件数、提案の編集状況が入ります。`cases/<案件ID>.json` には検算済みの計算値、ハッシュ、受付番号を記録します。`published/<案件ID>.json` には編集者が公開を決めた提案を掲載します。[台帳の現在値](https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger/status.json) · [理論研究の検算例](https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger/cases/theory.json) · [理論研究で公開した提案](https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger/published/theory.json)
 
-Pythonの実行器は `tasks.py`、受付側の独立検算は `tasks.mjs`、制御APIは `control.mjs` です。受付はD1の永続台帳を使います。書き込みには端末ごとの認証を使い、中央には端末トークンのハッシュを保持します。計算割当は5分、有効な延長で更新し、同じケースの試行上限は3回です。台帳の `exhausted` は管理者による再検討が必要なケース数です。新しい実験を始めるときはカタログ、実行器・検証器、ケースの保存先を同時に版管理し、過去の受付を保持してください。
+## 編集者が提案を確認・採用・公開する
+
+公式リポジトリを取得し、Node.js 18以降とGitHub CLIを用意してください。編集判断にはリポジトリへの書き込み権限を持つGitHubアカウントを使います。公開鍵は `participation/review-key.json` です。対応する秘密鍵は編集者の端末でリポジトリの外に保管します。
+
+1. `node participation/reviewer.mjs list pending` で確認待ちの提案IDを調べます。
+2. `node participation/reviewer.mjs inspect <提案ID> --key <秘密JWKのパス>` を実行すると、手元の端末で復号されます。指定された案件の公開出典、参照箇所、検算結果と照らし、観察の裏付けと次の検証の具体性をご確認ください。
+3. 採用するときは `node participation/reviewer.mjs adopt <提案ID>`、見送るときは `node participation/reviewer.mjs decline <提案ID>` で判断を提出します。GitHub ActionsがGitHubの書き込み権限を確認して台帳に記録します。採用時点では提案本文は暗号化されたままです。
+4. 採用した原稿を公開すると決めたときは、書誌の参照で足りること、原著本文・個人情報・非公開リンクが含まれないことをご確認ください。`node participation/reviewer.mjs publish <提案ID> --key <秘密JWKのパス> --confirm-publication` を実行すると、公開Issueに復号した文章と照合用のsaltが載ります。検証に通ると、案件の `published/<案件ID>.json` にも掲載されます。
+
+## 配布物とサイトを検証する
 
 ```sh
 python scripts/build_participation.py
 python -m unittest discover -s tests -v
-node --test tests/control.test.mjs
+node --test
 python scripts/build_site.py
 python scripts/check_site.py
 ```
 
-受付用Workerは公開リポジトリの `control.mjs`、`review.mjs`、`tasks.mjs`、`catalog.json` を一つのESモジュールにバンドルして配布します。初期台帳は `0000_participation.sql` です。担当者の認証設定はホスティング側の `REVIEWER_EMAIL` に保存します。
+新しいケースを追加するときは、公開カタログ、計算器、独立検算器を同じ版として管理し、既存の受付番号から対応する計算条件を追跡できる状態を保ってください。

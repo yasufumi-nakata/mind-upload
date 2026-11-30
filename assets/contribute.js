@@ -26,11 +26,13 @@
   const refresh = document.querySelector('[data-refresh-status]');
   const fields = ['total', 'open', 'leased', 'accepted', 'review_pending', 'review_adopted', 'published'];
   const numbers = new Intl.NumberFormat(ja ? 'ja-JP' : 'en');
-  let lastCheck;
+  const dates = new Intl.DateTimeFormat(ja ? 'ja-JP' : 'en', {dateStyle: 'medium', timeStyle: 'short'});
+  let snapshotAt;
   refresh.hidden = false;
 
   function checkedCounts(data) {
-    if (data.version !== grid.dataset.planVersion || !Array.isArray(data.projects) || data.projects.length !== cards.length) {
+    if (data.version !== grid.dataset.planVersion || !Number.isSafeInteger(data.updated_at) || data.updated_at <= 0 ||
+        !Array.isArray(data.projects) || data.projects.length !== cards.length) {
       throw new Error('Incomplete register');
     }
     const counts = new Map();
@@ -56,6 +58,7 @@
       if (!response.ok) throw new Error('Register unavailable');
       const data = await response.json();
       const counts = checkedCounts(data);
+      const updatedAt = dates.format(new Date(data.updated_at * 1000));
       let available = 0;
       let total = 0;
       for (const card of cards) {
@@ -68,14 +71,14 @@
         available += entry.open;
         total += entry.total;
       }
-      lastCheck = new Intl.DateTimeFormat(ja ? 'ja-JP' : 'en', {dateStyle: 'short', timeStyle: 'short'}).format(new Date());
+      snapshotAt = updatedAt;
       status.textContent = ja
-        ? '計画 ' + data.version + '　全' + numbers.format(total) + '件のうち受付可能 ' + numbers.format(available) + ' 件。取得日時 ' + lastCheck
-        : 'Plan ' + data.version + ' · ' + numbers.format(available) + ' of ' + numbers.format(total) + ' units available. Retrieved ' + lastCheck;
+        ? '全' + numbers.format(total) + '件のうち受付可能 ' + numbers.format(available) + ' 件。台帳の更新日時 ' + snapshotAt
+        : numbers.format(available) + ' of ' + numbers.format(total) + ' units available. Register updated ' + snapshotAt + '.';
     } catch {
       status.textContent = ja
-        ? '公開台帳の最新件数を取得できませんでした。' + (lastCheck ? '表示は ' + lastCheck + ' の記録です。' : '')
-        : 'Current counts are unavailable.' + (lastCheck ? ' Showing the snapshot from ' + lastCheck + '.' : '');
+        ? '公開台帳の最新件数を取得できませんでした。' + (snapshotAt ? '表示は ' + snapshotAt + ' の記録です。' : '')
+        : 'Current counts are unavailable.' + (snapshotAt ? ' Showing the snapshot from ' + snapshotAt + '.' : '');
     } finally {
       clearTimeout(timeout);
       refresh.disabled = false;
@@ -83,4 +86,11 @@
   }
   refresh.addEventListener('click', loadCounts);
   loadCounts();
+
+  const editor = document.querySelector('[data-note-editor]');
+  if (editor) {
+    import('./contribute-note.js')
+      .then(module => module.startEditor(editor, ja))
+      .catch(() => { document.querySelector('#note-fallback').hidden = false; });
+  }
 })();

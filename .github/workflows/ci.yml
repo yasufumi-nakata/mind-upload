@@ -17,8 +17,14 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.13'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
       - name: 書誌出力の回帰検証
         run: python -m unittest discover -s tests -v
+      - name: 参加受付・ブラウザー・暗号化の回帰検証
+        run: node --test tests/*.test.mjs
       - name: サイトを再生成
         run: python scripts/build_site.py
       - name: 原稿と生成物の一致を確認

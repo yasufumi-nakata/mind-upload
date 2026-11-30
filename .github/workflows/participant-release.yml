@@ -27,15 +27,15 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.10'
-      - run: python scripts/build_participation.py
-      - run: python contribute/mindupload.pyz join --help
-      - run: python -m unittest discover -s tests -p test_participation_client.py -v
-      - run: git diff --exit-code -- contribute/mindupload.pyz contribute/mindupload.pyz.sha256
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24'
           package-manager-cache: false
-      - run: node --test tests/control.test.mjs
+      - run: python scripts/build_participation.py
+      - run: python contribute/mindupload.pyz join --help
+      - run: python -m unittest discover -s tests -p test_participation_client.py -v
+      - run: git diff --exit-code -- contribute/mindupload.pyz contribute/mindupload.pyz.sha256
+      - run: node --test tests/ledger.test.mjs tests/seal.test.mjs
   attest:
     needs: reproduce
     if: github.event_name == 'push'

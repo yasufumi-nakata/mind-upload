@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mindupload-participation"
-version = "2026.11.30.1"
+version = "2026.11.30.2"
 description = "Run one bounded contribution round for the Mind Uploading Research Guide"
 requires-python = ">=3.10"
 dependencies = []
@@ -16,4 +16,4 @@ mindupload = "participation.client:main"
 packages = ["participation"]
 
 [tool.setuptools.package-data]
-participation = ["catalog.json"]
+participation = ["catalog.json", "seal.mjs", "review-key.json"]

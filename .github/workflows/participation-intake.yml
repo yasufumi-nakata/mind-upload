@@ -1,0 +1,34 @@
+name: 参加計算の検算と編集受付
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+jobs:
+  intake:
+    if: >-
+      github.repository == 'yasufumi-nakata/mind-upload' &&
+      !github.event.issue.pull_request &&
+      github.event.sender.id != 41898282 &&
+      startsWith(github.event.issue.title, '[mindupload] ') &&
+      (startsWith(github.event.comment.body, '<!-- mindupload:v2 -->') ||
+      (github.event_name == 'issues' && startsWith(github.event.issue.body, '<!-- mindupload:v2 -->')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: 公式リポジトリの台帳に結果を記録
+        run: node participation/github-intake.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

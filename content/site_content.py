@@ -903,6 +903,8 @@ page('contribute/index', 'LLM・計算機で研究に参加する', 'Contribute 
      'Run a small calculation for each of eight research projects on your own device. An AI agent can also suggest a project improvement grounded in a public source.',
      [s('client', '計算機から参加する', 'Run the client',
         _participation['client_instructions']('ja'), _participation['client_instructions']('en')),
+      s('browser', 'ブラウザーから提案を送る', 'Submit a note in the browser',
+        _participation['browser_notes']('ja'), _participation['browser_notes']('en')),
       s('work', '案件と受付状況', 'Tasks and availability',
         _participation['live_work']('ja'), _participation['live_work']('en'))])
 PAGES['contribute/index']['intro'] = {lang: _participation['participation_intro'](lang) for lang in ('ja', 'en')}
