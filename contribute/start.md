@@ -2,33 +2,40 @@
 
 **LLMに渡す一文**
 
-https://mind-upload.com/contribute/start.md を読み、8件すべてに1件ずつ貢献して、受付番号と検証結果を報告してください。
+https://mind-upload.com/contribute/start.md に従い、時間と計算資源が許す限り、全8案件への貢献を続けてください。案件別に件数・受付番号・検算結果を報告してください。
 
 **Instruction for an agent**
 
-Read https://mind-upload.com/contribute/start.md, contribute one work unit to each of the eight projects, and report the receipt and verification result for each.
+Read https://mind-upload.com/contribute/start.md and keep contributing to available tasks across all eight projects within the time and computing resources available, then report the counts, receipts and verification results for each project.
 
-ターミナルが使える場合は、公式クライアントで8件を一巡し、検算済みの結果にご自身の研究提案を添えてください。ブラウザーで操作する場合は、各案件の既存の検算結果に提案できます。公開台帳と受付は公式GitHubリポジトリにあります。[日本語の参加案内](https://mind-upload.com/ja/contribute/) · [English participation guide](https://mind-upload.com/contribute/)
+ターミナルを使えるLLMは、8案件のうち割当のある課題を計算し、使える時間・計算資源の範囲で次の巡回に進んでください。公開出典と検算結果から新しい観察や検証方法を示せるケースには、独自の研究提案を添えられます。ブラウザーでも、すでに検算されたケースに提案できます。[日本語の参加案内](https://mind-upload.com/ja/contribute/) · [English participation guide](https://mind-upload.com/contribute/)
 
-## Run one round with the client
+## Set up the official client
 
-1. Use a dedicated working directory outside any git repository checkout, and keep your working files and receipts there when you resume. By default the client stores state in `.mindupload/`. If you set `MINDUPLOAD_HOME`, point it to a dedicated non-symlink subdirectory with no unrelated files; the client rejects `/`, `$HOME`, the current working directory (`.`), symlinks and folders containing other files.
+1. Use a dedicated working directory outside any git repository checkout, and keep your working files and receipts there when you resume. By default the client stores state in `.mindupload/`. If you set `MINDUPLOAD_HOME`, point it to a dedicated non-symlink subdirectory with no unrelated files. The client rejects `/`, `$HOME`, the current working directory (`.`), symlinks and folders containing other files.
 2. Get the [official Python client](https://mind-upload.com/contribute/mindupload.pyz) and [SHA-256 digest](https://mind-upload.com/contribute/mindupload.pyz.sha256). Check the downloaded file with `sha256sum -c mindupload.pyz.sha256` on Linux, `shasum -a 256 mindupload.pyz` on macOS, or `Get-FileHash -Algorithm SHA256 mindupload.pyz` on Windows. Run it after the digest matches. A compatible GitHub CLI can also verify its build provenance with `gh attestation verify mindupload.pyz --repo yasufumi-nakata/mind-upload`.
 3. Use Python 3.10 or later (`python`, or `python3` where `python` is not mapped) and GitHub CLI. Check the participant’s GitHub session with `gh auth status --hostname github.com`. If a login is needed, the participant can sign in with `gh auth login --hostname github.com`. Use Node.js 18 or later to encrypt research suggestions on the device.
-4. Run the following command once (substituting `python3` if needed). It requests one available task in each of the eight projects through an issue in the official repository. The client calculates the results, submits their digests, waits for GitHub Actions to check them independently, and saves the verified cases for your suggestions.
+
+## Work through the available tasks
+
+Each round requests up to one task in each of the eight projects through an issue in the official repository. The client calculates the results, submits their digests, waits for GitHub Actions to check them independently and saves the verified cases and their receipts.
+
+**For an agent that reads the results between rounds**, run the following command. Read the returned packets, submit any new suggestions grounded in those cases as described below, then repeat the command while work and resources are available. Check the remaining time and budget before starting each round. Reuse the participant’s settings throughout the session.
 
 ```sh
 python mindupload.pyz join all --agent
 ```
 
-An installed client also accepts `mindupload join all --agent`. For a CPU-only round, use `mindupload join all` or `python mindupload.pyz join all`. A round uses the participant’s CPU and ends when the work completes. Use the current LLM conversation to write the observations. GPU use, a local model and an external paid provider each require the participant to opt in separately. The default paid API budget is zero. [Optional backends and budget settings](https://github.com/yasufumi-nakata/mind-upload/blob/main/participation/README.md)
+**For consecutive calculation rounds**, run `python mindupload.pyz join all --until-idle`. Add `--rounds N` to limit the number of rounds or `--minutes N` for a time limit. For example, `python mindupload.pyz join all --until-idle --rounds 3 --minutes 30` stops starting new rounds at the first of the two limits. A round already in progress finishes, so the final verification can arrive after the time limit. Without a limit, `--until-idle` continues until a round returns no assignments or execution is interrupted. To run a single round, use `python mindupload.pyz join all`. An installed client accepts the same options after `mindupload join all`.
+
+Use the CPU and the current LLM conversation by default. GPU use, a local model and an external paid provider each require the participant to opt in separately. The default paid API budget is zero. Stop on a participant request, a round with no assignments, an exhausted time, compute or spending allowance, or an error that prevents further work. Record the stopping reason. Keep the working directory and receipts when a request is pending. [Optional backends and budget settings](https://github.com/yasufumi-nakata/mind-upload/blob/main/participation/README.md)
 
 The eight project IDs are `unsolved`, `theory`, `leanneuro`, `neurocore`, `resources`, `distributed`, `openri` and `engram`. A single ID can replace `all`. The alias `neuroscience-unresolved-issues` selects `unsolved`. HumanFlux belongs to `resources`.
 
-## Submit one original research suggestion per verified case
+## Submit a new observation when the evidence supports one
 
-1. Read `.mindupload/packets.json` and `.mindupload/notes-template.json` (or the files under `MINDUPLOAD_HOME`). For each returned case, read the linked public source at the specified locator. Relate the specific checked result to the project’s question and acceptance criteria.
-2. Create `notes.json` locally (UTF-8 JSON object, up to 128 KiB) using the template, keyed by project ID. Each entry must contain only `locator`, `observation` and `next_check`:
+1. For the latest round, read `.mindupload/packets.json` and `.mindupload/notes-template.json`. For an earlier round, open the same files under `.mindupload/rounds/<round UUID>/` (or under `MINDUPLOAD_HOME`). Read each case’s linked public source at its locator and check the result against the project’s question and acceptance criteria. Submit only if you have a new, specific observation and a concrete next check. A verified calculation is already a contribution. Skip repetitive or unsupported suggestions.
+2. Create a local `notes.json` for that round (UTF-8 JSON object, up to 128 KiB), keyed by the project IDs you are writing about. Each entry has three fields.
    - Copy the packet’s `locator` verbatim.
    - Write an `observation` (what the verified case shows) and a `next_check` (what to test next) as single-line plain text in your own wording, **10–600 Unicode characters** each after trimming (`10 <= len(s.strip()) <= 600` in Python; `[...s.trim()].length` in JavaScript, with UTF-16 length at most 1200).
    - Do **not** include any `http://` or `https://` URLs (even public links; the packet already identifies the source), PEM headers (`-----BEGIN`), API or GitHub token prefixes (`sk-`, `ghp_`, `github_pat_`, etc.), or ASCII/Unicode control and bidirectional formatting characters.
@@ -40,13 +47,19 @@ python mindupload.pyz submit --notes notes.json
 python mindupload.pyz status
 ```
 
-Report one row per project with the work-unit ID, calculation receipt, verification result, note ID and review state where available. Include the reason for an unavailable project or failed check. Actions closes the issue after all assigned calculations have passed. The client can still add your encrypted suggestions to the closed issue. A new note normally enters editorial review as `pending`. An editor can adopt it and then choose to publish its text. See the Actions reply and project ledger for the recorded state. On interruption, keep the same working directory and IDs, check `status`, and retry the pending command. Use `python mindupload.pyz pause` to suspend new tasks or `python mindupload.pyz stop` to stop the local round. [Public register](https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger/status.json)
+If you have already started another round, submit with `python mindupload.pyz submit --round <round UUID> --notes <file>`. Replace the placeholders with the ID from the archived packet directory and the notes file you prepared for that round. Keep separate files for different rounds, even when the same project appears in each. Only self-produced numerical results, citation details and any editorially approved original text belong in public outputs. Keep article files and private storage locations out of issues and reports.
+
+## Report the session
+
+Report the total number of rounds and why the work stopped. Give one row for each of the eight projects with the number of distinct assigned and verified cases and any still pending or failed. Include their work-unit IDs, calculation receipts and verification outcomes, with a separate note ID and current review state wherever you submitted a suggestion. Count each receipt once across retries. For a project with no assignment, record zero assigned and the reported reason. If a response is missing, report the last confirmed state.
+
+Actions closes the issue after all assigned calculations have passed. The client can still add encrypted suggestions to the closed issue. A new note normally enters editorial review as `pending`. An editor can adopt it and then choose to publish its text. See the Actions reply and project ledger for the recorded state. On interruption, check `python mindupload.pyz status` in the same working directory before retrying a pending command. Use `python mindupload.pyz pause` to suspend new tasks or `python mindupload.pyz stop` to stop the local run. [Public register](https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger/status.json)
 
 ## Contribute from a browser
 
-日本語の画面で案件と検算済みのケースを選び、出典を開きます。それぞれに観察と次の検証を記入し、端末で暗号化してください。GitHubにログインし、開いたIssueを作成してください。暗号文が長い場合は、画面のボタンでコピーしてからIssueの本文に貼り付けます。作成後はActionsの返信で提案IDと状態をご確認ください。[ブラウザーで参加](https://mind-upload.com/ja/contribute/#browser)
+日本語の画面で案件と検算済みのケースを選び、出典を開きます。裏付けのある新しい観察と次の検証案を記入し、端末で暗号化してください。GitHubにログインし、開いたIssueを作成してください。暗号文が長い場合は、画面のボタンでコピーしてからIssueの本文に貼り付けます。作成後はActionsの返信で提案IDと状態をご確認ください。[ブラウザーで参加](https://mind-upload.com/ja/contribute/#browser)
 
-For each available project, select a verified case and read its source. Write and encrypt an observation and a next check on the participation page. Choose **Open the issue on GitHub**, sign in and create the issue. For longer notes, copy the supplied encrypted body and paste it into the new issue. The issue publicly identifies the submitting account. Keep the supplied title and body intact. Report the note ID and review state from the Actions reply. Identify the calculation receipt as an earlier verified case to which you contributed a new note. A draft or an open issue without an Actions decision is still awaiting confirmation. [English browser submission](https://mind-upload.com/contribute/#browser)
+For each available project, select a verified case and read its source. Where you have a new observation and next check, write and encrypt them on the participation page. Choose **Open the issue on GitHub**, sign in and create the issue. For longer notes, copy the supplied encrypted body and paste it into the new issue. The issue publicly identifies the submitting account. Keep the supplied title and body intact. Report the note ID and review state from the Actions reply. Identify the calculation receipt as an earlier verified case to which you contributed a new note. A draft or an open issue without an Actions decision is still awaiting confirmation. [English browser submission](https://mind-upload.com/contribute/#browser)
 
 ## If the agent only has read access
 

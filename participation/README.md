@@ -2,21 +2,29 @@
 
 参加者は、自分の端末で8件の研究プロジェクトの合成データを計算できます。各プロジェクトには別々の問いと検算方法があります。公開資料を読んだ参加者やLLMは、計算結果の解釈や次に試す検証を提案できます。公式リポジトリのGitHub Issuesで受け付け、GitHub Actionsで検算し、同じリポジトリの台帳で進捗を公開します。[LLMに渡す一文と参加ページ](https://mind-upload.com/ja/contribute/) · [エージェント用の手順](https://mind-upload.com/contribute/start.md)
 
-## クライアントで8件を一巡する
+## 使える時間内で8案件の計算を続ける
 
 1. Python 3.10以降とGitHub CLIを用意します。初回は `gh auth login --hostname github.com` でご自身のGitHubアカウントにログインしてください。編集提案を暗号化する場合は、Node.js 18以降も使います。
 2. 同じフォルダーに配布ファイルとSHA-256を置き、ハッシュを照合してください。対応するGitHub CLIでは `gh attestation verify mindupload.pyz --repo yasufumi-nakata/mind-upload` でビルドの生成元も確認できます。[配布クライアント](https://mind-upload.com/contribute/mindupload.pyz) · [SHA-256](https://mind-upload.com/contribute/mindupload.pyz.sha256)
-3. `python mindupload.pyz join all --agent` を実行してください。クライアントは公式リポジトリのIssueで割当を受け、各案件を1件ずつ計算します。Actionsが提出された値のハッシュを独立に検算すると、端末で各ケースの受付番号を確認できます。受付可能な仕事がない案件には、その状態が表示されます。
-4. `.mindupload/packets.json` の出典、参照箇所、計算結果と問いを読み、`.mindupload/notes-template.json` に沿って手元に `notes.json` を作成してください。トップレベルのキーは案件IDです。`locator` は配布された参照箇所を写し、`observation` にご自身の観察を、`next_check` に次の検証を各10〜600字で記入します。論文本文、非公開リンク、認証情報を入力しないでください。
-5. `python mindupload.pyz submit --notes notes.json` で各提案を端末で暗号化して提出します。`python mindupload.pyz status` で計算の受付番号・提案IDを確認してください。計算の全件受理後、Actionsが対象Issueを閉じます。その後も同じIssueに暗号化した提案を提出し、Actionsの返信で受領状態を確認できます。
+3. `python mindupload.pyz join all --until-idle` を実行してください。クライアントは公式リポジトリのIssueで8案件に対する割当を受け、1巡につき各案件を最大1件ずつ計算します。GitHub Actionsの独立検算に通ると、各ケースの受付番号が届きます。1巡で割当が一つもなければ終了します。
+4. 上限を設けるには `--rounds N` または `--minutes N` を追加してください。たとえば `python mindupload.pyz join all --until-idle --rounds 3 --minutes 30` は、3巡または30分の早い方で新しい割当を止めます。すでに始めた巡回の計算と検算はその後も完了まで続きます。
 
-CPUの計算だけで参加する場合は `python mindupload.pyz join all` で一巡できます。リポジトリ直下で `python -m pip install .` を実行した場合は `mindupload join all` でも参加できます。特定の案件を選ぶ例は `mindupload join openri` です。処理が中断した場合は同じ作業フォルダーで `status` を確認し、同じコマンドを再実行してください。保存先は `MINDUPLOAD_HOME` で指定できます。
+1巡だけ試す場合は `python mindupload.pyz join all` を使ってください。リポジトリ直下で `python -m pip install .` を実行した場合は、同じオプションを `mindupload join all` に指定できます。特定の案件を選ぶ例は `mindupload join openri` です。中断した場合は同じ作業フォルダーで `status` を確認してから、保留中の処理を再試行してください。保存先は `MINDUPLOAD_HOME` で指定できます。
 
 `pause` は次の取得を休止します。`stop` は端末での処理を止め、未提出の割当は期限後にほかの参加者が取得できます。`resume` は端末での参加を再開します。`revoke` はこの端末の作業状態での参加を終了します。GitHubの認証は `gh` で管理してください。
 
+## LLMが結果を読んで提案する
+
+1. `python mindupload.pyz join all --agent` で1巡し、`.mindupload/packets.json` の出典、参照箇所、計算結果と問いを読んでください。根拠のある新しい観察と具体的な検証案があるケースだけ、提案を作成します。検算済みの計算は、それ自体がその案件への貢献として記録されます。
+2. `.mindupload/notes-template.json` に沿って、対象案件をキーにした `notes.json` を手元で作成します。`locator` に配布された参照箇所を写し、`observation` にご自身の観察、`next_check` に次の検証を各10〜600字で記入してください。公開資料は指定の参照箇所を使い、論文本文、資料ファイル、非公開リンク、認証情報は提出しないでください。
+3. 直近の巡回に対する提案は `python mindupload.pyz submit --notes notes.json` で端末から暗号化して提出します。複数巡を先に計算した場合は、`.mindupload/rounds/<巡回UUID>/` に保存された各回の結果とテンプレートを使ってください。巡回ごとに提案ファイルを分け、`python mindupload.pyz submit --round <巡回UUID> --notes <ファイル>` で対応する受付番号に結び付けます。Actionsが計算のIssueを閉じた後も提案できます。
+4. 使える時間・計算資源・予算を確かめ、同じ設定で次の巡回に進みます。全案件で割当を受けられないとき、参加者が停止を指示したとき、上限に達したときやエラーで継続できないときは、理由を記録して終了してください。
+
+`python mindupload.pyz status` と各巡回の保存記録で受付番号を確認できます。8案件それぞれについて、割当件数、検算済み件数、保留・失敗の件数と理由をまとめ、各ケースの受付番号と検算結果を示してください。再送で同じ番号が返った場合は1件と数えます。提案を送ったケースには提案IDと編集の状態も添えてください。公開には自分で計算した数値、資料の引用情報、編集者が公開を選んだ独自の文章を使います。
+
 ## GPU・LLMを自分で選ぶ
 
-- **CPU** は初期設定です。1回のコマンドで1巡し、常駐プログラムは起動しません。
+- **CPU** は標準の計算資源です。`--until-idle` で複数巡を実行でき、コマンドが終了すると処理も止まります。
 - **GPU** を使う場合は `mindupload join neurocore --gpu` を実行してください。対応するOpenCL GPUでNeuroCoreの合成信号分類を実行します。`join all --gpu` ではNeuroCoreの課題にGPUを使います。
 - **現在のLLM** に観察を書いてもらう場合は `--agent` を使ってください。配布クライアントが有料APIへ支払う予算の初期値は0です。
 - **Ollama** は端末のループバックに接続します。指定版のモデル `qwen2.5:7b` を起動し、`{"provider":"ollama"}` をUTF-8の設定ファイルに保存してください。`mindupload join resources --gateway settings.json` で使えます。クライアントがモデルのダイジェストと出力長を確認します。

@@ -88,6 +88,8 @@ class GitHubFixture:
         with self.lock:
             if path.startswith(client.CONTENTS):
                 self.ledger_reads.append(path)
+                if path == client.LEDGER_STATE:
+                    return {"notes": self.note_states}
                 if path.startswith(client.CONTENTS + "notes/"):
                     return self.note_states.get(path.split("/")[-1].split(".")[0])
                 return self.records.get(path) if self.ledger_online else None
@@ -177,6 +179,89 @@ class ParticipantTest(unittest.TestCase):
         if os.name != "nt":
             self.assertEqual(self.home.stat().st_mode & 0o777, 0o700)
             self.assertEqual((self.home / "github.sqlite3").stat().st_mode & 0o777, 0o600)
+
+    def test_repeated_rounds_archive_all_projects_and_allow_targeted_earlier_notes(self):
+        self.assertEqual(self.cli("join", "all", "--until-idle", "--rounds", "2", "--agent"), 0)
+        self.assertEqual(self.events[-1], {"state":"session_finished", "reason":"round_limit", "rounds":2,
+                                           "accepted_by_project":dict.fromkeys(SLUGS, 2)})
+        archives = [e for e in self.events if "round_packets" in e]
+        self.assertEqual(len(self.git.issues), 2)
+        self.assertEqual(len(archives), 2)
+        packets = [json.loads(Path(a["round_packets"]).read_text(encoding="utf-8")) for a in archives]
+        self.assertEqual([set(p) for p in packets], [set(SLUGS)] * 2)
+        self.assertEqual([{v["seed"] for v in p.values()} for p in packets], [{0}, {1}])
+        note = self.file("round-one.json", {"theory":NOTE})
+        early, later = (a["round_id"] for a in archives)
+        self.assertEqual(self.cli("submit","--round",early,"--notes",note), 0)
+        submitted = self.git.posts[-1][1]["items"]
+        self.assertEqual([item["receipt_id"] for item in submitted], [packets[0]["theory"]["receipt_id"]])
+        self.assertEqual(self.cli("submit","--round",early,"--notes",note), 0)
+        self.assertEqual(self.cli("submit","--round",later,"--notes",note), 1)
+        self.assertEqual(self.cli("submit","--round","missing","--notes",note), 1)
+        self.assertEqual(sum(req["kind"] == "notes" for _,req in self.git.posts), 1)
+
+    def test_minutes_finish_current_round_before_starting_another(self):
+        with patch.object(client.time, "monotonic_ns", side_effect=[0,0,60_000_000_000]):
+            self.assertEqual(self.cli("join","all","--minutes","1","--rounds","5"), 0)
+        self.assertEqual(self.events[-1]["reason"], "time_limit")
+        self.assertEqual(len(self.git.issues), 1)
+        self.assertEqual(len(self.packets()), 8)
+        for flag in ("--rounds", "--minutes"):
+            self.assertEqual(self.cli("join","all",flag,"0"), 1)
+        self.assertEqual(len(self.git.issues), 1)
+
+    def test_idle_ends_with_no_polling_for_more_work(self):
+        with patch.object(client.gpu, "solve_gpu", side_effect=client.gpu.GPUUnavailable("unavailable")):
+            self.assertEqual(self.cli("join","neurocore","--gpu"), 1)
+        # The same account has an active lease from the other device.
+        with patch.dict(os.environ, MINDUPLOAD_HOME=str(self.folder / "other-device")):
+            self.assertEqual(self.cli("join","neurocore","--until-idle"), 0)
+        self.assertEqual(self.events[-1], {"state":"session_finished", "reason":"no_work","rounds":0,
+                                           "accepted_by_project":{"neurocore":0}})
+        self.assertEqual(len(self.git.issues), 2)
+
+    def test_until_idle_without_a_cap_stops_after_the_last_available_round(self):
+        exchange = client.exchange
+        empty_claims = []
+        def finite_queue(db, rid, owner, login):
+            kind = db.execute("SELECT kind FROM requests WHERE id=?", (rid,)).fetchone()[0]
+            if kind == "claim" and len(self.git.issues) == 2:
+                self.assertFalse(empty_claims, "a depleted queue must not be polled again")
+                empty_claims.append(rid)
+                return {"v":2, "kind":"claim", "id":rid, "jobs":[]}
+            return exchange(db, rid, owner, login)
+        with patch.object(client, "exchange", side_effect=finite_queue):
+            self.assertEqual(self.cli("join","engram","--until-idle"), 0)
+        self.assertEqual(self.events[-1], {"state":"session_finished", "reason":"no_work","rounds":2,
+                                           "accepted_by_project":{"engram":2}})
+        self.assertEqual(len(empty_claims), 1)
+
+    def test_pause_between_rounds_and_continue_with_next_seed(self):
+        run_round = client.run_round
+        def pause_after_round(*args):
+            result = run_round(*args)
+            self.assertEqual(self.cli("pause"), 0)
+            return result
+        with patch.object(client, "run_round", side_effect=pause_after_round):
+            self.assertEqual(self.cli("join","openri","--until-idle"), 0)
+        self.assertEqual(self.events[-1]["reason"], "paused")
+        self.assertEqual(self.packets()["openri"]["seed"], 0)
+        self.assertEqual(self.cli("resume"), 0)
+        self.assertEqual(self.cli("join","openri","--rounds","1"), 0)
+        self.assertEqual(self.packets()["openri"]["seed"], 1)
+        self.assertEqual(len(self.git.issues), 2)
+
+    def test_keyboard_interrupt_after_issue_creation_resumes_the_same_receipt(self):
+        def interrupt_ack(method, path, data=None):
+            reply = self.git(method, path, data)
+            if path == client.ISSUES and method == "POST":
+                raise KeyboardInterrupt
+            return reply
+        with patch.object(client,"gh",side_effect=interrupt_ack):
+            self.assertEqual(self.cli("join","openri","--until-idle"), 130)
+        self.assertEqual(self.cli("join","openri","--rounds","1"), 0)
+        self.assertEqual(len(self.git.issues), 1)
+        self.assertEqual(self.packets()["openri"]["seed"], 0)
 
     def test_lost_creation_and_results_ack_recover_original_issue_and_request_ids(self):
         self.git.lose.update(("claim", "results"))

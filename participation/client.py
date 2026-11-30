@@ -1,4 +1,4 @@
-"""Run a finite batch through the official repository's GitHub Issues protocol."""
+"""Run contribution rounds through the official repository's GitHub Issues protocol."""
 
 import argparse
 from contextlib import closing, contextmanager
@@ -22,6 +22,7 @@ from . import gateway, gpu, tasks
 REPOSITORY = "yasufumi-nakata/mind-upload"
 ISSUES = f"repos/{REPOSITORY}/issues"
 CONTENTS = f"repos/{REPOSITORY}/contents/"
+LEDGER_STATE = CONTENTS + "state.json?ref=participation-ledger"
 UUID_PATTERN = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 BOT_ID = 41898282
 REQUEST_MARK = "<!-- mindupload:v2 -->"
@@ -60,8 +61,8 @@ def catalogue():
 
 
 def gh(method, path, data=None):
-    ledger_file = (method == "GET" and bool(re.fullmatch(
-        re.escape(CONTENTS) + rf"(?:requests/[1-9][0-9]*/[1-9][0-9]*|notes)/{UUID_PATTERN}\.json\?ref=participation-ledger", path)))
+    ledger_file = (method == "GET" and (path == LEDGER_STATE or bool(re.fullmatch(
+        re.escape(CONTENTS) + rf"(?:requests/[1-9][0-9]*/[1-9][0-9]*|notes)/{UUID_PATTERN}\.json\?ref=participation-ledger", path))))
     issue_path = re.escape(ISSUES) + r"(?:/[1-9][0-9]*/comments)?"
     allowed = (ledger_file or (method == "GET" and (path == "user" or re.fullmatch(issue_path + r"\?[^#]*", path)))
                or (method == "POST" and re.fullmatch(issue_path, path)))
@@ -276,7 +277,7 @@ def github_request(db, rid, owner, login):
             if claim:
                 db.execute("UPDATE batches SET issue=? WHERE id=?", (issue, row["batch"]))
             db.execute("UPDATE requests SET posted=1 WHERE id=?", (rid,))
-        except HANDLED as exc:
+        except (*HANDLED, KeyboardInterrupt) as exc:
             # Keep the send timestamp even when gh did not receive the successful response.
             error = exc
     if error:
@@ -590,7 +591,7 @@ def seal_note(root, note):
     return data
 
 
-def prepare_note(db, root, owner, project, job, candidate, card):
+def prepare_note(db, root, owner, project, job, candidate, card, *, specific_round=False):
     note = original_note(candidate, card["locator"])
     fingerprint = sha(note)
     with transaction(db):
@@ -599,6 +600,8 @@ def prepare_note(db, root, owner, project, job, candidate, card):
                            "WHERE b.owner=? AND j.project=? AND j.fingerprint=? ORDER BY j.rowid DESC LIMIT 1",
                            (owner, project, fingerprint)).fetchone()
         if prior:
+            if specific_round and (job is None or prior["receipt_id"] != job["receipt_id"]):
+                raise ClientError("同じ内容の提案は別の巡回で受け付けています。対象のケースに固有の提案を記入してください。")
             return prior["batch"]
         if job is None:
             raise ClientError("現在の課題ファイルに対応する自分の受付番号がありません。")
@@ -619,34 +622,36 @@ def note_receipts(db, bid):
 def refresh_reviews(db):
     pending = db.execute("SELECT j.note_id,j.receipt_id,j.project FROM jobs j LEFT JOIN reviews r ON j.note_id=r.note_id "
                          "WHERE j.note_id IS NOT NULL AND COALESCE(r.state,'pending') IN ('pending','adopted')").fetchall()
+    if not pending:
+        return
+    snapshot = gh("GET", LEDGER_STATE)
+    if not isinstance(snapshot, dict) or not isinstance(snapshot.get("notes"), dict):
+        raise ClientError("公式台帳の編集状態を取得できません。保存済みの状態を表示します。")
+    updates = []
     for job in pending:
-        note = gh("GET", CONTENTS + f"notes/{job['note_id']}.json?ref=participation-ledger")
+        note = snapshot["notes"].get(job["note_id"])
         if note is None:
             continue
         if (any(note.get(k) != job[k] for k in ("project", "receipt_id", "note_id"))
                 or note.get("state") not in {"pending", "adopted", "declined", "published"}):
             raise ClientError("公式台帳の審査状態と保存した受付番号が一致しません。")
-        db.execute("INSERT INTO reviews VALUES(?,?) ON CONFLICT(note_id) DO UPDATE SET state=excluded.state",
-                   (job["note_id"], note["state"]))
+        updates.append((job["note_id"], note["state"]))
+    with transaction(db):
+        db.executemany("INSERT INTO reviews VALUES(?,?) ON CONFLICT(note_id) DO UPDATE SET state=excluded.state "
+                       "WHERE reviews.state='pending' OR (reviews.state='adopted' AND excluded.state='published')", updates)
 
 
-def join(db, root, args, cat, cards, started):
-    slug = ALIASES.get(args.project, args.project)
-    projects = list(cards) if slug == "all" else [slug]
-    if any(p not in cards for p in projects) or (args.gpu and "neurocore" not in projects):
-        raise ClientError("対象の project slug を確認してください。GPU の対象は neurocore です。")
-    settings = load_settings(args.gateway) if args.gateway else None
-    local_mode(db)
-    owner, login = account()
-    bid = begin_batch(db, owner, projects, cat["version"], args.gpu, started)
+def run_round(db, root, cards, bid, owner, login, settings):
+    batch = db.execute("SELECT projects,version,gpu FROM batches WHERE id=?", (bid,)).fetchone()
+    projects = json.loads(batch["projects"])
     failed, rejected = False, False
     try:
         claim = exchange(db, bid, owner, login)
-        assigned = remember_claim(db, bid, claim["jobs"], cat["version"], projects, args.gpu)
+        assigned = remember_claim(db, bid, claim["jobs"], batch["version"], projects, bool(batch["gpu"]))
         for project in projects:
             if project not in assigned:
                 emit({"project": project, "state": "no_work", "reason": "現在、取得可能な仕事がありません。"})
-        failed = calculate(db, bid, cat["version"])
+        failed = calculate(db, bid, batch["version"])
         rejected = deliver(db, bid, "results", owner, login)
         units = export_packets(db, root, cards, bid)
         for unit in units.values():
@@ -676,13 +681,59 @@ def join(db, root, args, cat, cards, started):
         db.execute("UPDATE batches SET problem=?,finished=CASE WHEN ? THEN ? ELSE finished END WHERE id=?",
                    (problem(exc), final, time.time_ns(), bid))
         emit({"batch": bid, "state": "error", "reason": problem(exc)})
-    export_packets(db, root, cards, bid)
-    emit({"packets": str(root / "packets.json"), "notes_template": str(root / "notes-template.json"),
+    packets = export_packets(db, root, cards, bid)
+    emit({"round_id": bid, "packets": str(root / "packets.json"), "notes_template": str(root / "notes-template.json"),
           "round_packets": str(root / "rounds" / bid / "packets.json")})
-    if args.agent:
-        emit({"agent": "課題ファイルの出典から独自の観察と次の検証を記入し、"
-                       "python mindupload.pyz submit --notes notes.json で暗号化して提出してください。"})
-    return int(failed or rejected)
+    return failed or rejected, packets
+
+
+def join(db, root, args, cat, cards, started):
+    slug = ALIASES.get(args.project, args.project)
+    projects = list(cards) if slug == "all" else [slug]
+    if any(p not in cards for p in projects) or (args.gpu and "neurocore" not in projects):
+        raise ClientError("対象の project slug を確認してください。GPU の対象は neurocore です。")
+    if any(n is not None and n < 1 for n in (args.rounds, args.minutes)):
+        raise ClientError("--rounds と --minutes は1以上の整数で指定してください。")
+    deadline = time.monotonic_ns() + 60_000_000_000 * args.minutes if args.minutes is not None else None
+    limit = args.rounds
+    if limit is None and not args.until_idle and deadline is None:
+        limit = 1
+    settings = load_settings(args.gateway) if args.gateway else None
+    local_mode(db)
+    owner, login = account()
+    accepted = dict.fromkeys(projects, 0)
+    rounds = 0
+    while True:
+        mode = db.execute("SELECT mode FROM local").fetchone()[0]
+        if mode != "active":
+            reason = mode
+            break
+        if deadline is not None and time.monotonic_ns() >= deadline:
+            reason = "time_limit"
+            break
+        bid = begin_batch(db, owner, projects, cat["version"], args.gpu, started)
+        failed, packets = run_round(db, root, cards, bid, owner, login, settings)
+        for project in packets:
+            accepted[project] += 1
+        if packets:
+            rounds += 1
+            if args.agent:
+                emit({"agent": "この巡回の出典を読み、追加の根拠や検証案がある場合は暗号化して提出してください。",
+                      "round_id": bid, "submit": f"python mindupload.pyz submit --round {bid} --notes notes.json"})
+        if failed:
+            reason = "error"
+            break
+        if not packets:
+            reason = "no_work"
+            break
+        if limit is not None and rounds >= limit:
+            reason = "round_limit"
+            break
+        # begin_batch coalesces overlapping invocations. The next round must
+        # start after this one's completion so it can claim a fresh issue.
+        started = time.time_ns()
+    emit({"state": "session_finished", "reason": reason, "rounds": rounds, "accepted_by_project": accepted})
+    return int(reason == "error")
 
 
 def submit(db, root, args, cards):
@@ -690,7 +741,14 @@ def submit(db, root, args, cards):
     notes = load_object(args.notes)
     owner, login = account()
     with transaction(db):
-        current = load_object(root / "packets.json") if (root / "packets.json").is_file() else {}
+        if args.round is not None:
+            if not re.fullmatch(UUID_PATTERN, args.round) or not db.execute(
+                    "SELECT 1 FROM batches WHERE id=? AND owner=?", (args.round, owner)).fetchone():
+                raise ClientError("指定した巡回IDをこの端末とアカウントで確認できません。")
+            receipts = {j["project"]: j["receipt_id"] for j in load_jobs(db, args.round) if j["receipt_id"]}
+        else:
+            current = load_object(root / "packets.json") if (root / "packets.json").is_file() else {}
+            receipts = {p: packet.get("receipt_id") for p, packet in current.items()}
     failed, batches = False, set()
     for slug, candidate in notes.items():
         project = ALIASES.get(slug, slug)
@@ -700,10 +758,10 @@ def submit(db, root, args, cards):
             if isinstance(candidate, dict) and candidate.get("observation") == candidate.get("next_check") == "":
                 emit({"project": project, "state": "blank"})
                 continue
-            receipt = current.get(project, {}).get("receipt_id")
+            receipt = receipts.get(project)
             job = db.execute("SELECT j.* FROM jobs j JOIN batches b ON j.batch=b.id WHERE b.owner=? AND j.project=? "
                              "AND j.receipt_id=?", (owner, project, receipt)).fetchone()
-            batches.add(prepare_note(db, root, owner, project, job, candidate, cards[project]))
+            batches.add(prepare_note(db, root, owner, project, job, candidate, cards[project], specific_round=bool(args.round)))
         except HANDLED as exc:
             failed = True
             emit({"project": project if project in cards else "unknown", "state": "error", "reason": problem(exc)})
@@ -759,13 +817,18 @@ def main(argv=None):
     started = time.time_ns()
     parser = argparse.ArgumentParser(description="マインドアップロードの公開研究課題に参加します。")
     sub = parser.add_subparsers(dest="command", required=True)
-    start = sub.add_parser("join", help="選んだ案件から1件ずつ計算して提出します。")
+    start = sub.add_parser("join", help="選んだ案件を順に計算して、検算を受けます。")
     start.add_argument("project", help="all または project slug")
+    start.add_argument("--until-idle", action="store_true", help="選択した全案件で割当が空になるまで巡回します。")
+    start.add_argument("--rounds", type=int, metavar="N", help="この実行で新しい巡回を始める回数の上限です。")
+    start.add_argument("--minutes", type=int, metavar="N", help="新しい巡回を始める時間の上限（分）です。開始済みの巡回は完了します。")
     start.add_argument("--gpu", action="store_true", help="NeuroCore の計算に OpenCL GPU を使います。")
     llm = start.add_mutually_exclusive_group()
     llm.add_argument("--agent", action="store_true", help="受付済みの課題から独自の提案を作る際の入力を保存します。")
     llm.add_argument("--gateway", metavar="SETTINGS.json", help="選択した推論サービスで提案を作成し、提出します。")
-    sub.add_parser("submit", help="現在の課題への提案を提出します。").add_argument("--notes", required=True)
+    proposal = sub.add_parser("submit", help="検算済みの課題への提案を提出します。")
+    proposal.add_argument("--notes", required=True)
+    proposal.add_argument("--round", metavar="ID", help="保存した巡回IDの課題に提案します。省略時は現在の課題が対象です。")
     for action in ("status", "pause", "stop", "resume", "revoke"):
         sub.add_parser(action)
     args = parser.parse_args(argv)
@@ -782,6 +845,9 @@ def main(argv=None):
     except HANDLED as exc:
         emit({"state": "error", "reason": problem(exc)})
         return 1
+    except KeyboardInterrupt:
+        emit({"state": "interrupted", "reason": "同じ参加フォルダーで再開できます。保存済みの受付番号は status で確認できます。"})
+        return 130
 
 
 if __name__ == "__main__":
