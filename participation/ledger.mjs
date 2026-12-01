@@ -74,9 +74,11 @@ function claim(state, req, ctx) {
   requireField(req.version === version, "update_client");
   items(req.projects);
   unique(req.projects);
-  requireField(typeof req.gpu === "boolean" && req.projects.every(p => projects.includes(p)), "invalid_claim");
+  requireField(typeof req.gpu === "boolean" && req.projects.every(p => sources.has(p)), "invalid_claim");
   const jobs = [];
   for (const project of req.projects) {
+    // A client released before the retirement may still ask for this task: lease the others.
+    if (retired.includes(project)) continue;
     const active = Object.values(state.units).some(u => u.actor === ctx.actor && u.project === project
       && u.state === "leased" && u.expires > ctx.now);
     if (active) continue;
