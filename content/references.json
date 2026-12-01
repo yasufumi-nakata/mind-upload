@@ -4997,5 +4997,160 @@
       "ja": "著者公開の掲載版で、実験1・2の学習条件、保持間隔、自由再生の結果と総合考察を確認しました（誌面249–255頁）。 図像、別添、元データの独立検証は対象外です。",
       "en": "Author-hosted published article, pp. 249–255. We checked the learning conditions, retention intervals, free-recall results and discussion of Experiments 1 and 2. Figure images, separate supplements and raw data were outside this review."
     }
+  },
+  "WILLETT2021_HANDWRITING": {
+    "id": "WILLETT2021_HANDWRITING",
+    "title": "High-performance brain-to-text communication via handwriting",
+    "year": "2021",
+    "doi": "10.1038/s41586-021-03506-2",
+    "venue": "Nature",
+    "volume": "593",
+    "issue": "7858",
+    "pages": "249-254",
+    "type": "journalArticle",
+    "url": "https://doi.org/10.1038/s41586-021-03506-2",
+    "category": "神経プロテーゼ・BCI",
+    "publication_status": "peer_reviewed",
+    "metadata_verified": "Crossref and the PMC author manuscript, 2026-12-01",
+    "review_scope": {
+      "ja": "PMCの著者公開稿で、参加者、手書きを試みる課題、提示文を書き写す際のオンライン成績と事後の自動訂正を確認しました。本文と図・表の説明を読みました。図像、別添の動画、元データの再解析は確認範囲外です。",
+      "en": "The PMC author manuscript describes the participant, attempted handwriting, online copy-typing results and offline autocorrection. We read the text and figure and table captions. Figure images, separate videos and reanalysis of raw data were outside the review."
+    },
+    "authors": [
+      "Francis R. Willett",
+      "Donald T. Avansino",
+      "Leigh R. Hochberg",
+      "Jaimie M. Henderson",
+      "Krishna V. Shenoy"
+    ],
+    "author_display": [
+      "Willett FR",
+      "Avansino DT",
+      "Hochberg LR",
+      "Henderson JM",
+      "Shenoy KV"
+    ],
+    "bibtex_authors": [
+      "Willett, Francis R.",
+      "Avansino, Donald T.",
+      "Hochberg, Leigh R.",
+      "Henderson, Jaimie M.",
+      "Shenoy, Krishna V."
+    ],
+    "accessed": "2026-12-01",
+    "fulltext_status": "text",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed"
+  },
+  "TANG2023_LANGUAGE": {
+    "id": "TANG2023_LANGUAGE",
+    "title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+    "year": "2023",
+    "doi": "10.1038/s41593-023-01304-9",
+    "venue": "Nature Neuroscience",
+    "volume": "26",
+    "issue": "5",
+    "pages": "858-866",
+    "type": "journalArticle",
+    "url": "https://doi.org/10.1038/s41593-023-01304-9",
+    "category": "神経プロテーゼ・BCI",
+    "publication_status": "peer_reviewed",
+    "metadata_verified": "Crossref and the PMC author manuscript, 2026-12-01",
+    "review_scope": {
+      "ja": "PMCの著者公開稿で、3人の聴取課題、個人別の訓練と未使用の物語による評価、意味の類似度、他者のデータだけを使う比較を確認しました。図1の説明と表1を読みました。図像、別添資料、元データの再解析は確認範囲外です。",
+      "en": "We checked the listening task in three participants, individual training, held-out stories, semantic similarity and cross-subject comparisons in the PMC author manuscript. We read the Figure 1 caption and Table 1. Figure images, separate supplements and raw-data reanalysis were outside the review."
+    },
+    "authors": [
+      "Jerry Tang",
+      "Amanda LeBel",
+      "Shailee Jain",
+      "Alexander G. Huth"
+    ],
+    "author_display": [
+      "Tang J",
+      "LeBel A",
+      "Jain S",
+      "Huth AG"
+    ],
+    "bibtex_authors": [
+      "Tang, Jerry",
+      "LeBel, Amanda",
+      "Jain, Shailee",
+      "Huth, Alexander G."
+    ],
+    "accessed": "2026-12-01",
+    "fulltext_status": "text",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed"
+  },
+  "BANVILLE2025_IMAGES": {
+    "id": "BANVILLE2025_IMAGES",
+    "title": "Scaling laws for decoding images from brain activity",
+    "year": "2025",
+    "doi": "10.48550/arXiv.2501.15322",
+    "venue": "arXiv",
+    "type": "posted-content",
+    "url": "https://arxiv.org/abs/2501.15322v2",
+    "category": "神経プロテーゼ・BCI",
+    "publication_status": "preprint",
+    "metadata_verified": "arXiv v2 and DataCite, 2026-12-01",
+    "review_scope": {
+      "ja": "2025年1月28日のarXiv第2版の本文と図6・7の説明で、8データセット、単一試行の評価、個人内の試行数と参加者数を変えた比較を確認しました。図像の独立した判読や元データの再解析は確認範囲外です。",
+      "en": "We read the arXiv v2 text (28 January 2025) and captions to Figures 6 and 7, checking the eight datasets, single-trial evaluation and comparisons varying trials per participant or participant count. Independent figure inspection and raw-data reanalysis were outside the review."
+    },
+    "authors": [
+      "Hubert Banville",
+      "Yohann Benchetrit",
+      "Stéphane d’Ascoli",
+      "Jérémy Rapin",
+      "Jean-Rémi King"
+    ],
+    "author_display": [
+      "Banville H",
+      "Benchetrit Y",
+      "d’Ascoli S",
+      "Rapin J",
+      "King JR"
+    ],
+    "bibtex_authors": [
+      "Banville, Hubert",
+      "Benchetrit, Yohann",
+      "d’Ascoli, Stéphane",
+      "Rapin, Jérémy",
+      "King, Jean-Rémi"
+    ],
+    "accessed": "2026-12-01",
+    "fulltext_status": "text",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed"
+  },
+  "PUGNET2026_PHASE_LOCK": {
+    "id": "PUGNET2026_PHASE_LOCK",
+    "title": "Phase Lock",
+    "year": "2026",
+    "doi": "",
+    "venue": "Author’s web essay, v1.3",
+    "type": "webpage",
+    "url": "https://phaselock.satpugnet.com/",
+    "category": "organizations",
+    "publication_status": "commentary",
+    "metadata_verified": "Author’s edition and version history, 2026-12-01",
+    "review_scope": {
+      "ja": "著者公開の論考（初出2026年10月2日、v1.3は10月23日）です。第2章の復号例、第6・12・13章のデータ量、個人別の調整と信号の限界、第23章の反論、付録Aの予測を本文で確認しました。図の操作、引用文献すべての再検証は確認範囲外です。",
+      "en": "Author-published essay, first released on 2 October 2026 and revised to v1.3 on 23 October. We checked the decoding examples (§2), scaling, calibration and signal limits (§§6, 12–13), objections (§23) and the predictions in Appendix A. We did not test the interactive figures or audit every citation."
+    },
+    "authors": [
+      "Saturnin Pugnet"
+    ],
+    "author_display": [
+      "Pugnet S"
+    ],
+    "bibtex_authors": [
+      "Pugnet, Saturnin"
+    ],
+    "accessed": "2026-12-01",
+    "fulltext_status": "text",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed"
   }
 }
