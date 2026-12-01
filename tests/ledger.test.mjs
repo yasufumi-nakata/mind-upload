@@ -84,9 +84,11 @@ test("notes stay sealed through adoption; only a writer can publish the original
 test("a retired task is never leased again, yet keeps its register row and review route", async () => {
   assert.deepEqual(retired, ["engram"]);
   assert.ok(!projects.includes("engram"));
-  await assert.rejects(applyRequest(initialState(), claim(["engram"]), owner), /invalid_claim/);
-  const offered = await applyRequest(initialState(), claim(), owner);
-  assert.ok(offered.reply.jobs.every(job => job.project !== "engram"));
+  // An older client's `join all` still lists the retired task; the others must be leased.
+  const older = await applyRequest(initialState(), claim([...projects, ...retired]), owner);
+  assert.deepEqual(older.reply.jobs.map(job => job.project), projects);
+  assert.deepEqual((await applyRequest(initialState(), claim(["engram"]), owner)).reply.jobs, []);
+  await assert.rejects(applyRequest(initialState(), claim(["unknown-project"]), owner), /invalid_claim/);
 
   // A receipt accepted before the retirement, as the public register holds today.
   const state = initialState();
