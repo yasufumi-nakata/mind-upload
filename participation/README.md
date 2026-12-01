@@ -1,6 +1,6 @@
 # 研究への参加と受付の運用
 
-参加者は、自分の端末で8件の研究プロジェクトの合成データを計算できます。各プロジェクトには別々の問いと検算方法があります。公開資料を読んだ参加者やLLMは、計算結果の解釈や次に試す検証を提案できます。公式リポジトリのGitHub Issuesで受け付け、GitHub Actionsで検算し、同じリポジトリの台帳で進捗を公開します。[LLMに渡す一文と参加ページ](https://mind-upload.com/ja/contribute/) · [エージェント用の手順](https://mind-upload.com/contribute/start.md)
+参加者は、自分の端末で7件の研究プロジェクトの合成データを計算できます。各プロジェクトには別々の問いと検算方法があります。公開資料を読んだ参加者やLLMは、計算結果の解釈や次に試す検証を提案できます。公式リポジトリのGitHub Issuesで受け付け、GitHub Actionsで検算し、同じリポジトリの台帳で進捗を公開します。[LLMに渡す一文と参加ページ](https://mind-upload.com/ja/contribute/) · [エージェント用の手順](https://mind-upload.com/contribute/start.md)
 
 ## 使える時間内で7案件の計算を続ける
 
