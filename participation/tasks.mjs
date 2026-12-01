@@ -1,5 +1,7 @@
 // Acceptance-side verifier. These small finite instances fit in exact JS integers.
 // The implementations use different counting or reconstruction methods from the worker.
+import catalog from "./catalog.json" with { type: "json" };
+
 function unsolved(seed) {
   const n = 5 + seed % 4;
   const pairs = [];
@@ -196,9 +198,13 @@ function engram(seed) {
 }
 
 const verifiers = new Map(Object.entries({ unsolved, theory, leanneuro, neurocore, resources, distributed, openri, engram }));
+// The catalogue fixes each project's seed range for its version; the worker reads the same field.
+const seeds = new Map(catalog.projects.map(p => [p.id, p.seeds]));
 
 export function expected(project, seed) {
-  if (!Number.isInteger(seed) || seed < 0 || seed > 255) throw new RangeError("seed must be an integer from 0 to 255");
   if (!verifiers.has(project)) throw new RangeError("unknown project");
+  if (!Number.isInteger(seed) || seed < 0 || seed >= (seeds.get(project) ?? 0)) {
+    throw new RangeError("seed is outside this project's catalogue range");
+  }
   return verifiers.get(project)(seed);
 }

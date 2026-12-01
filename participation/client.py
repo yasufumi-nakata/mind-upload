@@ -45,7 +45,13 @@ class ClientError(RuntimeError):
 class OfficialError(ClientError):
     def __init__(self, code):
         self.code = code if isinstance(code, str) and re.fullmatch(r"[a-z0-9_.-]{1,64}", code) else "request_rejected"
-        super().__init__(f"公式受付が要求を受理しませんでした ({self.code})。")
+        if self.code == "update_client":
+            # The official intake has moved to another catalogue version. Earlier receipts and notes stay valid.
+            super().__init__("公式受付のカタログの版が、この配布クライアントと異なります (update_client)。"
+                             "最新の mindupload.pyz と SHA-256 を取得して照合してから、新しい巡回を始めてください。"
+                             "受付済みの受付番号と提案は引き続き有効です。")
+        else:
+            super().__init__(f"公式受付が要求を受理しませんでした ({self.code})。")
 
 
 def canonical(obj):
@@ -397,7 +403,7 @@ def remember_claim(db, bid, jobs, version, projects, use_gpu):
     with transaction(db):
         for unit in jobs:
             project, seed = unit["project"], unit["seed"]
-            if project not in projects or project in seen or type(seed) is not int or not 0 <= seed <= 255:
+            if project not in projects or project in seen or not tasks.valid_seed(project, seed):
                 raise ClientError("公式受付の案件または seed が指定範囲と異なります。")
             if (unit.get("state") != "leased" or type(unit.get("generation")) is not int or unit["generation"] < 1
                     or type(unit.get("expires")) is not int or unit["expires"] < 1

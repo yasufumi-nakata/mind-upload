@@ -164,3 +164,20 @@ test("publication checks the ledger commitment, expected source locator and shor
   }
   assert.equal(sends, 0);
 });
+
+test("publication of a note from an earlier catalogue version checks that version's locator", async () => {
+  // The local catalogue may have moved on; the ledger keeps the locator of the receipt's own version.
+  const earlier = {...note, locator: "evidence-earlier"};
+  const sealed = await sealNote(publicJwk, earlier);
+  const record = {note_id: noteId, project: "neurocore", state: "adopted", version: "2026-01-01.1", envelope: sealed,
+    commitment: sealed.commitment};
+  const registry = locator => ({versions: {"2026-01-01.1": {projects: [{id: "neurocore", seeds: 256, locator}]}}});
+  const sent = [];
+  const publish = state => runReviewer(["publish", noteId, "--key", "private.jwk", "--confirm-publication"], {
+    ledger: path => path === "state.json" ? state : record, keyFromFile: () => privateJwk,
+    send: request => {sent.push(request); return "fixture";}, show() {}});
+  await assert.rejects(publish(registry("evidence-example")));
+  assert.equal(sent.length, 0);
+  await publish(registry("evidence-earlier"));
+  assert.equal(sent.at(-1).payload.locator, "evidence-earlier");
+});

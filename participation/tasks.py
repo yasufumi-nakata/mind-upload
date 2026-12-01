@@ -4,10 +4,15 @@ All probabilities, counts and features are computed with integers. A project
 and a seed fully determine one input instance within this catalogue version.
 """
 
-import json
 from collections import Counter, defaultdict
+from importlib.resources import files
 from itertools import combinations, product
+import json
 from math import comb, gcd
+
+# The catalogue fixes each project's seed range for its version; the verifier reads the same field.
+SEEDS = {card["id"]: card["seeds"] for card in json.loads(
+    files("participation").joinpath("catalog.json").read_text(encoding="utf-8"))["projects"]}
 
 
 def _unsolved(seed):
@@ -226,10 +231,15 @@ TASKS = {
 }
 
 
+def valid_seed(project, seed):
+    """Whether the catalogue's range for this project contains the integer seed."""
+    return type(seed) is int and 0 <= seed < SEEDS.get(project, 0)
+
+
 def solve(project, seed):
-    """Return this work unit's JSON-compatible result. Seeds are integers 0–255."""
-    if type(seed) is not int or not 0 <= seed <= 255:
-        raise ValueError("seed must be an integer from 0 to 255")
+    """Return this work unit's JSON-compatible result for a seed in the catalogue's range."""
     if not isinstance(project, str) or project not in TASKS:
         raise ValueError("unknown project")
+    if not valid_seed(project, seed):
+        raise ValueError("seed is outside this project's catalogue range")
     return TASKS[project](seed)

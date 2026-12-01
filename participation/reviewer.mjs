@@ -82,9 +82,20 @@ async function openRecord(record, key) {
   catch { throw new ReviewError("復号または原稿ハッシュの照合に失敗しました。対応する秘密JWKをご確認ください。"); }
 }
 
-async function checkPublication(record, payload) {
+// A note cites the locator of its receipt's catalogue version, which the ledger keeps after a
+// later version changes it. Records written before versions were registered use this catalogue.
+async function expectedLocator(record, ledger) {
+  if (typeof record.version === "string") {
+    const tasks = (await ledger("state.json"))?.versions?.[record.version]?.projects;
+    const task = Array.isArray(tasks) ? tasks.find(p => p?.id === record.project) : undefined;
+    if (typeof task?.locator === "string") return task.locator;
+  }
   const catalog = JSON.parse(await readFile(new URL("./catalog.json", import.meta.url), "utf8"));
-  if (catalog.projects.find(p => p.id === record.project)?.locator !== payload.locator)
+  return catalog.projects.find(p => p.id === record.project)?.locator;
+}
+
+async function checkPublication(record, payload, ledger) {
+  if (await expectedLocator(record, ledger) !== payload.locator)
     throw new ReviewError("原稿の出典位置が、この案件のカタログと一致しません。");
   for (const text of [payload.observation, payload.next_check]) {
     if (!validProposalText(text))
@@ -132,7 +143,7 @@ export async function runReviewer(args, {
   }
   const request = {v: 2, id: randomUUID(), kind: "review", note_id: id, decision: command};
   if (command === "publish") {
-    await checkPublication(record, payload);
+    await checkPublication(record, payload, ledger);
     request.payload = payload;
   }
   show("編集判断の受付Issue　" + await send(request));

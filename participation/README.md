@@ -36,9 +36,16 @@
 
 ## 計算台帳を読む
 
-カタログの各案件には、固定版の合成ケースが256件あります。割当の有効期間は60分です。検算済みのケースは受付番号と結果を保持し、未検算のケースは期限後に再割当できます。Pythonの計算器は `participation/tasks.py`、Actions側の独立検算器は `participation/tasks.mjs`、受付の判定は `participation/ledger.mjs` にあります。
+各案件の合成ケースの数は、カタログの版ごとに `participation/catalog.json` の `seeds` で定めます。`2026-11-30.1` 版では各256件です。割当の有効期間は60分です。検算済みのケースは受付番号と結果を保持し、未検算のケースは期限後に再割当できます。Pythonの計算器は `participation/tasks.py`、Actions側の独立検算器は `participation/tasks.mjs`、受付の判定は `participation/ledger.mjs` にあります。
 
-公開台帳は公式リポジトリの `participation-ledger` ブランチにあります。`status.json` には台帳の更新日時と案件別の受付可能数、実行中の件数、検算済み件数、提案の編集状況が入ります。`cases/<案件ID>.json` には検算済みの計算値、ハッシュ、受付番号を記録します。`published/<案件ID>.json` には編集者が公開を決めた提案を掲載します。[台帳の現在値](https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger/status.json) · [理論研究の検算例](https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger/cases/theory.json) · [理論研究で公開した提案](https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger/published/theory.json)
+公開台帳は公式リポジトリの `participation-ledger` ブランチにあります。
+
+- `status.json` には、台帳の更新日時と提案の編集状況が入ります。現在の版の案件別の受付可能数、実行中の件数、検算済み件数も記録します。`versions` には版ごとの開始・終了日時と検算済み件数が入ります。
+- `cases/<案件ID>.json` には、現在の版で検算済みの計算値、ハッシュ、受付番号を記録します。
+- `cases/<版>/<案件ID>.json` には、受付を終えた版の検算結果を保存します。この記録は以後変わりません。
+- `published/<案件ID>.json` には、編集者が公開を決めた提案を版を問わず掲載します。各提案に受付番号の版を記録します。
+
+[台帳の現在値](https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger/status.json) · [理論研究の検算例](https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger/cases/theory.json) · [理論研究で公開した提案](https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger/published/theory.json)
 
 ## 編集者が提案を確認・採用・公開する
 
@@ -59,4 +66,16 @@ python scripts/build_site.py
 python scripts/check_site.py
 ```
 
-新しいケースを追加するときは、公開カタログ、計算器、独立検算器を同じ版として管理し、既存の受付番号から対応する計算条件を追跡できる状態を保ってください。
+## カタログの版を更新する
+
+課題の追加・修正、ケースの追加、案件の終了は、カタログの版を上げて公開します。版を上げても受付は止まりません。
+
+1. `participation/catalog.json` の `version` を新しい値にし、案件の項目と `seeds` を更新します。計算方法を変える場合は、`participation/tasks.py` と `participation/tasks.mjs` を同じ変更で直してください。
+2. `python scripts/build_participation.py` で配布クライアントを再生成します。上の検証を実行してから、同じプルリクエストで main に取り込みます。
+3. 取り込み後の最初の受付で、台帳は前の版を閉じて新しい版を開きます。この切替は、その受付と同じコミットに記録されます。
+
+新しい割当と検算は、新しい版だけで行います。前の版のクライアントには、割当の要求に `update_client` を返します。切替前に受けた割当の結果にも、同じく `update_client` を返します。参加者は最新のクライアントを取得・照合してから再開してください。
+
+前の版の受付番号と提案は台帳に残ります。その受付番号への提案の提出、採用、公開も続けられます。公開時の照合には、受付番号と同じ版の `locator` を使います。検算結果は受付時に台帳へ保存するので、計算方法を変えても前の版の公開結果は変わりません。
+
+版を上げずに新規の割当だけを止める場合は、案件に `"retired": true` を指定します。その案件は割り当てられなくなりますが、受付番号への提案と編集判断は続けられます。以前のクライアントの `join all` も、ほかの案件の計算を続けます。
