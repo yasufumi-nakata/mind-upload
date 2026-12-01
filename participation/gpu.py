@@ -5,6 +5,8 @@ from ctypes.util import find_library
 from functools import lru_cache
 import sys
 
+from .tasks import valid_seed
+
 
 class GPUUnavailable(RuntimeError):
     """The requested GPU backend could not execute the task."""
@@ -115,8 +117,8 @@ def gpu_name():
 
 def solve_gpu(seed: int) -> dict:
     """Calculate the fixed integer EEG task on a GPU and pool its 24 participant rows."""
-    if type(seed) is not int or not 0 <= seed <= 255:
-        raise ValueError("seed must be an integer from 0 to 255")
+    if not valid_seed("neurocore", seed):
+        raise ValueError("seed is outside the catalogue range for neurocore")
     lib = _opencl()
     device = _first_gpu(lib)
     status = _INT()

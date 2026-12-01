@@ -4,19 +4,29 @@ import reviewKey from "./review-key.json" with { type: "json" };
 import { commitmentFor, validateEnvelope } from "./seal.mjs";
 import { expected } from "./tasks.mjs";
 
+// The catalogue version this code serves. Only this version leases work and checks results.
+// Earlier versions stay in the state with their receipts, notes, locators and review route.
 export const version = catalog.version;
-// A retired task is never leased again, but it keeps its locator, its register row and
-// its review path so notes already received can still be adopted and published.
-export const projects = catalog.projects.filter(p => !p.retired).map(p => p.id);
-export const retired = catalog.projects.filter(p => p.retired).map(p => p.id);
-const known = catalog.projects.map(p => p.id);
-export const capacity = 256;
+export const schema = 3;
+// The ledger fields of each task. A retired task is never leased again, but it keeps its
+// locator, its register row and its review path so notes already received can still be published.
+const offer = catalog.projects.map(({ id, seeds, locator, retired }) =>
+  retired ? { id, seeds, locator, retired: true } : { id, seeds, locator });
+export const projects = offer.filter(p => !p.retired).map(p => p.id);
+export const retired = offer.filter(p => p.retired).map(p => p.id);
 export const leaseSeconds = 3600;
 export const requestMarker = "<!-- mindupload:v2 -->\n";
 export const replyMarker = "<!-- mindupload:reply:v2 -->\n";
 export const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const checksum = /^[0-9a-f]{64}$/;
-const sources = new Map(catalog.projects.map(p => [p.id, p.locator]));
+
+// Schema 2 held a single catalogue version, and only 2026-11-30.1 was ever served with it.
+// Its ledger fields are frozen here so the upgrade does not depend on a later catalogue.
+const legacy = {
+  version: "2026-11-30.1",
+  projects: ["unsolved", "theory", "leanneuro", "neurocore", "resources", "distributed", "openri", "engram"]
+    .map(id => ({ id, seeds: 256, locator: "evidence-example", ...(id === "engram" ? { retired: true } : {}) })),
+};
 
 export function canonical(x) {
   if (Array.isArray(x)) return "[" + x.map(canonical).join(",") + "]";
@@ -46,7 +56,7 @@ function exact(obj, fields) {
 }
 
 function items(list) {
-  requireField(Array.isArray(list) && list.length > 0 && list.length <= known.length, "invalid_batch");
+  requireField(Array.isArray(list) && list.length > 0 && list.length <= offer.length, "invalid_batch");
 }
 
 function unique(values) {
@@ -54,39 +64,93 @@ function unique(values) {
 }
 
 const validUUID = id => typeof id === "string" && uuid.test(id);
-const workId = (project, seed) => version + "/" + project + "/" + seed;
+const record = x => Boolean(x) && typeof x === "object" && !Array.isArray(x);
+const workId = (release, project, seed) => release + "/" + project + "/" + seed;
+const card = (state, release, project) => state.versions[release]?.projects.find(p => p.id === project);
 
 export function initialState() {
-  return { schema: 2, version, units: {}, notes: {} };
+  return { schema, version, versions: { [version]: { opened_at: null, closed_at: null, projects: structuredClone(offer) } },
+    units: {}, notes: {} };
+}
+
+// Returns a schema-3 copy of a stored state. A schema-2 state is converted once: units gain their
+// version and the result their digest commits to; notes gain the version of their receipt.
+export function upgrade(previous) {
+  if (previous?.schema === schema) {
+    if (typeof previous.version !== "string" || !record(previous.versions) || !record(previous.versions[previous.version])
+        || !record(previous.units) || !record(previous.notes)) throw new Error("Unsupported ledger state");
+    return structuredClone(previous);
+  }
+  if (previous?.schema !== 2 || previous.version !== legacy.version || !record(previous.units) || !record(previous.notes)) {
+    throw new Error("Unsupported ledger state");
+  }
+  const state = { schema, version: legacy.version,
+    versions: { [legacy.version]: { opened_at: null, closed_at: null, projects: structuredClone(legacy.projects) } }, units: {}, notes: {} };
+  for (const [key, unit] of Object.entries(previous.units)) {
+    const { project, seed } = unit;
+    if (key !== workId(legacy.version, project, seed)) throw new Error("Unsupported ledger state");
+    const next = { version: legacy.version, ...structuredClone(unit) };
+    if (unit.state === "accepted") {
+      // Keep the result this receipt certifies. A later catalogue may compute the same seed differently.
+      let result;
+      try { result = expected(project, seed); } catch { result = undefined; }
+      if (result === undefined || hash({ version: legacy.version, project, seed, result }) !== unit.digest) {
+        throw new Error("Upgrade the ledger with the " + legacy.version + " verifier: " + key + " does not reproduce its digest");
+      }
+      next.result = result;
+    }
+    state.units[key] = next;
+  }
+  const receipts = new Map(Object.values(state.units).filter(u => u.state === "accepted").map(u => [u.receipt_id, u]));
+  for (const [id, note] of Object.entries(previous.notes)) {
+    const unit = receipts.get(note.receipt_id);
+    if (!unit || unit.project !== note.project) throw new Error("Unsupported ledger state");
+    const { note_id, receipt_id, ...rest } = structuredClone(note);
+    state.notes[id] = { note_id, receipt_id, version: unit.version, ...rest };
+  }
+  return state;
+}
+
+// Opening the version this code serves closes the one the state served until now. A closed
+// version takes no more leases or results; its receipts and notes stay open for review.
+function advance(state, now) {
+  if (state.version !== version) {
+    state.versions[state.version].closed_at ??= now;
+    state.version = version;
+  }
+  const opened = state.versions[version]?.opened_at;
+  state.versions[version] = { opened_at: opened === undefined ? now : opened, closed_at: null, projects: structuredClone(offer) };
+  return state;
 }
 
 export function publicUnit(u) {
-  const { project, seed, generation, backend, state } = u;
-  const job = { version, project, seed, generation, backend, state, work_unit_id: workId(project, seed) };
+  const { version: release, project, seed, generation, backend, state } = u;
+  const job = { version: release, project, seed, generation, backend, state, work_unit_id: workId(release, project, seed) };
   if (state === "leased") return { ...job, expires: u.expires };
-  return { ...job, receipt_id: u.receipt_id, receipt: u.receipt_id, digest: u.digest,
-    result: expected(project, seed), accepted_at: u.accepted_at };
+  return { ...job, receipt_id: u.receipt_id, receipt: u.receipt_id, digest: u.digest, result: u.result, accepted_at: u.accepted_at };
 }
 
 function claim(state, req, ctx) {
   requireField(exact(req, ["v","kind","id","version","projects","gpu"]), "invalid_fields");
   requireField(ctx.opened && ctx.author === ctx.actor, "claim_requires_own_issue");
+  // A client built for another catalogue version is told to update instead of receiving no reply.
   requireField(req.version === version, "update_client");
   items(req.projects);
   unique(req.projects);
-  requireField(typeof req.gpu === "boolean" && req.projects.every(p => sources.has(p)), "invalid_claim");
+  requireField(typeof req.gpu === "boolean" && req.projects.every(p => card(state, version, p)), "invalid_claim");
   const jobs = [];
   for (const project of req.projects) {
+    const { seeds, retired: closed } = card(state, version, project);
     // A client released before the retirement may still ask for this task: lease the others.
-    if (retired.includes(project)) continue;
-    const active = Object.values(state.units).some(u => u.actor === ctx.actor && u.project === project
-      && u.state === "leased" && u.expires > ctx.now);
+    if (closed) continue;
+    const active = Object.values(state.units).some(u => u.version === version && u.actor === ctx.actor
+      && u.project === project && u.state === "leased" && u.expires > ctx.now);
     if (active) continue;
-    for (let seed = 0; seed < capacity; seed++) {
-      const key = workId(project, seed);
+    for (let seed = 0; seed < seeds; seed++) {
+      const key = workId(version, project, seed);
       const previous = state.units[key];
       if (previous && (previous.state === "accepted" || previous.expires > ctx.now)) continue;
-      const unit = { project, seed, generation: (previous?.generation || 0) + 1,
+      const unit = { version, project, seed, generation: (previous?.generation || 0) + 1,
         backend: req.gpu && project === "neurocore" ? "gpu" : "cpu", state: "leased",
         actor: ctx.actor, issue: ctx.issue, expires: ctx.now + leaseSeconds };
       state.units[key] = unit;
@@ -101,18 +165,22 @@ function results(state, req, ctx) {
   requireField(!ctx.opened && ctx.author === ctx.actor, "results_require_original_issue");
   requireField(exact(req, ["v","kind","id","items"]), "invalid_fields");
   items(req.items);
+  // This verifier cannot check a round leased under an earlier catalogue version.
+  requireField(!Object.values(state.units).some(u => u.issue === ctx.issue && u.actor === ctx.actor && u.version !== version),
+    "update_client");
   const receipts = [];
   for (const item of req.items) {
     requireField(exact(item, ["project","seed","generation","digest"]), "invalid_fields");
     const { project, seed, generation, digest } = item;
-    requireField(sources.has(project) && Number.isInteger(seed) && seed >= 0 && seed < capacity
+    requireField(Number.isInteger(seed) && seed >= 0 && seed < (card(state, version, project)?.seeds ?? 0)
       && Number.isSafeInteger(generation) && generation > 0 && typeof digest === "string" && checksum.test(digest), "invalid_result");
-    const unit = state.units[workId(project, seed)];
+    const unit = state.units[workId(version, project, seed)];
     requireField(unit && unit.actor === ctx.actor && unit.issue === ctx.issue && unit.generation === generation, "stale_generation");
     requireField(unit.state === "accepted" || unit.expires > ctx.now, "lease_expired");
-    requireField(checkedResult(project, seed).digest === digest, "independent_check_failed");
+    const checked = checkedResult(project, seed);
+    requireField(checked.digest === digest, "independent_check_failed");
     if (unit.state !== "accepted") {
-      Object.assign(unit, { state: "accepted", receipt_id: randomUUID(), digest, accepted_at: ctx.now });
+      Object.assign(unit, { state: "accepted", receipt_id: randomUUID(), digest, result: checked.result, accepted_at: ctx.now });
       delete unit.expires;
     }
     receipts.push(publicUnit(unit));
@@ -131,6 +199,7 @@ function proposals(state, req, ctx, files) {
     requireField(exact(item, ["receipt_id","envelope"]) && validUUID(item.receipt_id), "invalid_note");
     const { receipt_id, envelope } = item;
     requireField(validateEnvelope(envelope, reviewKey.kid), "invalid_envelope");
+    // Receipts from every catalogue version can still receive a note.
     const unit = Object.values(state.units).find(u => u.state === "accepted" && u.receipt_id === receipt_id);
     requireField(unit, "unknown_receipt");
     let note = Object.values(state.notes).find(n => n.actor === ctx.actor && n.receipt_id === receipt_id);
@@ -138,7 +207,7 @@ function proposals(state, req, ctx, files) {
       requireField(note.commitment === envelope.commitment, "different_note_already_received");
     } else {
       const note_id = randomUUID();
-      note = { note_id, receipt_id, project: unit.project, actor: ctx.actor, issue: ctx.issue,
+      note = { note_id, receipt_id, version: unit.version, project: unit.project, actor: ctx.actor, issue: ctx.issue,
         state: "pending", created_at: ctx.now, commitment: envelope.commitment };
       state.notes[note_id] = note;
       files["notes/" + note_id + ".json"] = { ...note, envelope };
@@ -161,7 +230,9 @@ async function review(state, req, ctx, files) {
   requireField(note.state === next || note.state === (publishing ? "adopted" : "pending"), "invalid_review_transition");
   if (publishing) {
     const p = req.payload;
-    requireField(exact(p, ["salt","locator","observation","next_check"]) && p.locator === sources.get(note.project)
+    // The note must cite the locator of its receipt's catalogue version, which a later version may change.
+    requireField(exact(p, ["salt","locator","observation","next_check"]) && typeof p.locator === "string"
+      && p.locator === card(state, note.version, note.project)?.locator
       && typeof p.salt === "string" && /^[A-Za-z0-9_-]{22}$/.test(p.salt), "invalid_publication");
     for (const field of ["observation", "next_check"]) {
       requireField(typeof p[field] === "string" && [...p[field].trim()].length >= 10 && [...p[field]].length <= 600
@@ -171,7 +242,7 @@ async function review(state, req, ctx, files) {
     try { commitment = await commitmentFor(p); }
     catch { throw new RequestError("invalid_publication"); }
     requireField(commitment === note.commitment, "commitment_mismatch");
-    note.published = { note_id: note.note_id, receipt_id: note.receipt_id, locator: p.locator,
+    note.published = { note_id: note.note_id, receipt_id: note.receipt_id, version: note.version, locator: p.locator,
       observation: p.observation, next_check: p.next_check, published_at: note.published?.published_at || ctx.now };
   }
   if (note.state !== next) {
@@ -188,9 +259,9 @@ async function review(state, req, ctx, files) {
 // All mutations are staged together. A bad last item, lost reply or racing writer
 // must never leave a partially accepted batch.
 export async function applyRequest(previous, req, ctx) {
-  if (previous.schema !== 2 || previous.version !== version) throw new Error("Unsupported ledger version");
   requireField(req && req.v === 2 && validUUID(req.id), "invalid_request");
-  const state = structuredClone(previous);
+  // A catalogue change takes effect with the first request after it reaches the official repository.
+  const state = advance(upgrade(previous), ctx.now);
   const files = {};
   let result;
   switch (req.kind) {
@@ -203,24 +274,43 @@ export async function applyRequest(previous, req, ctx) {
   return { state, files, reply: { v: 2, kind: req.kind, id: req.id, ...result } };
 }
 
-export function views(state, now) {
+export function views(stored, now) {
+  const state = upgrade(stored);
   const files = {};
   const totals = [];
   const units = Object.values(state.units);
   const notes = Object.values(state.notes);
-  for (const id of known) {
-    const closed = retired.includes(id);
-    const cases = units.filter(u => u.project === id && u.state === "accepted").sort((a,b) => a.seed-b.seed);
-    const leased = units.filter(u => u.project === id && u.state === "leased" && u.expires > now).length;
+  const accepted = (release, id) => units.filter(u => u.version === release && u.project === id && u.state === "accepted")
+    .sort((a,b) => a.seed-b.seed);
+  const offered = state.versions[state.version].projects;
+  // Tasks that only an earlier version offered keep a row, so their notes remain countable.
+  const ids = [...new Set([...offered, ...Object.values(state.versions).flatMap(v => v.projects)].map(p => p.id))];
+  for (const id of ids) {
+    const task = offered.find(p => p.id === id);
+    const closed = !task || Boolean(task.retired);
+    const total = task ? task.seeds : 0;
+    const cases = accepted(state.version, id);
+    const leased = units.filter(u => u.version === state.version && u.project === id && u.state === "leased" && u.expires > now).length;
     const scoped = notes.filter(n => n.project === id);
     const published = scoped.filter(n => n.state === "published").map(n => n.published)
       .sort((a,b) => a.published_at-b.published_at || a.note_id.localeCompare(b.note_id));
-    totals.push({ id, retired: closed, total: capacity, accepted: cases.length, leased, exhausted: 0,
-      open: closed ? 0 : capacity-cases.length-leased, review_pending: scoped.filter(n => n.state === "pending").length,
+    totals.push({ id, retired: closed, total, accepted: cases.length, leased, exhausted: 0,
+      open: closed ? 0 : total-cases.length-leased, review_pending: scoped.filter(n => n.state === "pending").length,
       review_adopted: scoped.filter(n => ["adopted","published"].includes(n.state)).length, published: published.length });
-    files["cases/" + id + ".json"] = { version, project: id, results: cases.map(publicUnit) };
-    files["published/" + id + ".json"] = { version, project: id, notes: published };
+    if (task) files["cases/" + id + ".json"] = { version: state.version, project: id, results: cases.map(publicUnit) };
+    files["published/" + id + ".json"] = { version: state.version, project: id, notes: published };
   }
-  files["status.json"] = { version, capacity_per_project: capacity, updated_at: now, projects: totals };
+  // A closed version takes no more results, so its register is written once and then stays fixed.
+  for (const [release, entry] of Object.entries(state.versions)) {
+    if (release === state.version) continue;
+    for (const { id } of entry.projects) {
+      files["cases/" + release + "/" + id + ".json"] = { version: release, project: id, results: accepted(release, id).map(publicUnit) };
+    }
+  }
+  const sizes = new Set(offered.map(p => p.seeds));
+  files["status.json"] = { version: state.version, capacity_per_project: sizes.size === 1 ? [...sizes][0] : null,
+    updated_at: now, projects: totals,
+    versions: Object.entries(state.versions).map(([release, entry]) => ({ version: release, opened_at: entry.opened_at,
+      closed_at: entry.closed_at, accepted: units.filter(u => u.version === release && u.state === "accepted").length })) };
   return files;
 }

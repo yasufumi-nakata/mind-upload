@@ -181,6 +181,16 @@ class ParticipantTest(unittest.TestCase):
             self.assertEqual(self.home.stat().st_mode & 0o777, 0o700)
             self.assertEqual((self.home / "github.sqlite3").stat().st_mode & 0o777, 0o600)
 
+    def test_a_catalogue_update_tells_the_participant_to_replace_the_client(self):
+        def moved(db, rid, owner, login):
+            raise client.OfficialError("update_client")
+        with patch.object(client, "exchange", side_effect=moved):
+            self.assertEqual(self.cli("join", "all"), 1)
+        reason = next(e["reason"] for e in self.events if e.get("state") == "error")
+        self.assertIn("update_client", reason)
+        self.assertIn("mindupload.pyz", reason)
+        self.assertEqual(self.events[-1]["reason"], "error")
+
     def test_a_retired_task_is_never_requested_and_reaches_no_issue(self):
         self.assertEqual(RETIRED, ["engram"])
         self.assertEqual(self.cli("join", "engram"), 1)

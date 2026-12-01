@@ -25,6 +25,9 @@ class WorkUnitTests(unittest.TestCase):
         self.assertEqual(set(tasks.TASKS), set(PROJECTS) | set(RETIRED))
         self.assertEqual(tuple(p["id"] for p in catalogue["projects"] if not p.get("retired")), PROJECTS)
         self.assertEqual(tuple(p["id"] for p in catalogue["projects"] if p.get("retired")), RETIRED)
+        # Each project's seed range is part of the catalogue version, shared by the worker and the verifier.
+        self.assertEqual(tasks.SEEDS, {p["id"]: p["seeds"] for p in catalogue["projects"]})
+        self.assertTrue(all(type(p["seeds"]) is int and p["seeds"] > 0 for p in catalogue["projects"]))
         fields = {f"{base}_{lang}" for base in ("name", "work", "prompt", "acceptance") for lang in ("ja", "en")}
         for project in catalogue["projects"]:
             self.assertTrue(all(project[field].strip() for field in fields))
@@ -87,7 +90,7 @@ class WorkUnitTests(unittest.TestCase):
         self.assertEqual(result["delayed_winner"], "restudy")
 
     def test_worker_rejects_invalid_ids_and_seeds(self):
-        for project, seed in (("unknown", 1), ("theory", True), ("openri", -1), ("engram", 256),
+        for project, seed in (("unknown", 1), ("theory", True), ("openri", -1), ("engram", tasks.SEEDS["engram"]),
                               ("neurocore", 1.5), ("resources", "0")):
             with self.subTest(project=project, seed=seed), self.assertRaises(ValueError):
                 tasks.solve(project, seed)
@@ -96,10 +99,10 @@ class WorkUnitTests(unittest.TestCase):
     def test_worker_and_verifier_agree_on_every_public_input(self):
         script = """
             import { expected } from "./participation/tasks.mjs";
-            const ids = JSON.parse(process.argv[1]);
-            const records = ids.map(id => Array.from({length: 256}, (_, seed) => expected(id, seed)));
+            const seeds = JSON.parse(process.argv[1]);
+            const records = Object.entries(seeds).map(([id, count]) => Array.from({length: count}, (_, seed) => expected(id, seed)));
             for (const [id, seed] of [["__proto__", 0], ["toString", 0], ["theory", true], ["openri", -1],
-                                      ["engram", 256], ["neurocore", 1.5], ["resources", "0"]]) {
+                                      ["engram", seeds.engram ?? 256], ["theory", seeds.theory], ["neurocore", 1.5], ["resources", "0"]]) {
               let rejected = false;
               try { expected(id, seed); } catch (error) { rejected = error instanceof RangeError; }
               if (!rejected) throw new Error("invalid work unit was accepted");
@@ -107,12 +110,12 @@ class WorkUnitTests(unittest.TestCase):
             process.stdout.write(JSON.stringify(records));
         """
         proc = subprocess.run(
-            ["node", "--input-type=module", "-e", script, json.dumps(PROJECTS)],
+            ["node", "--input-type=module", "-e", script, json.dumps({p: tasks.SEEDS[p] for p in PROJECTS})],
             cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True, timeout=30,
         )
         verified = json.loads(proc.stdout)
         for project, cases in zip(PROJECTS, verified, strict=True):
-            self.assertEqual(len(cases), 256)
+            self.assertEqual(len(cases), tasks.SEEDS[project])
             for seed, expected in enumerate(cases):
                 with self.subTest(project=project, seed=seed):
                     self.assertEqual(tasks.solve(project, seed), expected)

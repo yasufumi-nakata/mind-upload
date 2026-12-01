@@ -47,8 +47,8 @@ def _public_input(packet):
     project = packet.get("project")
     item = next((p for p in catalog["projects"] if p["id"] == project), None)
     seed = packet.get("seed")
-    if item is None or type(seed) is not int or not 0 <= seed <= 255:
-        raise GatewayError("カタログのプロジェクトと0〜255の整数seedが必要です。")
+    if item is None or type(seed) is not int or not 0 <= seed < item["seeds"]:
+        raise GatewayError("カタログのプロジェクトと、その範囲内の整数seedが必要です。")
     if item["source"] != packet.get("source") or item["locator"] != packet.get("locator"):
         raise GatewayError("カタログと提出課題の出典が一致しません。")
     # Rebuild every byte sent to a model from shipped public material. Extra packet fields,
