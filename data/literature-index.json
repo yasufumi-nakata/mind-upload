@@ -1,19 +1,19 @@
 {
-  "edition": "2026-11-30",
+  "edition": "2026-12-01",
   "scope": "Reviewed public sources only; discovery candidates are excluded.",
   "counts": {
-    "total": 72,
-    "literature": 62,
-    "official_or_historical_web": 10,
+    "total": 76,
+    "literature": 65,
+    "official_or_historical_web": 11,
     "by_category": {
-      "organizations": 10,
+      "organizations": 11,
       "シミュレーション・計算基盤": 10,
       "保存・生体状態": 2,
       "同定・検証": 1,
       "同定・検証・逆問題": 20,
       "構造・コネクトミクス": 12,
       "理論・基礎": 4,
-      "神経プロテーゼ・BCI": 5,
+      "神経プロテーゼ・BCI": 8,
       "計測・顕微鏡": 3,
       "記憶・可塑性": 5
     }
@@ -4652,6 +4652,125 @@
         {
           "lang": "en",
           "url": "/projects/engram/#evidence-example"
+        }
+      ]
+    },
+    {
+      "id": "WILLETT2021_HANDWRITING",
+      "title": "High-performance brain-to-text communication via handwriting",
+      "authors": [
+        "Francis R. Willett",
+        "Donald T. Avansino",
+        "Leigh R. Hochberg",
+        "Jaimie M. Henderson",
+        "Krishna V. Shenoy"
+      ],
+      "year": "2021",
+      "accessed": "2026-12-01",
+      "doi": "10.1038/s41586-021-03506-2",
+      "url": "https://doi.org/10.1038/s41586-021-03506-2",
+      "category": "神経プロテーゼ・BCI",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "PMCの著者公開稿で、参加者、手書きを試みる課題、提示文を書き写す際のオンライン成績と事後の自動訂正を確認しました。本文と図・表の説明を読みました。図像、別添の動画、元データの再解析は確認範囲外です。",
+        "en": "The PMC author manuscript describes the participant, attempted handwriting, online copy-typing results and offline autocorrection. We read the text and figure and table captions. Figure images, separate videos and reanalysis of raw data were outside the review."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/history.html#timeline"
+        },
+        {
+          "lang": "en",
+          "url": "/history.html#timeline"
+        }
+      ]
+    },
+    {
+      "id": "TANG2023_LANGUAGE",
+      "title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+      "authors": [
+        "Jerry Tang",
+        "Amanda LeBel",
+        "Shailee Jain",
+        "Alexander G. Huth"
+      ],
+      "year": "2023",
+      "accessed": "2026-12-01",
+      "doi": "10.1038/s41593-023-01304-9",
+      "url": "https://doi.org/10.1038/s41593-023-01304-9",
+      "category": "神経プロテーゼ・BCI",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "PMCの著者公開稿で、3人の聴取課題、個人別の訓練と未使用の物語による評価、意味の類似度、他者のデータだけを使う比較を確認しました。図1の説明と表1を読みました。図像、別添資料、元データの再解析は確認範囲外です。",
+        "en": "We checked the listening task in three participants, individual training, held-out stories, semantic similarity and cross-subject comparisons in the PMC author manuscript. We read the Figure 1 caption and Table 1. Figure images, separate supplements and raw-data reanalysis were outside the review."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/history.html#timeline"
+        },
+        {
+          "lang": "en",
+          "url": "/history.html#timeline"
+        }
+      ]
+    },
+    {
+      "id": "BANVILLE2025_IMAGES",
+      "title": "Scaling laws for decoding images from brain activity",
+      "authors": [
+        "Hubert Banville",
+        "Yohann Benchetrit",
+        "Stéphane d’Ascoli",
+        "Jérémy Rapin",
+        "Jean-Rémi King"
+      ],
+      "year": "2025",
+      "accessed": "2026-12-01",
+      "doi": "10.48550/arxiv.2501.15322",
+      "url": "https://arxiv.org/abs/2501.15322v2",
+      "category": "神経プロテーゼ・BCI",
+      "publication_status": "preprint",
+      "review_scope": {
+        "ja": "2025年1月28日のarXiv第2版の本文と図6・7の説明で、8データセット、単一試行の評価、個人内の試行数と参加者数を変えた比較を確認しました。図像の独立した判読や元データの再解析は確認範囲外です。",
+        "en": "We read the arXiv v2 text (28 January 2025) and captions to Figures 6 and 7, checking the eight datasets, single-trial evaluation and comparisons varying trials per participant or participant count. Independent figure inspection and raw-data reanalysis were outside the review."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/future.html#bci-calibration"
+        },
+        {
+          "lang": "en",
+          "url": "/future.html#bci-calibration"
+        }
+      ]
+    },
+    {
+      "id": "PUGNET2026_PHASE_LOCK",
+      "title": "Phase Lock",
+      "authors": [
+        "Saturnin Pugnet"
+      ],
+      "year": "2026",
+      "accessed": "2026-12-01",
+      "doi": "",
+      "url": "https://phaselock.satpugnet.com/",
+      "category": "organizations",
+      "publication_status": "commentary",
+      "review_scope": {
+        "ja": "著者公開の論考（初出2026年10月2日、v1.3は10月23日）です。第2章の復号例、第6・12・13章のデータ量、個人別の調整と信号の限界、第23章の反論、付録Aの予測を本文で確認しました。図の操作、引用文献すべての再検証は確認範囲外です。",
+        "en": "Author-published essay, first released on 2 October 2026 and revised to v1.3 on 23 October. We checked the decoding examples (§2), scaling, calibration and signal limits (§§6, 12–13), objections (§23) and the predictions in Appendix A. We did not test the interactive figures or audit every citation."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/future.html#bci-calibration"
+        },
+        {
+          "lang": "en",
+          "url": "/future.html#bci-calibration"
         }
       ]
     }
