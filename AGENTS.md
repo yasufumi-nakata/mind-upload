@@ -53,7 +53,8 @@
 
 - 本文は `content/site_content.py`、6領域と年次は `content/dashboard.py`，共通段階・採点・R番号は `content/research_plan.py`，用語は `content/terms.py`，研究ルートは `content/routes.py`、参考文献は `content/references.json` を編集してください。生成HTMLは直接編集しないでください。
 - 正式題名と版の日付は `content/edition.py` に集約してください。日英の表示日と機械可読の日付は用途に応じて生成します。資料ごとの実際の確認日は文献情報に残してください。
-- `python3 scripts/build_site.py` と `python3 scripts/check_site.py` を実行し、変更に関係する動作と日英表示を確認してください。書誌処理を変更した場合は `python3 -m unittest discover -s tests -v` も実行してください。
+- `python3 scripts/build_site.py` と `python3 scripts/check_site.py` を実行し、変更に関係する動作と日英表示を確認してください。書誌処理を変更した場合は `python3 -m unittest discover -s tests -v` も実行してください。参加受付・暗号化・ブラウザーの提案画面を変更した場合は `node --test tests/*.test.mjs` も実行してください。
+- 貢献の窓口と手順は `CONTRIBUTING.md`、Issue フォームは `.github/ISSUE_TEMPLATE/`、プルリクエストの確認項目は `.github/pull_request_template.md` にまとめています。編集・検証の手順を変えた場合は、README とこれらを同じ変更で更新してください。
 - 学術的な本文を大きく変えた場合は、利用できるOpenRI等の検査を補助として用い、警告の根拠を読んでください。未検査項目を合格扱いしないでください。
 - 公開更新を行う依頼では、公開処理と実ページへの反映まで確認してください。未完了なら具体的な阻害要因と再開条件を記録してください。
 - 完了前に、**読者が「どこまで進んだか」「どの道で進めるか」「次に何をすればよいか」を説明できる構成か**を点検してください。

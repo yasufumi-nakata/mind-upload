@@ -1,0 +1,51 @@
+name: "サイトの不具合 / Site problem"
+description: "リンク切れ、表示や計算機の不具合、アクセシビリティの障壁を報告します。/ Report a broken link, a layout or calculator problem, or an accessibility barrier."
+title: "[サイト不具合] "
+labels: ["bug"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: "対象ページのURL / Page URL"
+      placeholder: "https://mind-upload.com/resources.html"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: "不具合の種類 / Type of problem"
+      options:
+        - "リンク切れ / Broken link"
+        - "表示崩れ / Layout problem"
+        - "計算機・文献検索・絞り込み / Calculator, library search or filter"
+        - "アクセシビリティ（キーボード、読み上げ、コントラスト、印刷） / Accessibility (keyboard, screen reader, contrast, print)"
+        - "日英の切り替え / Language switching"
+        - "その他 / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "起きたこと / What happened"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "期待した動作 / What you expected"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "再現手順（任意） / Steps to reproduce (optional)"
+      description: "画面写真は、この欄へ画像を貼り付けて添付できます。/ You can attach screenshots by pasting images into this field."
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: "環境（任意） / Environment (optional)"
+      placeholder: "Safari 26, iPhone / Chrome 142, Windows 11"
+    validations:
+      required: false

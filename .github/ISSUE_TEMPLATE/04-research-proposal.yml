@@ -1,0 +1,63 @@
+name: "研究の提案 / Research proposal"
+description: "研究ルートを進める次の測定・実験・開発を提案します。/ Propose the next measurement, experiment or development step for a research route."
+title: "[研究提案] "
+labels: ["enhancement", "content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本サイトは、遠い目標を具体的な測定・実験・開発に分けて示します。「今の到達点 → 次の実験 → 成功すると開く段階」の順にお書きください。提案は研究の設計案として扱い、実施済みの結果とは区別します。
+        The guide breaks a distant goal into concrete measurements, experiments and developments. Write in the order "current foundation → next experiment → what success would open". Proposals are treated as designs, distinct from completed results.
+
+        参加計算で検算済みのケースへの観察は、参加ページの暗号化した提案でお送りください。
+        For observations on verified participation cases, use the encrypted note on the participation page.
+  - type: input
+    id: target
+    attributes:
+      label: "対象のルート・課題ID・ページ / Route, task ID or page"
+      placeholder: "R01, structural reconstruction, https://mind-upload.com/future.html"
+    validations:
+      required: true
+  - type: textarea
+    id: foundation
+    attributes:
+      label: "出発点となる到達点 / Current foundation"
+      description: "すでに実証されていることを、資料と参照箇所とともに書いてください。/ Describe what has already been demonstrated, with sources and locations."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "次の実験・開発 / Proposed next experiment or development"
+      description: "対象の生物、解剖学的な範囲、測定する変数、使うデータを書いてください。/ Give the organism, anatomical boundary, measured variables and data."
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: "成否の判定条件 / Success and failure criteria"
+      description: "どの結果ならルートを進め、どの結果なら道を変えるかを書いてください。/ State which results would advance the route and which would call for a change of route."
+    validations:
+      required: true
+  - type: textarea
+    id: opens
+    attributes:
+      label: "成功すると開く段階 / What success would open"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "根拠となる資料（任意） / Supporting sources (optional)"
+      description: "DOIまたは公式URLと参照箇所を記載してください。/ Give a DOI or official URL with the location."
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: "確認事項 / Confirmations"
+      options:
+        - label: "提案と実施済みの結果を区別して書きました。/ I have kept my proposal distinct from completed results."
+          required: true
+        - label: "論文本文、PDF、認証情報、個人情報を含めていません。/ This proposal contains no full texts, PDFs, credentials or personal data."
+          required: true

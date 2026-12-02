@@ -1,0 +1,68 @@
+name: "内容の訂正 / Content correction"
+description: "事実の誤り、根拠より強い主張、出典と合わない記述を報告します。/ Report a factual error, an overstated claim or a mismatch with a cited source."
+title: "[訂正] "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        該当ページ、節、問題の記述と、根拠をお書きください。確認できた訂正は本文と更新記録へ反映し、根拠が確定しない場合は不確実性を明記します。
+        Identify the page, section and statement, and give your evidence. Verified corrections are reflected in the text and revision record. Unresolved evidence is marked as uncertain.
+
+        論文本文、PDF、長い引用、認証情報、個人情報は貼らないでください。
+        Do not paste full texts, PDFs, long quotations, credentials or personal data.
+  - type: input
+    id: page
+    attributes:
+      label: "対象ページのURL / Page URL"
+      placeholder: "https://mind-upload.com/ja/science.html"
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: "節の見出し / Section heading"
+    validations:
+      required: false
+  - type: textarea
+    id: statement
+    attributes:
+      label: "問題の記述 / Statement in question"
+      description: "該当する文を短く引用してください。/ Quote the sentence briefly."
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: "問題の種類 / Type of problem"
+      options:
+        - "事実・数値の誤り / Factual or numerical error"
+        - "出典と記述が合わない / Statement does not match the cited source"
+        - "主張が根拠より強い / Claim is stronger than the evidence"
+        - "情報が古い / Outdated information"
+        - "英語版と日本語版で意味が異なる / English and Japanese versions differ in meaning"
+        - "その他 / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "根拠 / Evidence"
+      description: "DOIまたは公式URLと、頁・図・表・節などの参照箇所を記載してください。全文・要旨・図説明のどれを確認したかも添えてください。/ Give a DOI or official URL and the page, figure, table or section. State whether you read the full text, the abstract or a caption."
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "修正案（任意） / Suggested wording (optional)"
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: "確認事項 / Confirmations"
+      options:
+        - label: "既存のIssueに同じ報告がないことを確認しました。/ I searched the existing issues for this report."
+          required: true
+        - label: "論文本文、PDF、認証情報、個人情報を含めていません。/ This report contains no full texts, PDFs, credentials or personal data."
+          required: true
