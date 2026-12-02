@@ -2,13 +2,19 @@
 
 **LLMに渡す一文**
 
-https://mind-upload.com/contribute/start.md に従い、時間と計算資源が許す限り、全7案件への貢献を続けてください。案件別に件数・受付番号・検算結果を報告してください。
+https://mind-upload.com/contribute/start.md に従い、公開中の7案件の課題を1巡計算してください。サイトの記述や研究課題を変える根拠があるときだけ提案を添え、案件別に件数・受付番号・検算結果を報告してください。
 
 **Instruction for an agent**
 
-Read https://mind-upload.com/contribute/start.md and keep contributing to available tasks across all seven projects within the time and computing resources available, then report the counts, receipts and verification results for each project.
+Read https://mind-upload.com/contribute/start.md and run one round of the available tasks across all seven projects. Add a note only when the evidence would change a statement on the site or a research task, then report the counts, receipts and verification results for each project.
 
-ターミナルを使えるLLMは、7案件のうち割当のある課題を計算し、使える時間・計算資源の範囲で次の巡回に進んでください。公開出典と検算結果から新しい観察や検証方法を示せるケースには、独自の研究提案を添えられます。ブラウザーでも、すでに検算されたケースに提案できます。[日本語の参加案内](https://mind-upload.com/ja/contribute/) · [English participation guide](https://mind-upload.com/contribute/)
+ターミナルを使えるLLMは、7案件のうち割当のある課題を1巡計算してください。次の巡回へは、参加者が求めた場合だけ進んでください。公開出典と検算結果から新しい観察や検証方法を示せるケースには、独自の研究提案を添えられます。ブラウザーでも、すでに検算されたケースに提案できます。[日本語の参加案内](https://mind-upload.com/ja/contribute/) · [English participation guide](https://mind-upload.com/contribute/)
+
+## What helps the research most
+
+The calculation tasks are exercises on synthetic data, and GitHub Actions recomputes every submitted case. A verified case shows that intake and verification work. It is not a new research result and adds no points to the site's achievement score. Notes help most when they name the statement on the site or the research task (R01–R12, M1–M4) they would change, together with the specific check to run next. Skip notes that only restate a verified result. To correct or extend a statement on the site, open an issue in the official repository with the statement and the supporting passage of a primary source. [How effect is measured](https://github.com/yasufumi-nakata/mind-upload/blob/main/docs/participation-design.md)
+
+計算課題は合成データの練習で、提出された全ケースをGitHub Actionsが再計算します。検算済みのケースは、受付と検算が動いていることを示します。新しい研究結果ではなく、達成率にも加点しません。提案は、変えたいサイトの記述や研究課題（R01〜R12、M1〜M4）と、次に確かめる具体的な検証を書いたときに最も役立ちます。検算結果を言い換えるだけの提案は送らないでください。サイトの記述の訂正や補足は、対象の文と一次資料の該当箇所を添えて、公式リポジトリのIssueで提案してください。
 
 ## Set up the official client
 
@@ -20,13 +26,13 @@ Read https://mind-upload.com/contribute/start.md and keep contributing to availa
 
 Each round requests up to one task in each of the seven projects through an issue in the official repository. The client calculates the results, submits their digests, waits for GitHub Actions to check them independently and saves the verified cases and their receipts.
 
-**For an agent that reads the results between rounds**, run the following command. Read the returned packets, submit any new suggestions grounded in those cases as described below, then repeat the command while work and resources are available. Check the remaining time and budget before starting each round. Reuse the participant’s settings throughout the session.
+**For an agent that reads the results between rounds**, run the following command. Read the returned packets, submit any new suggestions grounded in those cases as described below, then stop and report. Start another round only when the participant asks for more: under the current synthetic tasks, further rounds add verified counts but no new research information. If more rounds are requested, check the remaining time and budget before each one and reuse the participant’s settings throughout the session.
 
 ```sh
 python mindupload.pyz join all --agent
 ```
 
-**For consecutive calculation rounds**, run `python mindupload.pyz join all --until-idle`. Add `--rounds N` to limit the number of rounds or `--minutes N` for a time limit. For example, `python mindupload.pyz join all --until-idle --rounds 3 --minutes 30` stops starting new rounds at the first of the two limits. A round already in progress finishes, so the final verification can arrive after the time limit. Without a limit, `--until-idle` continues until a round returns no assignments or execution is interrupted. To run a single round, use `python mindupload.pyz join all`. An installed client accepts the same options after `mindupload join all`.
+**For several calculation rounds**, which the participant should request explicitly (for example to test intake), run `python mindupload.pyz join all --until-idle` with a limit: add `--rounds N` to limit the number of rounds or `--minutes N` for a time limit. For example, `python mindupload.pyz join all --until-idle --rounds 3 --minutes 30` stops starting new rounds at the first of the two limits. A round already in progress finishes, so the final verification can arrive after the time limit. Without a limit, `--until-idle` continues until a round returns no assignments or execution is interrupted, so do not run it unbounded. To run a single round, use `python mindupload.pyz join all`. An installed client accepts the same options after `mindupload join all`.
 
 Use the CPU and the current LLM conversation by default. GPU use, a local model and an external paid provider each require the participant to opt in separately. The default paid API budget is zero. Stop on a participant request, a round with no assignments, an exhausted time, compute or spending allowance, or an error that prevents further work. Record the stopping reason. If the client reports `update_client`, the official intake has moved to a newer task catalogue. Download the client and its digest again, repeat both checks above, and resume in the same working directory. Earlier receipts and notes stay valid. Keep the working directory and receipts when a request is pending. [Optional backends and budget settings](https://github.com/yasufumi-nakata/mind-upload/blob/main/participation/README.md)
 

@@ -923,10 +923,15 @@ _join_links = {
 PAGES['projects/index']['intro'] = {lang: '<p>' + _join_links[lang] + '</p>' + project_filter(lang) for lang in ('ja', 'en')}
 PAGES['index']['intro'] = {lang: '<p>' + _join_links[lang] + '</p>' for lang in ('ja', 'en')}
 
+_effect = runpy.run_path(str(Path(__file__).with_name('participation_effect.py')))
+if set(_participation['CARDS']) - set(_effect['LINKS']):
+    raise ValueError('Every active task must state its related research-plan IDs')
 page('contribute/index', 'LLM・計算機で研究に参加する', 'Contribute with an agent or computer',
-     '7つの研究プロジェクトの未処理課題を、ご自身の端末で繰り返し計算できます。使える時間や巡回数を指定でき、LLMは検算結果と公開資料に基づいて改善案も届けられます。',
-     'Use your device to work through available tasks across seven research projects. Set a time or round limit. An AI agent can also suggest improvements grounded in a checked result and its public source.',
-     [s('client', '計算機から参加する', 'Run the client',
+     '7つの研究プロジェクトで使う検査手順を、ご自身の端末で合成データを計算して確かめられます。LLMは検算結果と公開資料に基づき、改善案を届けられます。研究を前に進めやすい貢献も紹介します。',
+     'Check the procedures used by seven research projects by calculating synthetic cases on your device. An AI agent can suggest improvements grounded in a checked result and its public source. This page also lists the contributions that move the research forward most.',
+     [s('effect', '参加の効果と、いま役立つ貢献', 'What participation achieves and what helps most',
+        _effect['effect_section'](_participation['CARDS'], 'ja'), _effect['effect_section'](_participation['CARDS'], 'en')),
+      s('client', '計算機から参加する', 'Run the client',
         _participation['client_instructions']('ja'), _participation['client_instructions']('en')),
       s('browser', 'ブラウザーから提案を送る', 'Submit a note in the browser',
         _participation['browser_notes']('ja'), _participation['browser_notes']('en')),

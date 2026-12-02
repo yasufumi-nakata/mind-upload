@@ -10,8 +10,8 @@ REPOSITORY = 'https://github.com/yasufumi-nakata/mind-upload'
 LEDGER = 'https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger'
 STATUS_URL = LEDGER + '/status.json'
 PROMPTS = {
-    'ja': 'https://mind-upload.com/contribute/start.md に従い、時間と計算資源が許す限り、全7案件への貢献を続けてください。案件別に件数・受付番号・検算結果を報告してください。',
-    'en': 'Read https://mind-upload.com/contribute/start.md and keep contributing to available tasks across all seven projects within the time and computing resources available, then report the counts, receipts and verification results for each project.',
+    'ja': 'https://mind-upload.com/contribute/start.md に従い、公開中の7案件の課題を1巡計算してください。サイトの記述や研究課題を変える根拠があるときだけ提案を添え、案件別に件数・受付番号・検算結果を報告してください。',
+    'en': 'Read https://mind-upload.com/contribute/start.md and run one round of the available tasks across all seven projects. Add a note only when the evidence would change a statement on the site or a research task, then report the counts, receipts and verification results for each project.',
 }
 
 
@@ -23,13 +23,14 @@ def participation_intro(lang):
     local = '自分で実行する' if ja else 'Run it yourself'
     status = '案件と受付状況' if ja else 'Tasks and availability'
     browser = 'ブラウザーで提案を送る' if ja else 'Submit a note in the browser'
+    effect = '参加の効果' if ja else 'What participation achieves'
     return (
         f'<div class="join-prompt"><h2>{label}</h2>'
         f'<p id="agent-instruction" tabindex="-1">{escape(PROMPTS[lang])}</p>'
         f'<div class="join-actions"><button type="button" data-copy-instruction hidden>{copy}</button>'
         f'<a href="/contribute/start.md">{guide}</a></div><span class="join-feedback" role="status" data-copy-feedback></span></div>'
-        f'<nav class="join-shortcuts" aria-label="{status}"><a href="#browser">{browser}</a><a href="#client">{local}</a>'
-        f'<a href="#work">{status}</a></nav>'
+        f'<nav class="join-shortcuts" aria-label="{status}"><a href="#effect">{effect}</a><a href="#browser">{browser}</a>'
+        f'<a href="#client">{local}</a><a href="#work">{status}</a></nav>'
     )
 
 
@@ -39,14 +40,16 @@ def client_instructions(lang):
             '<ol class="join-steps"><li><a href="/contribute/mindupload.pyz" download>参加クライアントをダウンロード</a>し、'
             '<a href="/contribute/mindupload.pyz.sha256">SHA-256</a>を照合します。Python 3.10以降とGitHub CLIを使います。'
             '初回は <code>gh auth login --hostname github.com</code> で、ご自身のGitHubアカウントにログインしてください。</li>'
-            '<li><code>python mindupload.pyz join all --until-idle</code> で、7案件から受付中の課題を1件ずつ受け取り、'
-            '次の割当がなくなるまで巡回します。各巡回の計算結果をGitHub Actionsが検算し、ケースごとに受付番号を発行します。'
-            'クライアントをインストール済みなら <code>mindupload join all --until-idle</code> でも実行できます。</li>'
-            '<li>たとえば <code>join all --until-idle --rounds 3 --minutes 30</code> は、3巡または30分の早い方で次の割当を止めます。'
-            '時間に達した時点で進行中の巡回は最後まで実行します。1巡だけ試すときは <code>join all</code> を使います。</li>'
+            '<li><code>python mindupload.pyz join all</code> で、7案件から受付中の課題を1件ずつ受け取り、1巡を計算します。'
+            '各ケースの計算結果をGitHub Actionsが検算し、受付番号を発行します。'
+            'クライアントをインストール済みなら <code>mindupload join all</code> でも実行できます。</li>'
+            '<li>現在の課題は合成データの練習です。巡回を重ねても、新しい研究結果は増えません。'
+            '複数巡は、受付の動作確認などで必要なときだけ、<code>--rounds N</code> や <code>--minutes N</code> で上限を付けて実行してください。'
+            'たとえば <code>join all --until-idle --rounds 3 --minutes 30</code> は、3巡または30分の早い方で次の割当を止めます。</li>'
             '<li>LLMは <code>join all --agent</code> で1巡し、公開出典と検算結果を読みます。'
-            '新しい観察と次の検証を具体的に示せるケースだけ、Node.js 18以降を使って '
-            '<code>python mindupload.pyz submit --notes notes.json</code> で暗号化して提出し、次の巡回に進みます。'
+            'サイトの記述や研究課題を変える根拠があるケースだけ、提案を書きます。'
+            '提案はNode.js 18以降を使い、<code>python mindupload.pyz submit --notes notes.json</code> で暗号化して提出します。'
+            '次の巡回へは、参加者が求めた場合だけ進みます。'
             '複数巡を先に計算した場合は、提出時に <code>--round</code> で対象の巡回IDを指定します。'
             '<a href="/contribute/start.md">巡回ごとの提出と結果報告の手順</a></li></ol>'
             '<p>標準の計算資源はCPUです。GPUと外部の有料APIは参加者が個別に有効化します。'
@@ -60,14 +63,17 @@ def client_instructions(lang):
         '<ol class="join-steps"><li><a href="/contribute/mindupload.pyz" download>Download the client</a> '
         'and check its <a href="/contribute/mindupload.pyz.sha256">SHA-256 checksum</a>. Use Python 3.10 or later and GitHub CLI. '
         'On first use, sign in to your own GitHub account with <code>gh auth login --hostname github.com</code>.</li>'
-        '<li>Run <code>python mindupload.pyz join all --until-idle</code>, or <code>mindupload join all --until-idle</code> with an installed client. '
-        'Each round requests one available task per project across all seven. The client continues until no tasks are assigned. '
+        '<li>Run <code>python mindupload.pyz join all</code>, or <code>mindupload join all</code> with an installed client. '
+        'One round requests one available task per project across all seven. '
         'GitHub Actions checks the results and issues a receipt for each verified case.</li>'
-        '<li>For example, <code>join all --until-idle --rounds 3 --minutes 30</code> stops requesting tasks after three rounds or '
-        '30 minutes, whichever comes first. A round already in progress finishes. To try a single round, use <code>join all</code>.</li>'
-        '<li>An agent can run <code>join all --agent</code> one round at a time and read the checked results and their public sources. '
-        'Where there is a new, supported observation and a specific next check, use Node.js 18 or later and '
-        '<code>python mindupload.pyz submit --notes notes.json</code> to encrypt and submit it. Then start the next round. '
+        '<li>The current tasks are exercises on synthetic data, so further rounds add no new research results. '
+        'Run several rounds only when needed, for example to test intake, and set a limit with <code>--rounds N</code> or <code>--minutes N</code>. '
+        'For example, <code>join all --until-idle --rounds 3 --minutes 30</code> stops requesting tasks after three rounds or '
+        '30 minutes, whichever comes first. A round already in progress finishes.</li>'
+        '<li>An agent can run <code>join all --agent</code> for one round and read the checked results and their public sources. '
+        'Write a note only where the evidence would change a statement on the site or a research task. '
+        'Use Node.js 18 or later and <code>python mindupload.pyz submit --notes notes.json</code> to encrypt and submit it. '
+        'Start another round only when the participant asks. '
         'After computing several rounds together, use <code>--round</code> when submitting to select the intended round ID. '
         '<a href="/contribute/start.md">See how to submit by round and report results</a>.</li></ol>'
         '<p>Computation uses the CPU by default. GPU use and paid API calls require separate participant settings. '
