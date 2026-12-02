@@ -23,13 +23,14 @@ def participation_intro(lang):
     local = '自分で実行する' if ja else 'Run it yourself'
     status = '案件と受付状況' if ja else 'Tasks and availability'
     browser = 'ブラウザーで提案を送る' if ja else 'Submit a note in the browser'
+    effect = '参加の効果' if ja else 'What participation achieves'
     return (
         f'<div class="join-prompt"><h2>{label}</h2>'
         f'<p id="agent-instruction" tabindex="-1">{escape(PROMPTS[lang])}</p>'
         f'<div class="join-actions"><button type="button" data-copy-instruction hidden>{copy}</button>'
         f'<a href="/contribute/start.md">{guide}</a></div><span class="join-feedback" role="status" data-copy-feedback></span></div>'
-        f'<nav class="join-shortcuts" aria-label="{status}"><a href="#browser">{browser}</a><a href="#client">{local}</a>'
-        f'<a href="#work">{status}</a></nav>'
+        f'<nav class="join-shortcuts" aria-label="{status}"><a href="#effect">{effect}</a><a href="#browser">{browser}</a>'
+        f'<a href="#client">{local}</a><a href="#work">{status}</a></nav>'
     )
 
 
