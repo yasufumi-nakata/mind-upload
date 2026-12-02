@@ -56,6 +56,20 @@
 3. 採用するときは `node participation/reviewer.mjs adopt <提案ID>`、見送るときは `node participation/reviewer.mjs decline <提案ID>` で判断を提出します。GitHub ActionsがGitHubの書き込み権限を確認して台帳に記録します。採用時点では提案本文は暗号化されたままです。
 4. 採用した原稿を公開すると決めたときは、書誌の参照で足りること、原著本文・個人情報・非公開リンクが含まれないことをご確認ください。`node participation/reviewer.mjs publish <提案ID> --key <秘密JWKのパス> --confirm-publication` を実行すると、公開Issueに復号した文章と照合用のsaltが載ります。検証に通ると、案件の `published/<案件ID>.json` にも掲載されます。
 
+### 確認待ちを一括で確認する
+
+確認待ちが多いときは、次のコマンドで確認表を作れます。公開台帳を `git fetch origin participation-ledger` で取得してから実行してください。
+
+```sh
+node participation/review-batch.mjs --key <秘密JWKのパス> --out <リポジトリ外のフォルダー>
+```
+
+- 確認待ちの提案を手元の端末で復号し、`review.md` と `review.json` を `--out` に保存します。GitHub へは何も送信しません。
+- 各提案について、出典位置の一致、公開文の条件、検算結果、研究課題の番号（R01〜R12、M1〜M4）の有無を示します。
+- 同じ案件の中で、本文が完全に一致する提案と、3文字単位の一致率が0.8以上の類似提案を示します。
+- 確認表は復号した本文を含みます。リポジトリの中のフォルダーは指定できません。確認後は安全な場所で保管するか削除してください。
+- 採否は、確認表を読んでから上の手順3のコマンドで1件ずつ送ります。
+
 ## 配布物とサイトを検証する
 
 ```sh
