@@ -1,0 +1,68 @@
+name: "参加クライアントの不具合 / Participation client problem"
+description: "参加クライアント、参加ページ、Actionsの返信の不具合を報告します。/ Report a problem with the participation client, the participation page or the Actions replies."
+title: "[参加クライアント] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        このフォームは不具合の報告用です。計算結果や研究提案の提出には使わないでください。提出用のIssueは、配布クライアントと参加ページが作成します。
+        This form is for reporting problems. Do not use it to submit results or research notes; the official client and the participation page create those issues.
+
+        検算の回避や他の参加者の記録の操作など、セキュリティに関わる問題は [セキュリティポリシー](https://github.com/yasufumi-nakata/mind-upload/security/policy) の手順で報告してください。
+        Report security problems, such as bypassing verification or altering other participants' records, through the [security policy](https://github.com/yasufumi-nakata/mind-upload/security/policy).
+  - type: input
+    id: client
+    attributes:
+      label: "クライアントのSHA-256とカタログの版 / Client SHA-256 and catalogue version"
+      description: "`mindupload.pyz.sha256` の値と、分かればカタログの版を記載してください。/ Give the value in `mindupload.pyz.sha256` and the catalogue version if known."
+    validations:
+      required: true
+  - type: dropdown
+    id: verification
+    attributes:
+      label: "配布物の照合 / Download verification"
+      options:
+        - "SHA-256と生成元の確認に成功した / Both the SHA-256 and the provenance check passed"
+        - "照合に失敗した / A check failed"
+        - "照合していない / Not checked"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: "実行したコマンド / Command you ran"
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: "エラー出力 / Error output"
+      description: "トークン、研究提案の本文、個人のファイルパスは伏せてください。/ Redact tokens, note text and personal file paths."
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "環境 / Environment"
+      description: "OS、Python、Node.js、GitHub CLIの版を記載してください。/ Give the OS and the versions of Python, Node.js and GitHub CLI."
+      placeholder: "macOS 27, Python 3.13.1, Node.js 24.14, gh 2.90"
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: "関連するIssue番号・受付番号（任意） / Related issue or receipt ID (optional)"
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: "確認事項 / Confirmations"
+      options:
+        - label: "トークン、研究提案の本文、個人のファイルパスを含めていません。/ This report contains no tokens, note text or personal file paths."
+          required: true
+        - label: "既存のIssueに同じ報告がないことを確認しました。/ I searched the existing issues for this report."
+          required: true

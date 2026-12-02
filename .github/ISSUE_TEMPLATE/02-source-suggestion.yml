@@ -1,0 +1,77 @@
+name: "文献・資料の提案 / Source suggestion"
+description: "本文の根拠に使える論文・データセット・公式資料を提案します。/ Suggest a paper, dataset or official source for the guide."
+title: "[文献提案] "
+labels: ["source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本サイトは、編集者が取得版の本文を読んだ資料だけを引用します。提案された資料は、その確認を経て採用を判断します。
+        The guide cites only sources whose acquired full text the editor has read. Suggestions are adopted only after that review.
+
+        PDFや本文は添付せず、正規の配布先へのリンクをお書きください。
+        Do not attach PDFs or full texts. Link to a legitimate distribution source instead.
+  - type: textarea
+    id: citation
+    attributes:
+      label: "書誌情報 / Bibliographic details"
+      description: "著者、年、題名、掲載誌や発行元、巻号・頁またはDOIを記載してください。/ Give the authors, year, title, venue or publisher, and the volume, pages or DOI."
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: "正規の配布先 / Legitimate source link"
+      description: "DOI、出版社、PMC、プレプリントサーバー、団体の公式ページなど。/ For example a DOI, publisher, PMC, preprint server or official page."
+      placeholder: "https://doi.org/"
+    validations:
+      required: true
+  - type: dropdown
+    id: source-type
+    attributes:
+      label: "資料の種類 / Type of source"
+      options:
+        - "査読論文 / Peer-reviewed article"
+        - "会議論文 / Conference paper"
+        - "プレプリント / Preprint"
+        - "技術報告・書籍の章 / Technical report or book chapter"
+        - "データセット / Dataset"
+        - "団体の公式資料 / Official organisational source"
+        - "歴史的な資料 / Historical source"
+        - "その他 / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: location
+    attributes:
+      label: "使う場所 / Where it would help"
+      description: "ページ・節、または課題ID（R01〜R12）や研究ルートを示してください。/ Name the page and section, or a task ID (R01–R12) or research route."
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: "裏付ける内容と参照箇所 / What it supports, with location"
+      description: "原著の結果と著者の解釈を分けて書き、頁・図・表を示してください。/ Separate the original results from the authors' interpretation, and give the page, figure or table."
+    validations:
+      required: true
+  - type: dropdown
+    id: reading
+    attributes:
+      label: "あなたが確認した範囲 / What you have read"
+      options:
+        - "全文 / Full text"
+        - "図・表と図説明 / Figures, tables and captions"
+        - "要旨のみ / Abstract only"
+        - "まだ読んでいない / Not read yet"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: "確認事項 / Confirmations"
+      options:
+        - label: "書誌情報を原典で確認しました。/ I checked the bibliographic details against the original source."
+          required: true
+        - label: "PDF、本文、非公開リンクを含めていません。/ This suggestion contains no PDFs, full texts or private links."
+          required: true

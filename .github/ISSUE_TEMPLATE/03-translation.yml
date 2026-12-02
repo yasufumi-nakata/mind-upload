@@ -1,0 +1,50 @@
+name: "翻訳・用語 / Translation or terminology"
+description: "英語版と日本語版の食い違いや、用語の問題を指摘します。/ Point out an English–Japanese mismatch or a terminology problem."
+title: "[翻訳・用語] "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        英語版と日本語版では、目的、主張の強さ、引用、図の意味をそろえています。用語は `content/terms.py` の登録を基準にします。
+        The English and Japanese versions match in purpose, strength of claims, citations and figures. Terms follow the registry in `content/terms.py`.
+  - type: textarea
+    id: pages
+    attributes:
+      label: "対象ページ / Pages"
+      description: "英語版と日本語版のURLを記載してください。/ Give the URLs of the English and Japanese versions."
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: "現在の表記 / Current wording"
+      description: "英語と日本語の該当箇所を短く引用してください。/ Quote the relevant English and Japanese text briefly."
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: "問題の種類 / Type of problem"
+      options:
+        - "意味が異なる / Different meaning"
+        - "主張の強さが異なる / Different strength of claim"
+        - "用語が統一されていない / Inconsistent term"
+        - "誤訳・不自然な表現 / Mistranslation or unnatural wording"
+        - "引用・図が対応していない / Citations or figures do not correspond"
+        - "その他 / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "修正案と理由 / Suggested wording and reason"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: "確認事項 / Confirmations"
+      options:
+        - label: "既存のIssueに同じ指摘がないことを確認しました。/ I searched the existing issues for this point."
+          required: true
