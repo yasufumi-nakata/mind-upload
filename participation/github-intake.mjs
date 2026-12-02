@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { applyRequest, hash, replyMarker, requestMarker, RequestError, uuid, views } from "./ledger.mjs";
+import { applyRequest, hash, publicChallenges, replyMarker, requestMarker, RequestError, uuid, views } from "./ledger.mjs";
 
 const repository = "yasufumi-nakata/mind-upload";
 const branch = "participation-ledger";
@@ -89,46 +89,75 @@ class GitHub {
   }
 }
 
-export async function transact(repo, req, ctx) {
-  const key = "requests/" + ctx.issue + "/" + ctx.actor + "/" + req.id + ".json";
-  const fingerprint = hash(req);
+async function updateLedger(repo, update) {
   for (let attempt = 0; attempt < 10; attempt++) {
     const rev = await repo.head();
+    try {
+      return await update(rev);
+    } catch (e) {
+      if (![409,422].includes(e.status) || await repo.head() === rev) throw e;
+      await delay(100 + Math.random() * Math.min(3500, 250 * (attempt + 1)));
+    }
+  }
+  throw new Error("Ledger changed repeatedly; rerun this workflow.");
+}
+
+export function publishChallenges(repo) {
+  return updateLedger(repo, async rev => {
+    const [state, published] = await Promise.all([repo.read("state.json", rev), repo.read("challenges.json", rev, true)]);
+    const board = publicChallenges(state);
+    if (hash(board) !== hash(published)) {
+      await repo.commit(rev, {"challenges.json": board}, "検算済みケースから公開課題の一覧を更新");
+    }
+  });
+}
+
+export function transact(repo, req, ctx) {
+  const key = "requests/" + ctx.issue + "/" + ctx.actor + "/" + req.id + ".json";
+  const fingerprint = hash(req);
+  return updateLedger(repo, async rev => {
     const saved = await repo.read(key, rev, true);
     if (saved) {
       if (saved.fingerprint !== fingerprint) throw new RequestError("request_id_conflict");
       return saved.reply;
     }
-    const before = await repo.read("state.json", rev);
+    const [before, published] = await Promise.all([repo.read("state.json", rev), repo.read("challenges.json", rev, true)]);
     const now = Math.floor(Date.now() / 1000);
     const { state, files, reply } = await applyRequest(before, req, {
       ...ctx, now, loadNote: id => repo.read("notes/" + id + ".json", rev)
     });
     const priorViews = views(before, now);
     for (const [path, output] of Object.entries(views(state, now))) {
-      // The register and the challenge board are always written, so a new board appears with the next request.
-      if (["status.json", "challenges.json"].includes(path) || JSON.stringify(output) !== JSON.stringify(priorViews[path])) files[path] = output;
+      if (path === "challenges.json" && published) {
+        // An intake run started before a release may still be processing a step.
+        // Keep the other challenges exactly as the latest release published them.
+        if (req.kind === "step") {
+          const entries = new Map(published.challenges.map(entry => [entry.id, entry]));
+          entries.set(req.challenge, output.challenges.find(entry => entry.id === req.challenge));
+          files[path] = {challenges: [...entries.values()]};
+        }
+      } else if (path === "status.json" || path === "challenges.json" || JSON.stringify(output) !== JSON.stringify(priorViews[path])) {
+        files[path] = output;
+      }
     }
     files["state.json"] = state;
     files[key] = { fingerprint, reply };
-    try {
-      await repo.commit(rev, files, "参加受付 #" + ctx.issue + " " + req.kind);
-      return reply;
-    } catch (e) {
-      if (![409,422].includes(e.status) || await repo.head() === rev) throw e;
-      await delay(100 + Math.random() * Math.min(3500, 250 * (attempt + 1)));
-    }
-  }
-  throw new Error("Ledger changed repeatedly; rerun this workflow for the same request.");
+    await repo.commit(rev, files, "参加受付 #" + ctx.issue + " " + req.kind);
+    return reply;
+  });
 }
 
 async function main() {
   if (process.env.GITHUB_REPOSITORY !== repository || !process.env.GITHUB_TOKEN) throw new Error("Official repository required");
+  const repo = new GitHub(process.env.GITHUB_TOKEN);
+  if (process.env.GITHUB_EVENT_NAME === "push" && process.env.GITHUB_REF === "refs/heads/main") {
+    await publishChallenges(repo);
+    return;
+  }
   const event = JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, "utf8"));
   const input = eventInput(process.env.GITHUB_EVENT_NAME, event);
   if (!input) return;
   const { req, ctx } = input;
-  const repo = new GitHub(process.env.GITHUB_TOKEN);
   // Retrying a lost POST acknowledgement is safe because both the ledger request
   // and the bot reply can be found at the official repository before writing again.
   for (let attempt = 0; ; attempt++) {
