@@ -1,1 +1,1 @@
-{"version":"2026-12-02.1","project":"theory","results":[]}
+{"version":"2026-12-02.1","project":"theory","results":[{"version":"2026-12-02.1","project":"theory","seed":0,"generation":1,"backend":"cpu","state":"accepted","work_unit_id":"2026-12-02.1/theory/0","receipt_id":"261266cb-b172-44ac-a872-a4efedb46478","receipt":"261266cb-b172-44ac-a872-a4efedb46478","digest":"f2729a1c7835750e2025fdce2613473b5cd3bbf506808b766986596ff8f3696d","result":{"inputs":[1,-6],"bin_width":1,"models":169,"first_pairs":650,"joint_pairs":0,"largest_joint_class":1},"accepted_at":1796208772}]}

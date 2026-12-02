@@ -1,1 +1,1 @@
-{"version":"2026-12-02.1","project":"neurocore","results":[]}
+{"version":"2026-12-02.1","project":"neurocore","results":[{"version":"2026-12-02.1","project":"neurocore","seed":0,"generation":1,"backend":"cpu","state":"accepted","work_unit_id":"2026-12-02.1/neurocore/0","receipt_id":"f7ea9dce-d775-40ff-8f12-293d97968016","receipt":"f7ea9dce-d775-40ff-8f12-293d97968016","digest":"e6d83e71ee1ad50520b1c7ef902c76942707866b8336c81d68e37974087a451c","result":{"train_overlap":[9,189,171,134],"validation_only":[6,120,105,92],"unseen":[9,177,161,118]},"accepted_at":1796208772}]}
