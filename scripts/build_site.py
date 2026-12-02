@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build the dependency-free bilingual reference site from editorial sources."""
+import hashlib
 import html
 import importlib.util
 import json
@@ -28,7 +29,18 @@ for source_id, source in REFS.items():
 EDITION = runpy.run_path(str(ROOT / 'content/edition.py'))
 DATE = EDITION['DATE']
 SITE_TITLE = EDITION['SITE_TITLE']
-ASSET_VERSION = EDITION['ASSET_VERSION']
+# Browsers may keep an asset for hours, so its URL changes whenever any browser asset changes,
+# not only with the edition date. Modules imported by the participation page are included.
+def asset_version():
+    digest = hashlib.sha256()
+    paths = [*ROOT.glob('assets/*.js'), *ROOT.glob('assets/*.css'), ROOT / 'assets/og-image.png',
+             *ROOT.glob('participation/*.mjs'), *ROOT.glob('participation/*.json')]
+    for path in sorted(paths):
+        digest.update(path.relative_to(ROOT).as_posix().encode('utf-8') + b'\0' + path.read_bytes() + b'\0')
+    return EDITION['ASSET_VERSION'] + '-' + digest.hexdigest()[:8]
+
+
+ASSET_VERSION = asset_version()
 TERMINOLOGY = runpy.run_path(str(ROOT / 'content/terms.py'))
 TERMS = TERMINOLOGY['TERMS']
 BASE = 'https://mind-upload.com'
