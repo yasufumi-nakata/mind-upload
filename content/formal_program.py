@@ -11,7 +11,9 @@ PROGRAM = 'MindUploadTheory.theoretical_program'
 PROGRAM_ID = 'a7d6f66f-9452-5ca1-b02f-830839de7bcd'
 # Second edition (2026-12-02): v2 = the v1 program (T1–T14) ∧ T15 ∧ T16 ∧ T17.
 PROGRAM_V2 = 'MindUploadTheory.theoretical_program_v2'
-PROGRAM_V2_ID = None
+PROGRAM_V2_ID = 'c3b847ba-088a-51fb-a773-74596a40df35'
+# Date on which Prove2Me showed every statement and both program theorems as proved; None while any is open.
+COMPLETED_ON = '2026-12-02'
 # Prove2Me theorem pages: https://prove2.me/theorems/<id>. Registered 2026-12-02.
 THEOREM_IDS = {
     'MindUploadTheory.finite_test_certifies_emulation': '106efcd0-df68-5c03-8c07-ba1ffbeb2909',
@@ -28,6 +30,9 @@ THEOREM_IDS = {
     'EmulationFeedback.invariant_budget_iff': 'ec46569e-907f-5b30-bcdc-410a5bfb7fc7',
     'EmulationTaskReadout.mixed_error_overlap': '80f38525-09a9-559e-b3ba-52ba77f9fadc',
     'EmulationTaskReadout.mixed_errors_task_decoder': '0ddaf422-3255-5274-8852-57822c2b62ef',
+    'MindUploadTheory.continuous_time_emulation_error': 'b6e2fb11-2fc4-5012-874d-81ddfa14e62a',
+    'MindUploadTheory.majority_of_repeated_readings': '1314bb61-1d08-511c-a88a-5db658c9fba5',
+    'MindUploadTheory.cascade_substitution_preserves_behavior': '1076d0b7-b5e8-51aa-9515-4e51e95735e1',
 }
 
 # (id, pillar key, Lean name, Japanese statement, English statement)
@@ -118,8 +123,19 @@ def formal_section(lang):
     v2 = (f'<a href="{PROVE2ME}/theorems/{PROGRAM_V2_ID}"><code>{PROGRAM_V2}</code></a>' if PROGRAM_V2_ID
           else f'<code>{PROGRAM_V2}</code>')
     v1 = f'<a href="{PROVE2ME}/theorems/{PROGRAM_ID}"><code>{PROGRAM}</code></a>'
+    if COMPLETED_ON:
+        y, m, d = (int(x) for x in COMPLETED_ON.split('-'))
+        months = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
+        done = (f'<p><strong>到達点：</strong>{y}年{m}月{d}日、17件すべてがProve2Meで証明され、主定理 {v1} と {v2} も証明済みになりました。'
+                '本サイトが定める理論的なマインドアップロード研究は、下の範囲で完了しました。'
+                '残る課題は、実験と測定で確かめる研究計画の課題です。</p>' if ja else
+                f'<p><strong>Status:</strong> on {d} {months[m - 1]} {y} all 17 statements were proved on Prove2Me, and the program theorems {v1} and {v2} became proved. '
+                'The theoretical mind-uploading research defined by this site is complete within the scope below. '
+                'The remaining tasks are those of the research plan, which require experiments and measurements.</p>')
+    else:
+        done = ''
     if ja:
-        return (
+        return done + (
             '<p>本サイトは、理論的なマインドアップロード研究のうち数学として証明できる部分を、17件の命題に分けました。'
             f'命題は、形式証明の共同研究サイト<a href="{PROVE2ME}">Prove2Me</a>で公開しています。</p>'
             '<p>モデルでは、脳を、内部状態・入力・出力をもつ決定論的な系として表します。'
@@ -137,7 +153,7 @@ def formal_section(lang):
             '2026年12月2日に、第1版（14件）へ連続時間・雑音・部分の置き換えの3件を加えて第2版にしました。'
             '証明はProve2Meで、どなたでも提出できます。</p>'
         )
-    return (
+    return done + (
         '<p>This site splits the provable part of theoretical mind-uploading research into 17 statements. '
         f'They are published on <a href="{PROVE2ME}">Prove2Me</a>, a collaborative site for formal proofs.</p>'
         '<p>The model treats a brain as a deterministic system with internal states, inputs and outputs. '
