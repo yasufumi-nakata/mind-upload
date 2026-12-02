@@ -26,6 +26,7 @@ class Document(HTMLParser):
         self.library_records, self.library_categories = [], []
         self.library_count, self.citation_text, self.citation_titles = [], [], []
         self.json_ld, self.og_image_alts = [], []
+        self.robots = set()
         self._record = self._json_parts = self._citation_title = None
         self._record_scope = self._library_count = self._library_category = False
         self._sections = []
@@ -43,6 +44,8 @@ class Document(HTMLParser):
             self._json_parts = []
         if tag == 'meta' and a.get('property') == 'og:image:alt':
             self.og_image_alts.append(a.get('content'))
+        if tag == 'meta' and a.get('name') == 'robots':
+            self.robots.update(a.get('content', '').lower().replace(',', ' ').split())
         if tag == 'li' and 'library-record' in a.get('class', '').split():
             self._record = {'attrs': a, 'text': [], 'scope': [], 'dates': [], 'links': []}
             self.library_records.append(self._record)
@@ -260,13 +263,23 @@ def main():
     page_sources = runpy.run_path(str(ROOT/'content/site_content.py'))['PAGES']
     docs = {p.resolve(): Document(p) for p in files}
     errors, warnings = [], []
+    not_found = ROOT / '404.html'
+    if not_found not in docs:
+        errors.append('404.html: missing bilingual error page')
     for path, d in docs.items():
         label = str(path.relative_to(ROOT))
         if len(d.ids) != len(set(d.ids)):
             errors.append(f'{label}: duplicate ids')
-        if len(d.canon) != 1:
+        if path == not_found:
+            destinations = {page_url(key, lang) for key in ('index', 'projects/index') for lang in ('en', 'ja')}
+            if 'noindex' not in d.robots or not destinations.issubset(d.links):
+                errors.append('404.html: missing noindex or bilingual navigation')
+            if any(not link.startswith('/') for link in d.links):
+                errors.append('404.html: links must resolve from any missing URL')
+        elif len(d.canon) != 1:
             errors.append(f'{label}: missing or duplicate canonical')
-        if path.stem not in ('philosophy', 'scenario'):
+        guide_page = path != not_found and path.stem not in ('philosophy', 'scenario')
+        if guide_page:
             if set(d.langs) != {'en', 'ja', 'x-default'}:
                 errors.append(f'{label}: language alternates missing')
             if DATE not in path.read_text():
@@ -295,7 +308,7 @@ def main():
             elif u.fragment and target in docs and unquote(u.fragment) not in docs[target].ids:
                 errors.append(f'{label}: broken fragment {href}')
         body = path.read_text()
-        if path.stem not in ('philosophy', 'scenario'):
+        if guide_page:
             warnings.extend(f'{label}: {warning}' for warning in terminology_warnings(body, 'ja' if path.relative_to(ROOT).parts[0] == 'ja' else 'en'))
         if re.search(r'\[\[[A-Z0-9_]+\]\]|\{\{[a-z_]+\}\}', body):
             errors.append(f'{label}: unresolved template')
