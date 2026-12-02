@@ -52,11 +52,14 @@ function add(parent, tag, text, className) {
   return node;
 }
 
-function renderEntry(list, entry, ja) {
+function renderEntry(list, entry, ja, source) {
   const lang = ja ? 'ja' : 'en';
   const card = add(list, 'article', undefined, 'join-task');
+  card.id = 'challenge-' + entry.id;
   add(card, 'h3', entry.title?.[lang] || entry.id);
   add(card, 'p', entry.question?.[lang] || '');
+  add(add(card, 'p'), 'code', entry.id);
+  if (source) card.append(source);
   add(card, 'p', entry.status === 'solved'
     ? (ja ? 'すべての組を区別できました。課題は解決済みです。' : 'Every pair is distinguished. The challenge is solved.')
     : (ja ? `残りの組：${entry.remaining_pairs}／${entry.total_pairs}` : `Remaining pairs: ${entry.remaining_pairs} of ${entry.total_pairs}`));
@@ -107,18 +110,23 @@ function renderEntry(list, entry, ja) {
 export async function startBoard(element, ja) {
   const status = element.querySelector('[data-board-status]');
   const list = element.querySelector('[data-board-list]');
+  const sources = new Map(Array.from(list.querySelectorAll('[data-source-for]'), node => [node.dataset.sourceFor, node]));
   let entries;
   try {
     const response = await fetch(element.dataset.boardUrl, {cache: 'no-store', credentials: 'omit'});
     if (!response.ok) throw new Error('Unavailable');
     entries = readBoard(await response.json());
-    status.textContent = ja ? '公開台帳の最新の状態を表示しています。' : 'Showing the latest state of the public register.';
+    const open = entries.filter(entry => entry.status === 'open').length;
+    const solved = entries.filter(entry => entry.status === 'solved').length;
+    status.textContent = ja ? `公開台帳では受付中が${open}件、解決済みが${solved}件です。`
+      : `The public register lists ${open} open and ${solved} solved.`;
   } catch {
     const definitions = JSON.parse(element.querySelector('[data-challenge-definitions]').textContent).challenges;
     entries = boardFromDefinitions(definitions);
-    status.textContent = ja ? '公開台帳に進み具合がまだないため、開始時の状態を表示しています。'
-      : 'The public register has no progress yet, so the starting state is shown.';
+    status.textContent = ja ? '公開台帳を読み込めなかったため、各課題の登録時の状態を表示しています。'
+      : 'The public register is unavailable. Each challenge is shown as it was registered.';
   }
   list.replaceChildren();
-  for (const entry of entries) renderEntry(list, entry, ja);
+  const ordered = entries.slice().sort((a, b) => Number(a.status === 'solved') - Number(b.status === 'solved'));
+  for (const entry of ordered) renderEntry(list, entry, ja, sources.get(entry.id));
 }

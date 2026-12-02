@@ -68,8 +68,9 @@ def initial_classes(definition):
 
 def _entry_from_definition(definition):
     classes = initial_classes(definition)
-    return {"id": definition["id"], "bits": definition["bits"], "states": definition["states"],
+    return {"id": definition["id"], "project": definition["project"], "bits": definition["bits"], "states": definition["states"],
             "title": {"ja": definition["title_ja"], "en": definition["title_en"]},
+            "question": {"ja": definition["question_ja"], "en": definition["question_en"]},
             "classes": [{"class": cid, **node} for cid, node in classes.items()], "steps": [], "contributors": []}
 
 
@@ -129,9 +130,15 @@ def _wait_reply(issue, rid, owner):
 def run(args):
     entries, origin = load_board()
     if args.action == "list":
+        if args.open and origin != "ledger":
+            raise client.ClientError("公開台帳から現在の受付状態を確認できません。もう一度お試しください。")
         for entry in entries:
             open_classes = [n for n in entry["classes"] if n.get("status") == "open"]
-            client.emit({"challenge": entry["id"], "title": entry.get("title"), "source": origin,
+            if args.open and not open_classes:
+                continue
+            status = ("open" if open_classes else "solved") if origin == "ledger" else "initial"
+            client.emit({"challenge": entry["id"], "project": entry.get("project"), "title": entry.get("title"),
+                         "question": entry.get("question"), "bits": entry["bits"], "status": status, "source": origin,
                          "remaining_pairs": sum(pairs(len(n["states"])) for n in open_classes),
                          "open_classes": [{"class": n["class"], "states": n["states"]} for n in open_classes],
                          "contributors": entry.get("contributors", [])})

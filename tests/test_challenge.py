@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFINITION = challenge.definitions()[0]
 
 
-def args(action, *rest):
+def args(action, *rest, only_open=False):
     challenge_id, class_id, mask = (list(rest) + [None, None, None])[:3]
-    return Namespace(action=action, challenge=challenge_id, class_id=class_id, mask=mask)
+    return Namespace(action=action, open=only_open, challenge=challenge_id, class_id=class_id, mask=mask)
 
 
 class ChallengeTests(unittest.TestCase):
@@ -47,10 +47,13 @@ class ChallengeTests(unittest.TestCase):
             const out = catalogue.challenges.map(def => {
               const start = initialClasses(def);
               const masks = Array.from({length: 2 ** def.bits + 1}, (_, m) => m);
-              const first = masks.map(m => evaluateStep(def, start, "r", m));
-              const after = applyStep(def, start, "r", 3, "s").classes;
-              const second = masks.map(m => evaluateStep(def, after, "r0", m));
-              return { start, first, second };
+              const target = Object.keys(start).find(id => start[id].status === "open");
+              const first = masks.map(m => evaluateStep(def, start, target, m));
+              const mask = first.find(result => !result.error).mask;
+              const after = applyStep(def, start, target, mask, "s").classes;
+              const child = target + "0";
+              const second = masks.map(m => evaluateStep(def, after, child, m));
+              return { start, target, first, after, child, second };
             });
             process.stdout.write(JSON.stringify(out));
         """
@@ -60,19 +63,26 @@ class ChallengeTests(unittest.TestCase):
         for definition, expected in zip(challenge.definitions(), official, strict=True):
             start = challenge.initial_classes(definition)
             self.assertEqual(start, expected["start"])
-            entry = {"bits": definition["bits"], "classes": [{"class": k, **v} for k, v in start.items()]}
-            for mask, result in enumerate(expected["first"]):
-                with self.subTest(step="first", mask=mask):
-                    self.assertEqual(challenge.evaluate(entry, "r", mask), result)
-            groups = challenge.evaluate(entry, "r", 3)["groups"]
-            after = dict(start)
-            after["r"] = {**start["r"], "status": "split", "mask": 3, "by": "s", "children": ["r0", "r1"]}
-            for bit, states in enumerate(groups):
-                after["r" + str(bit)] = {"states": states, "status": "open", "mask": None, "by": None, "children": []}
-            entry = {"bits": definition["bits"], "classes": [{"class": k, **v} for k, v in after.items()]}
-            for mask, result in enumerate(expected["second"]):
-                with self.subTest(step="second", mask=mask):
-                    self.assertEqual(challenge.evaluate(entry, "r0", mask), result)
+            for phase, classes, target in [("first", start, expected["target"]),
+                                           ("second", expected["after"], expected["child"])]:
+                entry = {"bits": definition["bits"], "classes": [{"class": k, **v} for k, v in classes.items()]}
+                for mask, result in enumerate(expected[phase]):
+                    with self.subTest(challenge=definition["id"], phase=phase, mask=mask):
+                        self.assertEqual(challenge.evaluate(entry, target, mask), result)
+
+    def test_open_list_uses_live_availability_and_preserves_solved_history(self):
+        entries = self.board()
+        for node in entries[0]["classes"]:
+            node["status"] = "solved"
+        with patch.object(client, "gh", return_value={"challenges": entries}):
+            challenge.run(args("list", only_open=True))
+            self.assertEqual({e["challenge"] for e in self.events}, {e["id"] for e in entries[1:]})
+            self.assertTrue(all(e["question"]["ja"] and e["open_classes"] for e in self.events))
+            self.events.clear()
+            challenge.run(args("list"))
+            self.assertEqual(self.events[0]["status"], "solved")
+        with patch.object(client, "gh", return_value=None), self.assertRaises(client.ClientError):
+            challenge.run(args("list", only_open=True))
 
     def test_list_and_check_use_the_starting_board_until_the_ledger_publishes_one(self):
         with patch.object(client, "gh", return_value=None) as gh:
@@ -82,8 +92,8 @@ class ChallengeTests(unittest.TestCase):
         self.assertEqual(gh.call_args_list[0].args, ("GET", challenge.BOARD))
         self.assertEqual(self.events[0]["source"], "definitions")
         self.assertEqual(self.events[0]["remaining_pairs"], 28)
-        self.assertEqual(self.events[1]["state"], "checked")
-        self.assertEqual(self.events[2], {"state": "rejected_locally", "reason": "invalid_mask"})
+        self.assertEqual(self.events[-2]["state"], "checked")
+        self.assertEqual(self.events[-1], {"state": "rejected_locally", "reason": "invalid_mask"})
         with patch.object(client, "gh", return_value=None), self.assertRaises(client.ClientError):
             challenge.run(args("check", "unknown-challenge", "r", 1))
 

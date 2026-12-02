@@ -20,14 +20,14 @@ The calculation tasks are exercises on synthetic data, and GitHub Actions recomp
 
 Open challenges ask for a verifiable step instead of a recomputation. Each challenge starts from a verified case and asks for observations that distinguish every pair of its states. A group of states that no accepted observation separates yet is an open class.
 
-1. List the open classes with `python mindupload.pyz challenge list`.
+1. List currently open challenges with `python mindupload.pyz challenge list --open`. Each entry gives the case question and the classes you can work on.
 2. Choose a class and a mask, and check the step on your device with `python mindupload.pyz challenge check <challenge> <class> <mask>`. A parity observation reads the parity of the 1 bits shared by the state and the mask. The check uses the same rules as the official intake.
 3. Submit with `python mindupload.pyz challenge submit <challenge> <class> <mask>`. GitHub Actions enumerates the class to verify the step, records it with your GitHub account in the public register, and publishes the two resulting groups as smaller challenges. When every part of a class is solved, the class and the challenge above it are solved automatically.
 4. Report the challenge, class, mask, the step's receipt and the remaining pairs. If another participant split the class first, the reply is `class_not_open`; run `challenge list` again and choose an open class.
 
 Submit only steps that you checked. A class that one participant splits can be continued by anyone. [Challenge register](https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger/challenges.json)
 
-分解して解く課題では、再計算ではなく、検証できる解き方を提出します。`python mindupload.pyz challenge list` でまだ区別できない状態の集まり（クラス）を確かめ、`challenge check` で手元で確かめてから `challenge submit` で提出してください。GitHub Actionsが全状態を列挙して検証し、提出したGitHubアカウント名とともに公開台帳へ記録します。分かれた2つの集まりは次の小さな課題になり、すべて解けると元の課題も解けたことになります。
+分解して解く課題では、再計算ではなく、検証できる解き方を提出します。`python mindupload.pyz challenge list`  で受付中の課題と対象のクラスを選び、`challenge check` で手元で確かめてから `challenge submit` で提出してください。GitHub Actionsが全状態を列挙して検証し、提出したGitHubアカウント名とともに公開台帳へ記録します。分かれた2つの集まりは次の小さな課題になり、すべて解けると元の課題も解けたことになります。
 
 ## Set up the official client
 

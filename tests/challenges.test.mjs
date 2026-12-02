@@ -72,6 +72,32 @@ test("a parity observation is checked by enumerating the class, and parts compos
   assert.equal(classes.r1.status, "solved");
 });
 
+test("each new project challenge accepts steps down to singletons without changing another challenge", async () => {
+  let state = initialState();
+  const original = publicChallenges(state).challenges[0];
+  for (const def of catalogue.challenges.slice(1)) {
+    let board = publicChallenges(state).challenges.find(entry => entry.id === def.id);
+    assert.equal(board.status, "open");
+    assert.ok(board.remaining_pairs > 0);
+    while (board.open_classes.length) {
+      const target = board.open_classes[0].class;
+      const mask = Array.from({length: def.bits}, (_, bit) => 2 ** bit)
+        .find(value => !checkStep(board, target, value).error);
+      assert.ok(mask, def.id + "/" + target);
+      const checked = checkStep(board, target, mask);
+      const accepted = await applyRequest(state, step({challenge: def.id, class: target, mask}), visitor);
+      assert.equal(accepted.reply.state, "accepted");
+      assert.deepEqual(accepted.reply.separated, checked.separated);
+      assert.equal(accepted.reply.remaining_pairs, board.remaining_pairs - checked.separated.length);
+      state = accepted.state;
+      board = publicChallenges(state).challenges.find(entry => entry.id === def.id);
+    }
+    assert.equal(board.status, "solved");
+    assert.equal(board.remaining_pairs, 0);
+  }
+  assert.deepEqual(publicChallenges(state).challenges[0], original);
+});
+
 test("the official intake accepts a step from the participant's own issue and publishes it with their name", async () => {
   const sent = await applyRequest(initialState(), step({ challenge: def.id, class: "r", mask: 3 }), visitor);
   assert.equal(sent.reply.state, "accepted");
