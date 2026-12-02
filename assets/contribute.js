@@ -1,6 +1,9 @@
 /* The prompt and its instructions stay usable when clipboard or network access is unavailable. */
 (() => {
   const ja = document.documentElement.lang === 'ja';
+  // Modules loaded later carry the page's asset version, so a returning browser does not reuse an old copy.
+  const version = document.currentScript ? new URL(document.currentScript.src).searchParams.get('v') || '' : '';
+  const versioned = path => path + (version ? '?v=' + encodeURIComponent(version) : '');
   const prompt = document.querySelector('#agent-instruction');
   const copyButton = document.querySelector('[data-copy-instruction]');
   const feedback = document.querySelector('[data-copy-feedback]');
@@ -90,12 +93,12 @@
 
   const board = document.querySelector('[data-challenge-board]');
   if (board) {
-    import('./contribute-challenge.js').then(module => module.startBoard(board, ja)).catch(() => {});
+    import(versioned('./contribute-challenge.js')).then(module => module.startBoard(board, ja)).catch(() => {});
   }
 
   const editor = document.querySelector('[data-note-editor]');
   if (editor) {
-    import('./contribute-note.js')
+    import(versioned('./contribute-note.js'))
       .then(module => module.startEditor(editor, ja))
       .catch(() => { document.querySelector('#note-fallback').hidden = false; });
   }
