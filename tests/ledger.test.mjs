@@ -9,6 +9,7 @@ import publicKey from "../participation/review-key.json" with { type: "json" };
 import { applyRequest, checkedResult, hash, initialState, leaseSeconds, projects, RequestError, requestMarker, retired, upgrade,
   version, views } from "../participation/ledger.mjs";
 import { expected } from "../participation/tasks.mjs";
+import { expected as legacyExpected } from "../participation/tasks-2026-11-30.1.mjs";
 import { eventInput, transact } from "../participation/github-intake.mjs";
 import { openNote, sealNote } from "../participation/seal.mjs";
 
@@ -48,7 +49,7 @@ function memoryRepo(state) {
 async function nextRelease(t, change) {
   const folder = await mkdtemp(join(tmpdir(), "mindupload-release-"));
   t.after(() => rm(folder, {recursive: true, force: true}));
-  for (const name of ["ledger.mjs", "github-intake.mjs", "tasks.mjs", "seal.mjs", "review-key.json"]) {
+  for (const name of ["ledger.mjs", "github-intake.mjs", "tasks.mjs", "tasks-2026-11-30.1.mjs", "seal.mjs", "review-key.json"]) {
     await cp(fileURLToPath(new URL("../participation/" + name, import.meta.url)), join(folder, name));
   }
   const current = JSON.parse(await readFile(new URL("../participation/catalog.json", import.meta.url), "utf8"));
@@ -178,14 +179,14 @@ test("two racing commits and a lost issue reply preserve the allocation and requ
 // The only version a schema-2 ledger ever held.
 const legacy = "2026-11-30.1";
 // A 2026-11-30.1 ledger as stored before versions were registered: migrated and live receipts, pending notes.
-// The upgrade checks each digest with the served verifier. The live ledger was upgraded on 2026-12-01, before
-// 2026-12-02.1 replaced the generators, so these synthetic digests are made with the served verifier.
+// The digests come from the frozen 2026-11-30.1 verifier, which reproduces every receipt in the public ledger,
+// so this is a state that version could actually have produced.
 function schemaTwo(commitment) {
   const units = {}, notes = {};
   for (const [project, seed, actor] of [["theory",0,null],["engram",0,null],["openri",1,75]]) {
     const receipt_id = randomUUID();
     units[legacy + "/" + project + "/" + seed] = {project, seed, generation:1, backend:"cpu", state:"accepted", accepted_at:90000,
-      receipt_id, digest:hash({version:legacy, project, seed, result:expected(project, seed)}), actor, issue:actor && 99};
+      receipt_id, digest:hash({version:legacy, project, seed, result:legacyExpected(project, seed)}), actor, issue:actor && 99};
     notes[receipt_id] = {note_id:receipt_id, receipt_id, project, actor, issue:actor && 99, state:"pending", created_at:null, commitment};
   }
   return {schema:2, version:legacy, units, notes};
@@ -201,7 +202,7 @@ test("the schema-2 ledger of 2026-11-30.1 upgrades in place without losing a rec
   assert.deepEqual(Object.keys(upgraded.units), Object.keys(stored.units));
   for (const u of Object.values(upgraded.units)) {
     assert.equal(u.version, legacy);
-    assert.deepEqual(u.result, checkedResult(u.project, u.seed).result);
+    assert.deepEqual(u.result, legacyExpected(u.project, u.seed));
   }
   assert.ok(Object.values(upgraded.notes).every(n => n.version === legacy && n.state === "pending"));
   assert.deepEqual(views(stored, owner.now), views(upgraded, owner.now));

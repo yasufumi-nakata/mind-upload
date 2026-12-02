@@ -3,6 +3,7 @@ import catalog from "./catalog.json" with { type: "json" };
 import reviewKey from "./review-key.json" with { type: "json" };
 import { commitmentFor, validateEnvelope } from "./seal.mjs";
 import { expected } from "./tasks.mjs";
+import { expected as legacyExpected } from "./tasks-2026-11-30.1.mjs";
 
 // The catalogue version this code serves. Only this version leases work and checks results.
 // Earlier versions stay in the state with their receipts, notes, locators and review route.
@@ -91,9 +92,10 @@ export function upgrade(previous) {
     if (key !== workId(legacy.version, project, seed)) throw new Error("Unsupported ledger state");
     const next = { version: legacy.version, ...structuredClone(unit) };
     if (unit.state === "accepted") {
-      // Keep the result this receipt certifies. A later catalogue may compute the same seed differently.
+      // Keep the result this receipt certifies. Later catalogues compute seeds differently, so the
+      // frozen 2026-11-30.1 verifier reproduces what that version accepted.
       let result;
-      try { result = expected(project, seed); } catch { result = undefined; }
+      try { result = legacyExpected(project, seed); } catch { result = undefined; }
       if (result === undefined || hash({ version: legacy.version, project, seed, result }) !== unit.digest) {
         throw new Error("Upgrade the ledger with the " + legacy.version + " verifier: " + key + " does not reproduce its digest");
       }
