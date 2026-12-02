@@ -6,8 +6,10 @@ import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import publicKey from "../participation/review-key.json" with { type: "json" };
-import { applyRequest, checkedResult, initialState, leaseSeconds, projects, RequestError, requestMarker, retired, upgrade, version,
-  views } from "../participation/ledger.mjs";
+import { applyRequest, checkedResult, hash, initialState, leaseSeconds, projects, RequestError, requestMarker, retired, upgrade,
+  version, views } from "../participation/ledger.mjs";
+import { expected } from "../participation/tasks.mjs";
+import { expected as legacyExpected } from "../participation/tasks-2026-11-30.1.mjs";
 import { eventInput, transact } from "../participation/github-intake.mjs";
 import { openNote, sealNote } from "../participation/seal.mjs";
 
@@ -47,7 +49,7 @@ function memoryRepo(state) {
 async function nextRelease(t, change) {
   const folder = await mkdtemp(join(tmpdir(), "mindupload-release-"));
   t.after(() => rm(folder, {recursive: true, force: true}));
-  for (const name of ["ledger.mjs", "github-intake.mjs", "tasks.mjs", "seal.mjs", "review-key.json"]) {
+  for (const name of ["ledger.mjs", "github-intake.mjs", "tasks.mjs", "tasks-2026-11-30.1.mjs", "seal.mjs", "review-key.json"]) {
     await cp(fileURLToPath(new URL("../participation/" + name, import.meta.url)), join(folder, name));
   }
   const current = JSON.parse(await readFile(new URL("../participation/catalog.json", import.meta.url), "utf8"));
@@ -174,16 +176,20 @@ test("two racing commits and a lost issue reply preserve the allocation and requ
   await assert.rejects(transact(repo,{...a,gpu:false},owner), /request_id_conflict/);
 });
 
-// The 2026-11-30.1 ledger as stored before versions were registered: migrated and live receipts, pending notes.
+// The only version a schema-2 ledger ever held.
+const legacy = "2026-11-30.1";
+// A 2026-11-30.1 ledger as stored before versions were registered: migrated and live receipts, pending notes.
+// The digests come from the frozen 2026-11-30.1 verifier, which reproduces every receipt in the public ledger,
+// so this is a state that version could actually have produced.
 function schemaTwo(commitment) {
   const units = {}, notes = {};
   for (const [project, seed, actor] of [["theory",0,null],["engram",0,null],["openri",1,75]]) {
     const receipt_id = randomUUID();
-    units[version + "/" + project + "/" + seed] = {project, seed, generation:1, backend:"cpu", state:"accepted", accepted_at:90000,
-      receipt_id, digest:checkedResult(project,seed).digest, actor, issue:actor && 99};
+    units[legacy + "/" + project + "/" + seed] = {project, seed, generation:1, backend:"cpu", state:"accepted", accepted_at:90000,
+      receipt_id, digest:hash({version:legacy, project, seed, result:legacyExpected(project, seed)}), actor, issue:actor && 99};
     notes[receipt_id] = {note_id:receipt_id, receipt_id, project, actor, issue:actor && 99, state:"pending", created_at:null, commitment};
   }
-  return {schema:2, version, units, notes};
+  return {schema:2, version:legacy, units, notes};
 }
 
 test("the schema-2 ledger of 2026-11-30.1 upgrades in place without losing a receipt or note", async () => {
@@ -195,26 +201,32 @@ test("the schema-2 ledger of 2026-11-30.1 upgrades in place without losing a rec
   assert.equal(upgraded.schema, 3);
   assert.deepEqual(Object.keys(upgraded.units), Object.keys(stored.units));
   for (const u of Object.values(upgraded.units)) {
-    assert.equal(u.version, version);
-    assert.deepEqual(u.result, checkedResult(u.project, u.seed).result);
+    assert.equal(u.version, legacy);
+    assert.deepEqual(u.result, legacyExpected(u.project, u.seed));
   }
-  assert.ok(Object.values(upgraded.notes).every(n => n.version === version && n.state === "pending"));
+  assert.ok(Object.values(upgraded.notes).every(n => n.version === legacy && n.state === "pending"));
   assert.deepEqual(views(stored, owner.now), views(upgraded, owner.now));
   // A digest the served verifier cannot reproduce stops the upgrade instead of publishing a different result.
   const tampered = schemaTwo(envelope.commitment);
   Object.values(tampered.units)[0].digest = "0".repeat(64);
   await assert.rejects(applyRequest(tampered, claim(["theory"]), owner), e => !(e instanceof RequestError) && /reproduce/.test(e.message));
 
-  // The first request through the intake writes schema 3 and leases the seed after the migrated one.
+  // The first request through the intake writes schema 3. The served version differs from 2026-11-30.1,
+  // so the same commit closes that version and leases the served version's first seed.
   const repo = memoryRepo(stored);
-  assert.equal((await transact(repo, claim(["theory"]), owner)).jobs[0].seed, 1);
-  assert.equal(repo.snapshots[1]["state.json"].schema, 3);
+  assert.equal((await transact(repo, claim(["theory"]), owner)).jobs[0].work_unit_id, version + "/theory/0");
+  const migrated = repo.snapshots[1]["state.json"];
+  assert.equal(migrated.schema, 3);
+  // The intake stamps the switch with the request's own clock.
+  assert.ok(Number.isInteger(migrated.versions[legacy].closed_at));
+  assert.equal(migrated.versions[version].opened_at, migrated.versions[legacy].closed_at);
+  assert.equal(migrated.units[legacy + "/theory/0"].receipt_id, stored.units[legacy + "/theory/0"].receipt_id);
   // An imported note, including one for the retired task, is adopted and published.
   const note_id = Object.values(stored.notes).find(n => n.project === "engram").note_id;
   const editor = {...comment, editor:true, loadNote: async () => ({...stored.notes[note_id], envelope})};
   const adopted = await applyRequest(stored, request("review",{decision:"adopt",note_id}), editor);
   const published = await applyRequest(adopted.state, request("review",{decision:"publish",note_id,payload}), editor);
-  assert.equal(views(published.state, owner.now)["published/engram.json"].notes[0].version, version);
+  assert.equal(views(published.state, owner.now)["published/engram.json"].notes[0].version, legacy);
 });
 
 test("a catalogue version bump keeps the intake replying and earlier receipts reviewable", async t => {
@@ -228,7 +240,7 @@ test("a catalogue version bump keeps the intake replying and earlier receipts re
   const inflight = await applyRequest(posted.state, claim(["openri"]), {...owner, issue:101});
 
   // The next version changes a locator, adds seeds to one task and ends another.
-  const next = "2026-12-01.1";
+  const next = "2026-12-03.1";
   const {ledger, intake} = await nextRelease(t, c => ({...c, version:next, projects:c.projects.filter(p => p.id !== "engram")
     .map(p => p.id === "theory" ? {...p, locator:"evidence-revised"} : p.id === "openri" ? {...p, seeds:300} : p)}));
   const later = owner.now + 60;

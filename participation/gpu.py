@@ -5,7 +5,7 @@ from ctypes.util import find_library
 from functools import lru_cache
 import sys
 
-from .tasks import valid_seed
+from .tasks import CASES, FIRST_SEEDS, valid_seed
 
 
 class GPUUnavailable(RuntimeError):
@@ -19,11 +19,15 @@ _SIZE = ct.c_size_t
 _PTR = ct.c_void_p
 _P = ct.POINTER
 _GPU = 1 << 2
+# Like tasks._neurocore: the base formula repeats every 1,224 cases, and each later cycle
+# adds one window per participant.
+_CYCLE = 1224
 _KERNEL = b"""
-__kernel void classify(int seed, __global int *counts) {
+__kernel void classify(int index, __global int *counts) {
     int p = get_global_id(0);
+    int seed = index % 1224, cycle = index / 1224;
     int group = (5*p + seed) % 24;
-    int windows = 16 + (p + seed) % 9, accepted = 0, correct = 0;
+    int windows = 16 + cycle + (p + seed) % 9, accepted = 0, correct = 0;
     int bias = (7*p + 3*seed) % 9 - 4;
     for (int w = 0; w < windows; ++w) {
         int truth = (p + w + seed/4) % 2;
@@ -119,6 +123,13 @@ def solve_gpu(seed: int) -> dict:
     """Calculate the fixed integer EEG task on a GPU and pool its 24 participant rows."""
     if not valid_seed("neurocore", seed):
         raise ValueError("seed is outside the catalogue range for neurocore")
+    return _classify(FIRST_SEEDS["neurocore"] + seed)
+
+
+def _classify(index: int) -> dict:
+    """Run one case of the NeuroCore space on the first OpenCL GPU."""
+    if type(index) is not int or not 0 <= index < CASES["neurocore"]:
+        raise ValueError("case is outside the NeuroCore cases")
     lib = _opencl()
     device = _first_gpu(lib)
     status = _INT()
@@ -139,7 +150,7 @@ def solve_gpu(seed: int) -> dict:
         kernel = acquire("Kernel", lib.clCreateKernel, program, b"classify")
         rows = (_INT * (24 * 4))()
         output = acquire("MemObject", lib.clCreateBuffer, context, 2, ct.sizeof(rows), None)
-        value = _INT(seed)
+        value = _INT(index)
         _check(lib.clSetKernelArg(kernel, 0, ct.sizeof(value), ct.byref(value)), "clSetKernelArg")
         _check(lib.clSetKernelArg(kernel, 1, ct.sizeof(output), ct.byref(output)), "clSetKernelArg")
         size = _SIZE(24)
@@ -151,9 +162,10 @@ def solve_gpu(seed: int) -> dict:
 
     totals = {"train_overlap": [0] * 4, "validation_only": [0] * 4, "unseen": [0] * 4}
     names = tuple(totals)
+    cycle = index // _CYCLE
     for i in range(0, len(rows), 4):
         group, windows, accepted, correct = rows[i:i + 4]
-        if group not in (0, 1, 2) or not 0 <= correct <= accepted <= windows <= 24 or windows < 16:
+        if group not in (0, 1, 2) or not 0 <= correct <= accepted <= windows <= 24 + cycle or windows < 16 + cycle:
             raise GPUUnavailable("Invalid OpenCL result")
         bucket = totals[names[group]]
         for column, count in enumerate((1, windows, accepted, correct)):
