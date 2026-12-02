@@ -15,6 +15,7 @@ class FormalProgramTests(unittest.TestCase):
         self.assertEqual(len(set(names)), 14)
         self.assertTrue(all(item[1] in FORMAL['PILLARS'] for item in FORMAL['ITEMS']))
         self.assertTrue(all(item[3].strip() and item[4].strip() for item in FORMAL['ITEMS']))
+        self.assertEqual(set(FORMAL['THEOREM_IDS']), set(names))
 
     def test_theory_page_publishes_the_program_in_both_languages(self):
         sections = {s['id']: s for s in PAGES['projects/theory/index']['sections']}

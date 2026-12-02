@@ -8,6 +8,24 @@ from html import escape
 
 PROVE2ME = 'https://prove2.me'
 PROGRAM = 'MindUploadTheory.theoretical_program'
+PROGRAM_ID = 'a7d6f66f-9452-5ca1-b02f-830839de7bcd'
+# Prove2Me theorem pages: https://prove2.me/theorems/<id>. Registered 2026-12-02.
+THEOREM_IDS = {
+    'MindUploadTheory.finite_test_certifies_emulation': '106efcd0-df68-5c03-8c07-ba1ffbeb2909',
+    'EmulationFiniteTests.bounded_distinguishing_word': '2ccc4ed5-c9fb-5b24-bb46-e4a5c4eccab0',
+    'EmulationFiniteTests.agreement_after_plateau': '313c45d9-eb4d-527b-9c59-ec0355ef3e11',
+    'MindUploadTheory.parity_observations_identify_iff': '4ee5521f-783e-5708-b850-6a202de8efeb',
+    'MindUploadTheory.upload_needs_distinguishable_states': 'bb355ceb-69e4-5476-928f-b11bcea23737',
+    'MindUploadTheory.preserved_record_suffices_iff': 'abc965f8-cbd5-522e-b485-a9d2e2b77d69',
+    'MindUploadTheory.network_one_step_deviation': 'abe9f3f1-fee7-5cca-9596-e711366c80e9',
+    'EmulationFeedback.finite_horizon_bound': '16a735b8-2041-5e66-b3ea-18f621b297fb',
+    'MindUploadTheory.linear_learning_rule_identifiable_iff': '06e3cfe3-8fcc-5e49-9bbc-df3c6c2803d4',
+    'EmulationAssociativeRecall.robust_local_field_iff': 'ccb0d795-74b3-534b-8200-c503c5c3b160',
+    'EmulationAssociativeRecall.recall_after_covering_schedule': '2ffef7d1-94b2-5db0-bc84-c7a48b328582',
+    'EmulationFeedback.invariant_budget_iff': 'ec46569e-907f-5b30-bcdc-410a5bfb7fc7',
+    'EmulationTaskReadout.mixed_error_overlap': '80f38525-09a9-559e-b3ba-52ba77f9fadc',
+    'EmulationTaskReadout.mixed_errors_task_decoder': '0ddaf422-3255-5274-8852-57822c2b62ef',
+}
 
 # (id, pillar key, Lean name, Japanese statement, English statement)
 ITEMS = [
@@ -72,7 +90,7 @@ def formal_section(lang):
     rows = []
     for item_id, pillar, name, text_ja, text_en in ITEMS:
         label, plan = PILLARS[pillar][0 if ja else 1]
-        search = f'{PROVE2ME}/theorems?q={escape(name.rsplit(".", 1)[1])}'
+        search = f'{PROVE2ME}/theorems/{THEOREM_IDS[name]}'
         rows.append(f'<tr id="formal-{item_id.lower()}"><th scope="row">{item_id}</th><td>{escape(label)}（{plan}）</td>'
                     f'<td>{escape(text_ja if ja else text_en)}</td><td><a href="{search}"><code>{escape(name)}</code></a></td></tr>'
                     if ja else
@@ -88,8 +106,8 @@ def formal_section(lang):
             '<p>モデルでは、脳を、内部状態・入力・出力をもつ決定論的な離散時間の系として表します。'
             '有限状態の機械と、重み付きのネットワークを扱います。'
             '各命題は、研究計画の課題（R番号・M番号）に対応する理論上の問いを、証明できる形にしたものです。</p>'
-            f'<p><strong>完了の基準：</strong>14件をまとめた主定理 <code>{PROGRAM}</code> は、各命題の連言です。'
-            'Prove2Meでは、14件がすべて証明されると、主定理も自動で証明済みになります。'
+            f'<p><strong>完了の基準：</strong>14件をまとめた<a href="{PROVE2ME}/theorems/{PROGRAM_ID}">主定理 <code>{PROGRAM}</code></a> は、各命題の連言です。'
+            'Prove2Meでは主定理を14件に分解済みで、14件がすべて証明されると、主定理も自動で証明済みになります。'
             'そのとき、本サイトが定める理論的なマインドアップロード研究（下の8つの柱）は完了したと言えます。</p>'
             '<p><strong>範囲：</strong>確率的な系、連続時間の系、実際の脳の計測データ、生物学的な妥当性は含みません。'
             'これらは実験と測定の課題として、研究計画で扱います。'
@@ -104,8 +122,8 @@ def formal_section(lang):
         '<p>The model treats a brain as a deterministic discrete-time system with internal states, inputs and outputs. '
         'It covers finite-state machines and weighted networks. '
         'Each statement makes a theoretical question behind a research task (R or M number) provable.</p>'
-        f'<p><strong>Completion criterion:</strong> the program theorem <code>{PROGRAM}</code> is the conjunction of all statements. '
-        'On Prove2Me it becomes proved automatically once all 14 are proved. '
+        f'<p><strong>Completion criterion:</strong> the <a href="{PROVE2ME}/theorems/{PROGRAM_ID}">program theorem <code>{PROGRAM}</code></a> is the conjunction of all statements. '
+        'On Prove2Me the program theorem is already reduced to the 14 statements, so it becomes proved automatically once all 14 are proved. '
         'At that point, the theoretical mind-uploading research defined by this site (the eight pillars below) is complete.</p>'
         '<p><strong>Scope:</strong> stochastic systems, continuous time, measurements of real brains and biological validity are excluded. '
         'The research plan treats them as experimental and measurement tasks. '
