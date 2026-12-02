@@ -73,6 +73,14 @@ class ParticipationMetricsTests(unittest.TestCase):
             if card.get('retired'):
                 self.assertIn(card['id'] + '（受付終了）', report)
 
+    def test_accepted_challenge_steps_count_as_new_information(self):
+        state, status = ledger([unit('theory', 0, OWNER)], [])
+        state['challenges'] = {'leanneuro-parity-8': {'steps': [{'actor': GUEST}, {'actor': OWNER}], 'classes': {}}}
+        totals = METRICS['summarize'](state, status)['totals']
+        self.assertEqual((totals['challenge_steps'], totals['challenge_contributors'], totals['external_challenge_steps']), (2, 2, 1))
+        self.assertEqual((totals['contributors'], totals['external_contributors']), (2, 1))
+        self.assertNotIn('no_new_information', [f['id'] for f in METRICS['summarize'](state, status)['flags']])
+
     def test_ledger_folder_and_json_output(self):
         state, status = ledger([unit('theory', 0, GUEST)], [])
         with tempfile.TemporaryDirectory() as folder:

@@ -931,6 +931,8 @@ page('contribute/index', 'LLM・計算機で研究に参加する', 'Contribute 
      'Check the procedures used by seven research projects by calculating synthetic cases on your device. An AI agent can suggest improvements grounded in a checked result and its public source. This page also lists the contributions that move the research forward most.',
      [s('effect', '参加の効果と、いま役立つ貢献', 'What participation achieves and what helps most',
         _effect['effect_section'](_participation['CARDS'], 'ja'), _effect['effect_section'](_participation['CARDS'], 'en')),
+      s('challenges', '分解して解く課題', 'Open challenges solved step by step',
+        _participation['challenge_board']('ja'), _participation['challenge_board']('en')),
       s('client', '計算機から参加する', 'Run the client',
         _participation['client_instructions']('ja'), _participation['client_instructions']('en')),
       s('browser', 'ブラウザーから提案を送る', 'Submit a note in the browser',

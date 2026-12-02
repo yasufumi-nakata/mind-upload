@@ -26,7 +26,7 @@ mind-upload.com と公式リポジトリの状態を毎日点検し、問題を�
    - `node --test tests/*.test.mjs`
    - `python scripts/build_site.py` の後に `git status --short` が空であること
    - `python scripts/check_site.py`
-4. **参加の状態**：`git fetch origin participation-ledger` の後に `python scripts/participation_metrics.py` を実行し、前日の報告と比べます。受付の Workflow（`participation-intake.yml`）の失敗も確認します。
+4. **参加の状態**：`git fetch origin participation-ledger` の後に `python scripts/participation_metrics.py` を実行し、前日の報告と比べます。受付の Workflow（`participation-intake.yml`）の失敗も確認します。分解して解く課題（`challenges.json`）の残りの組、受理された解き方、新しい貢献者も確認します。課題が解決したら、次の課題の候補を報告に書きます（定義の追加は改善計画 E15）。
 5. **PR と Issue**：開いている PR の CI・マージ可否・経過日数と、前回の報告以降の新しい Issue を確認します。対応案は報告にだけ書きます。
 6. **改善の前進**：改善計画で「自動可」とした未完了の項目から、前提を満たすものを1件まで選びます。ブランチ `daily/<YYYYMMDD>-<ID>` で実装し、上の検査を通してから PR を作成します。開いている PR が変更中のファイルには触れません。毎日の管理が作成した未マージの PR が2件以上ある日は、新しい PR を作らず報告だけにします。
 7. **報告**：`.claude/ops/daily/<YYYY-MM-DD>.md`（Git の管理外）に報告を保存し、同じ内容を実行の最後に日本語で示します。

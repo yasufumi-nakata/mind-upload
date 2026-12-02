@@ -1,0 +1,23 @@
+{
+  "challenges": [
+    {
+      "id": "leanneuro-parity-8",
+      "project": "leanneuro",
+      "observation": "parity",
+      "bits": 3,
+      "states": [0, 1, 2, 3, 4, 5, 6, 7],
+      "existing_masks": [0, 0],
+      "source": {
+        "version": "2026-11-30.1",
+        "work_unit_id": "2026-11-30.1/leanneuro/0",
+        "receipt_id": "e0e5c7ab-6e19-4195-b589-aeef433962c2",
+        "digest": "aa99c4a24879bc5d92746cdb6c48d4c72f6f370298429885fa01e7dcf3352e01"
+      },
+      "opened": "2026-12-02",
+      "title_ja": "8つの状態を、ビットの偶奇を読む観測で区別する",
+      "title_en": "Distinguish eight states with bit-parity observations",
+      "question_ja": "検算済みのケースでは、既存の2つの観測（マスク0とマスク0）が、8状態の28組をどれも区別できません。マスク1〜7の観測を1つ加えて、まだ区別できない状態の集まりを2つに分けてください。",
+      "question_en": "In the verified case, the two existing observations (mask 0 and mask 0) separate none of the 28 pairs of the eight states. Add one observation with a mask from 1 to 7 that splits a group of states that are still indistinguishable."
+    }
+  ]
+}

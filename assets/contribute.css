@@ -49,5 +49,10 @@ body[data-page="contribute/index"] [hidden] {display:none!important}
 .join-note #encrypt-note:disabled {cursor:wait;opacity:.7}
 .join-note [role=status]:empty {display:none}
 .join-note .join-actions {margin-top:.7rem}
+.join-challenge-form {display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:flex-end;width:100%;margin-top:auto}
+.join-challenge-form label {display:flex;flex-direction:column;gap:.3rem;font-weight:600}
+.join-challenge-form select,.join-challenge-form input {min-height:44px;min-width:6rem;padding:.45rem .7rem;color:var(--ink);background:var(--panel-2);border:1px solid var(--line-2);border-radius:6px;font:inherit}
+.join-challenge-form button {min-height:44px;cursor:pointer;font:inherit;font-weight:600;color:var(--ink);background:var(--panel-2);border:1px solid var(--line-2);border-radius:6px;padding:.45rem .95rem}
+.join-challenge-form p {flex-basis:100%;margin:.2rem 0 0;overflow-wrap:anywhere}
 @media(max-width:720px){.join-task-grid{grid-template-columns:1fr}.join-prompt{margin-top:1.1rem}.join-actions,.join-shortcuts{gap:.65rem 1rem}}
 @media print{.join-prompt,.join-task{break-inside:avoid}.join-actions button,.join-status-toolbar button{display:none}.join-task-grid{display:block}.join-task{margin-bottom:.6rem}}

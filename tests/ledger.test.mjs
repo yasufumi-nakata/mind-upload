@@ -49,7 +49,7 @@ function memoryRepo(state) {
 async function nextRelease(t, change) {
   const folder = await mkdtemp(join(tmpdir(), "mindupload-release-"));
   t.after(() => rm(folder, {recursive: true, force: true}));
-  for (const name of ["ledger.mjs", "github-intake.mjs", "tasks.mjs", "tasks-2026-11-30.1.mjs", "seal.mjs", "review-key.json"]) {
+  for (const name of ["ledger.mjs", "github-intake.mjs", "tasks.mjs", "tasks-2026-11-30.1.mjs", "challenges.mjs", "challenges.json", "seal.mjs", "review-key.json"]) {
     await cp(fileURLToPath(new URL("../participation/" + name, import.meta.url)), join(folder, name));
   }
   const current = JSON.parse(await readFile(new URL("../participation/catalog.json", import.meta.url), "utf8"));

@@ -88,6 +88,11 @@
   refresh.addEventListener('click', loadCounts);
   loadCounts();
 
+  const board = document.querySelector('[data-challenge-board]');
+  if (board) {
+    import('./contribute-challenge.js').then(module => module.startBoard(board, ja)).catch(() => {});
+  }
+
   const editor = document.querySelector('[data-note-editor]');
   if (editor) {
     import('./contribute-note.js')

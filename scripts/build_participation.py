@@ -6,7 +6,8 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-MEMBERS = ("__init__.py", "catalog.json", "client.py", "gateway.py", "gpu.py", "review-key.json", "seal.mjs", "tasks.py")
+MEMBERS = ("__init__.py", "catalog.json", "challenge.py", "challenges.json", "client.py", "gateway.py", "gpu.py",
+           "review-key.json", "seal.mjs", "tasks.py")
 ENTRY = "from participation.client import main\nraise SystemExit(main())\n"
 
 

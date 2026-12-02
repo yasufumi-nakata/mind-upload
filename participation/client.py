@@ -23,6 +23,7 @@ REPOSITORY = "yasufumi-nakata/mind-upload"
 ISSUES = f"repos/{REPOSITORY}/issues"
 CONTENTS = f"repos/{REPOSITORY}/contents/"
 LEDGER_STATE = CONTENTS + "state.json?ref=participation-ledger"
+LEDGER_CHALLENGES = CONTENTS + "challenges.json?ref=participation-ledger"
 UUID_PATTERN = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 BOT_ID = 41898282
 REQUEST_MARK = "<!-- mindupload:v2 -->"
@@ -67,7 +68,7 @@ def catalogue():
 
 
 def gh(method, path, data=None):
-    ledger_file = (method == "GET" and (path == LEDGER_STATE or bool(re.fullmatch(
+    ledger_file = (method == "GET" and (path in (LEDGER_STATE, LEDGER_CHALLENGES) or bool(re.fullmatch(
         re.escape(CONTENTS) + rf"(?:requests/[1-9][0-9]*/[1-9][0-9]*|notes)/{UUID_PATTERN}\.json\?ref=participation-ledger", path))))
     issue_path = re.escape(ISSUES) + r"(?:/[1-9][0-9]*/comments)?"
     allowed = (ledger_file or (method == "GET" and (path == "user" or re.fullmatch(issue_path + r"\?[^#]*", path)))
@@ -839,9 +840,17 @@ def main(argv=None):
     proposal.add_argument("--round", metavar="ID", help="保存した巡回IDの課題に提案します。省略時は現在の課題が対象です。")
     for action in ("status", "pause", "stop", "resume", "revoke"):
         sub.add_parser(action)
+    task = sub.add_parser("challenge", help="分解して解く公開課題を一覧・確認・提出します。")
+    task.add_argument("action", choices=("list", "check", "submit"))
+    task.add_argument("challenge", nargs="?", help="課題ID（例：leanneuro-parity-8）")
+    task.add_argument("class_id", nargs="?", metavar="class", help="まだ区別できない状態のクラス（例：r）")
+    task.add_argument("mask", nargs="?", type=int, help="観測のマスク（整数）")
     args = parser.parse_args(argv)
     root = Path(os.getenv("MINDUPLOAD_HOME") or ".mindupload").expanduser()
     try:
+        if args.command == "challenge":
+            from . import challenge
+            return challenge.run(args)
         cat = catalogue()
         cards = {c["id"]: c for c in cat["projects"]}
         with closing(open_state(root)) as db:
