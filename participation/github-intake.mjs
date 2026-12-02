@@ -6,7 +6,7 @@ const repository = "yasufumi-nakata/mind-upload";
 const branch = "participation-ledger";
 const botId = 41898282;
 const titlePrefix = "[mindupload] ";
-const kinds = ["claim","results","notes","review"];
+const kinds = ["claim","results","notes","review","step"];
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 export function eventInput(eventName, event) {
@@ -106,7 +106,8 @@ export async function transact(repo, req, ctx) {
     });
     const priorViews = views(before, now);
     for (const [path, output] of Object.entries(views(state, now))) {
-      if (path === "status.json" || JSON.stringify(output) !== JSON.stringify(priorViews[path])) files[path] = output;
+      // The register and the challenge board are always written, so a new board appears with the next request.
+      if (["status.json", "challenges.json"].includes(path) || JSON.stringify(output) !== JSON.stringify(priorViews[path])) files[path] = output;
     }
     files["state.json"] = state;
     files[key] = { fingerprint, reply };
@@ -142,7 +143,7 @@ async function main() {
       await repo.reply(ctx.issue, response);
       if (!response.error && ((req.kind === "results" && response.batch_complete)
           || (req.kind === "claim" && response.jobs.length === 0)
-          || (ctx.opened && ["notes","review"].includes(req.kind)))) {
+          || (ctx.opened && ["notes","review","step"].includes(req.kind)))) {
         await repo.api("PATCH", "/issues/" + ctx.issue, { state: "closed", state_reason: "completed" });
       }
       break;

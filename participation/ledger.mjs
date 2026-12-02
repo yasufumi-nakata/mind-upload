@@ -1,6 +1,8 @@
 import { createHash, randomUUID } from "node:crypto";
 import catalog from "./catalog.json" with { type: "json" };
+import challengeCatalog from "./challenges.json" with { type: "json" };
 import reviewKey from "./review-key.json" with { type: "json" };
+import { applyStep, initialClasses, summarize, validDefinition } from "./challenges.mjs";
 import { commitmentFor, validateEnvelope } from "./seal.mjs";
 import { expected } from "./tasks.mjs";
 import { expected as legacyExpected } from "./tasks-2026-11-30.1.mjs";
@@ -20,6 +22,13 @@ export const requestMarker = "<!-- mindupload:v2 -->\n";
 export const replyMarker = "<!-- mindupload:reply:v2 -->\n";
 export const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const checksum = /^[0-9a-f]{64}$/;
+const loginPattern = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
+
+// Open challenges curated from verified cases. Their progress lives in state.challenges.
+export const challenges = new Map(challengeCatalog.challenges.map(def => [def.id, def]));
+if (challenges.size !== challengeCatalog.challenges.length || ![...challenges.values()].every(validDefinition)) {
+  throw new Error("Invalid challenge catalogue");
+}
 
 // Schema 2 held a single catalogue version, and only 2026-11-30.1 was ever served with it.
 // Its ledger fields are frozen here so the upgrade does not depend on a later catalogue.
@@ -258,6 +267,51 @@ async function review(state, req, ctx, files) {
   return { note_id: note.note_id, receipt_id: note.receipt_id, state: note.state };
 }
 
+// One observation that splits one open class of a challenge. The intake enumerates the class to check it,
+// records the participant's account with the accepted step, and publishes the remaining classes.
+function step(state, req, ctx) {
+  requireField(exact(req, ["v","kind","id","challenge","class","mask"]), "invalid_fields");
+  requireField(ctx.opened && ctx.author === ctx.actor, "step_requires_own_issue");
+  const def = typeof req.challenge === "string" ? challenges.get(req.challenge) : undefined;
+  requireField(def, "unknown_challenge");
+  state.challenges ??= {};
+  const entry = state.challenges[def.id] ??= { classes: initialClasses(def), steps: [] };
+  const receipt_id = randomUUID();
+  const outcome = applyStep(def, entry.classes, req.class, req.mask, receipt_id);
+  requireField(!outcome.error, outcome.error);
+  entry.classes = outcome.classes;
+  const login = typeof ctx.login === "string" && loginPattern.test(ctx.login) ? ctx.login : null;
+  entry.steps.push({ receipt_id, class: req.class, mask: req.mask, actor: ctx.actor, login, issue: ctx.issue,
+    accepted_at: ctx.now, separated_pairs: outcome.separated.length, children: outcome.children });
+  const summary = summarize(def, entry.classes);
+  if (summary.status === "solved") entry.solved_at ??= ctx.now;
+  return { challenge: def.id, class: req.class, mask: req.mask, state: "accepted", receipt_id, separated: outcome.separated,
+    children: outcome.children.map(id => ({ class: id, states: entry.classes[id].states, status: entry.classes[id].status })),
+    remaining_pairs: summary.remaining_pairs, challenge_status: summary.status };
+}
+
+// The public board: every curated challenge, its classes, accepted steps and contributors.
+export function publicChallenges(state) {
+  return { challenges: [...challenges.values()].map(def => {
+    const entry = state.challenges?.[def.id] ?? { classes: initialClasses(def), steps: [] };
+    const contributors = new Map();
+    for (const s of entry.steps) {
+      const key = s.login ?? String(s.actor);
+      contributors.set(key, { login: s.login, actor: s.actor, steps: (contributors.get(key)?.steps ?? 0) + 1 });
+    }
+    return {
+      id: def.id, project: def.project, observation: def.observation, bits: def.bits, states: def.states,
+      existing_masks: def.existing_masks, source: def.source, opened: def.opened,
+      title: { ja: def.title_ja, en: def.title_en }, question: { ja: def.question_ja, en: def.question_en },
+      ...summarize(def, entry.classes), solved_at: entry.solved_at ?? null,
+      classes: Object.entries(entry.classes).map(([id, node]) => ({ class: id, ...node }))
+        .sort((a, b) => a.class.length - b.class.length || a.class.localeCompare(b.class)),
+      steps: entry.steps.map(s => ({ ...s })),
+      contributors: [...contributors.values()].sort((a, b) => b.steps - a.steps || String(a.login).localeCompare(String(b.login))),
+    };
+  }) };
+}
+
 // All mutations are staged together. A bad last item, lost reply or racing writer
 // must never leave a partially accepted batch.
 export async function applyRequest(previous, req, ctx) {
@@ -271,6 +325,7 @@ export async function applyRequest(previous, req, ctx) {
     case "results": result = results(state, req, ctx); break;
     case "notes": result = proposals(state, req, ctx, files); break;
     case "review": result = await review(state, req, ctx, files); break;
+    case "step": result = step(state, req, ctx); break;
     default: throw new RequestError("unknown_request_kind");
   }
   return { state, files, reply: { v: 2, kind: req.kind, id: req.id, ...result } };
@@ -314,5 +369,6 @@ export function views(stored, now) {
     updated_at: now, projects: totals,
     versions: Object.entries(state.versions).map(([release, entry]) => ({ version: release, opened_at: entry.opened_at,
       closed_at: entry.closed_at, accepted: units.filter(u => u.version === release && u.state === "accepted").length })) };
+  files["challenges.json"] = publicChallenges(state);
   return files;
 }

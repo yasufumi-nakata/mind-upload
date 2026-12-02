@@ -92,6 +92,9 @@ def summarize(state, status, maintainers=MAINTAINERS):
     pending_times = [t for t in pending_times if t]
     oldest_days = round((reference_time - min(pending_times)) / 86400, 1) if pending_times and reference_time else None
     maintainer_units = sum(n for a, n in actors.items() if a in maintainers)
+    # Accepted challenge steps are checked solutions, not recomputations, so each one is new information.
+    steps = [s for entry in (state.get('challenges') or {}).values() for s in entry.get('steps', [])]
+    step_actors = Counter(s.get('actor') for s in steps if s.get('actor') is not None)
     totals = dict(
         version=status.get('version'), updated_at=iso(reference_time), accepted=len(units),
         open=sum(p['open'] or 0 for p in projects if not p['retired'] and p['open'] is not None),
@@ -99,7 +102,10 @@ def summarize(state, status, maintainers=MAINTAINERS):
         decided_notes=decided, review_rate=round(decided / len(notes), 3) if notes else None,
         oldest_pending_days=oldest_days, published_notes=note_states.get('published', 0),
         new_information_units=sum(p['new_information_units'] for p in projects),
-        contributors=len(set(actors) | set(note_actors)), external_contributors=len(external),
+        challenge_steps=len(steps), challenge_contributors=len(step_actors),
+        external_challenge_steps=sum(n for a, n in step_actors.items() if a not in maintainers),
+        contributors=len(set(actors) | set(note_actors) | set(step_actors)),
+        external_contributors=len(set(external) | {a for a in step_actors if a not in maintainers}),
         external_units=sum(n for a, n in actors.items() if a not in maintainers),
         external_notes=sum(n for a, n in note_actors.items() if a not in maintainers),
         maintainer_unit_share=round(maintainer_units / len(units), 3) if units else None,
@@ -117,8 +123,8 @@ def flags(totals):
         found.append(('intake_exhausted', '受付可能な計算課題が0件です。新しい版のカタログが必要です。'))
     if totals['notes'] and totals['decided_notes'] == 0:
         found.append(('review_backlog', f'提案{totals["notes"]}件のうち、編集判断を終えたものはありません。'))
-    if totals['accepted'] and totals['new_information_units'] == 0:
-        found.append(('no_new_information', '検算済みの計算はすべて検算器が再計算する練習で、新しい研究結果を含みません。'))
+    if totals['accepted'] and totals['new_information_units'] == 0 and totals['challenge_steps'] == 0:
+        found.append(('no_new_information', '検算済みの計算はすべて検算器が再計算する練習で、受理された課題の解き方もまだありません。'))
     if totals['maintainer_unit_share'] is not None and totals['maintainer_unit_share'] >= 0.9:
         found.append(('single_contributor', f'検算済みの計算の{totals["maintainer_unit_share"]:.1%}が管理者のアカウントからです。'))
     if totals['published_notes'] == 0:
@@ -137,6 +143,7 @@ def render_markdown(summary, source):
         '| 指標 | 値 |', '|---|---:|',
         f'| 検算済みの計算 | {t["accepted"]} |',
         f'| うち新しい情報を含む計算 | {t["new_information_units"]} |',
+        f'| 受理された課題の解き方（うち外部） | {t["challenge_steps"]}（{t["external_challenge_steps"]}） |',
         f'| 受付可能な計算 | {t["open"]} |',
         f'| 管理者アカウントの割合（計算） | {share} |',
         f'| 参加アカウント（うち外部） | {t["contributors"]}（{t["external_contributors"]}） |',

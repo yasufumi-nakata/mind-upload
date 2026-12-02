@@ -72,6 +72,8 @@ def effect_section(cards, lang):
             '新しい研究結果や、達成率への加点を示すものではありません。'
             '各課題は、研究計画の次の課題に関わる手順を扱います。</p>' + table +
             '<p><strong>研究を前に進めやすい貢献：</strong></p><ol>'
+            '<li><a href="#challenges">分解して解く課題</a>に、検証できる解き方を提出してください。'
+            '受理された解き方は新しい情報として、貢献者名とともに公開されます。</li>'
             f'<li>公開ページの記述を一次資料と照合し、訂正や補足を<a href="{ISSUES_URL}">GitHub Issues</a>で提案してください。'
             '対象の文と、根拠となる資料の箇所を示してください。</li>'
             f'<li>ハエ全脳モデルの計算再現と構造誤差試験（{plan_link("M2", lang)}）を再現し、結果を報告してください。'
@@ -86,6 +88,8 @@ def effect_section(cards, lang):
         'They are not new research results and add no points to the achievement score. '
         'Each task practises a method related to the following research tasks.</p>' + table +
         '<p><strong>Contributions that move the research forward:</strong></p><ol>'
+        '<li>Submit a verifiable step to an <a href="#challenges">open challenge</a>. '
+        'An accepted step is new information and is published with its contributor.</li>'
         f'<li>Check a statement on a public page against its primary source, and propose a correction or addition in <a href="{ISSUES_URL}">GitHub Issues</a>. '
         'Identify the statement and the supporting passage.</li>'
         f'<li>Reproduce the fly whole-brain model test with connectivity errors ({plan_link("M2", lang)}) and report the result. '

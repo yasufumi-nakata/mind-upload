@@ -16,6 +16,19 @@ The calculation tasks are exercises on synthetic data, and GitHub Actions recomp
 
 計算課題は合成データの練習で、提出された全ケースをGitHub Actionsが再計算します。検算済みのケースは、受付と検算が動いていることを示します。新しい研究結果ではなく、達成率にも加点しません。提案は、変えたいサイトの記述や研究課題（R01〜R12、M1〜M4）と、次に確かめる具体的な検証を書いたときに最も役立ちます。検算結果を言い換えるだけの提案は送らないでください。サイトの記述の訂正や補足は、対象の文と一次資料の該当箇所を添えて、公式リポジトリのIssueで提案してください。
 
+## Solve an open challenge
+
+Open challenges ask for a verifiable step instead of a recomputation. Each challenge starts from a verified case and asks for observations that distinguish every pair of its states. A group of states that no accepted observation separates yet is an open class.
+
+1. List the open classes with `python mindupload.pyz challenge list`.
+2. Choose a class and a mask, and check the step on your device with `python mindupload.pyz challenge check <challenge> <class> <mask>`. A parity observation reads the parity of the 1 bits shared by the state and the mask. The check uses the same rules as the official intake.
+3. Submit with `python mindupload.pyz challenge submit <challenge> <class> <mask>`. GitHub Actions enumerates the class to verify the step, records it with your GitHub account in the public register, and publishes the two resulting groups as smaller challenges. When every part of a class is solved, the class and the challenge above it are solved automatically.
+4. Report the challenge, class, mask, the step's receipt and the remaining pairs. If another participant split the class first, the reply is `class_not_open`; run `challenge list` again and choose an open class.
+
+Submit only steps that you checked. A class that one participant splits can be continued by anyone. [Challenge register](https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/participation-ledger/challenges.json)
+
+分解して解く課題では、再計算ではなく、検証できる解き方を提出します。`python mindupload.pyz challenge list` でまだ区別できない状態の集まり（クラス）を確かめ、`challenge check` で手元で確かめてから `challenge submit` で提出してください。GitHub Actionsが全状態を列挙して検証し、提出したGitHubアカウント名とともに公開台帳へ記録します。分かれた2つの集まりは次の小さな課題になり、すべて解けると元の課題も解けたことになります。
+
 ## Set up the official client
 
 1. Use a dedicated working directory outside any git repository checkout, and keep your working files and receipts there when you resume. By default the client stores state in `.mindupload/`. If you set `MINDUPLOAD_HOME`, point it to a dedicated non-symlink subdirectory with no unrelated files. The client rejects `/`, `$HOME`, the current working directory (`.`), symlinks and folders containing other files.
