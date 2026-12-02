@@ -9,6 +9,9 @@ from html import escape
 PROVE2ME = 'https://prove2.me'
 PROGRAM = 'MindUploadTheory.theoretical_program'
 PROGRAM_ID = 'a7d6f66f-9452-5ca1-b02f-830839de7bcd'
+# Second edition (2026-12-02): v2 = the v1 program (T1–T14) ∧ T15 ∧ T16 ∧ T17.
+PROGRAM_V2 = 'MindUploadTheory.theoretical_program_v2'
+PROGRAM_V2_ID = None
 # Prove2Me theorem pages: https://prove2.me/theorems/<id>. Registered 2026-12-02.
 THEOREM_IDS = {
     'MindUploadTheory.finite_test_certifies_emulation': '106efcd0-df68-5c03-8c07-ba1ffbeb2909',
@@ -71,6 +74,15 @@ ITEMS = [
     ('T14', 'readout', 'EmulationTaskReadout.mixed_errors_task_decoder',
      'e個以下のビット誤りとs個以下の消失があっても課題ラベルを正しく読み出せるのは、ラベルの異なる記録の間のハミング距離がすべて2e+sより大きいときに限ります。',
      'Task labels can be read out exactly despite at most e bit errors and s erasures if and only if records with different labels are more than 2e+s apart in Hamming distance.'),
+    ('T15', 'continuous', 'MindUploadTheory.continuous_time_emulation_error',
+     '元の系はベクトル場vに正確に従い、再現した系はvとの差がε以下の速度で動き、初期の差はδ以下とします。vが定数K>0でリプシッツ連続なら、時刻tの軌道の差はδ·e^{K(t−a)}+(ε/K)·(e^{K(t−a)}−1)以下です。',
+     'Let the original trajectory follow a vector field v exactly and the emulated one move with velocity within ε of v, starting within δ. If v is K-Lipschitz with K > 0, the two trajectories stay within δ·e^{K(t−a)} + (ε/K)·(e^{K(t−a)} − 1) at time t.'),
+    ('T16', 'noise', 'MindUploadTheory.majority_of_repeated_readings',
+     '2t+1回の繰り返し読み取りのうち誤りがt回以下なら、多数決の結果は正しい値に一致します。',
+     'If at most t of 2t+1 repeated binary readings are wrong, the majority vote returns the true value.'),
+    ('T17', 'replacement', 'MindUploadTheory.cascade_substitution_preserves_behavior',
+     '後段が前段の出力を読む直列の系で、前段を、すべての入力列で同じ出力を返すモジュールに置き換えても、全体の出力は変わりません。部品を一つずつ置き換える方法は、この操作の繰り返しです。',
+     'In a cascade whose downstream module reads the upstream module’s output, replacing the upstream module by one with the same outputs on every input sequence leaves every output of the whole system unchanged. Replacing parts one at a time repeats this step.'),
 ]
 
 PILLARS = {
@@ -82,6 +94,9 @@ PILLARS = {
     'memory': (('記憶の想起', 'M4・R08'), ('Memory recall', 'M4, R08')),
     'body': (('身体との閉ループ', 'R10'), ('Closed loop with a body', 'R10')),
     'readout': (('個体の検証と読み出し', 'M3・R11'), ('Individual validation and readout', 'M3, R11')),
+    'continuous': (('連続時間の系の誤差', 'M2・R05'), ('Continuous-time error', 'M2, R05')),
+    'noise': (('雑音のある測定', 'R03'), ('Noisy measurement', 'R03')),
+    'replacement': (('部分の置き換え', 'R09・R10'), ('Replacing parts', 'R09, R10')),
 }
 
 
@@ -90,7 +105,8 @@ def formal_section(lang):
     rows = []
     for item_id, pillar, name, text_ja, text_en in ITEMS:
         label, plan = PILLARS[pillar][0 if ja else 1]
-        search = f'{PROVE2ME}/theorems/{THEOREM_IDS[name]}'
+        search = (f'{PROVE2ME}/theorems/{THEOREM_IDS[name]}' if name in THEOREM_IDS
+                  else f'{PROVE2ME}/theorems?q={escape(name.rsplit(".", 1)[1])}')
         rows.append(f'<tr id="formal-{item_id.lower()}"><th scope="row">{item_id}</th><td>{escape(label)}（{plan}）</td>'
                     f'<td>{escape(text_ja if ja else text_en)}</td><td><a href="{search}"><code>{escape(name)}</code></a></td></tr>'
                     if ja else
@@ -99,36 +115,43 @@ def formal_section(lang):
     head = ('<tr><th scope="col">番号</th><th scope="col">柱と研究課題</th><th scope="col">命題</th><th scope="col">Prove2Me</th></tr>' if ja else
             '<tr><th scope="col">ID</th><th scope="col">Pillar and tasks</th><th scope="col">Statement</th><th scope="col">Prove2Me</th></tr>')
     table = f'<div class="table-wrap"><div class="tbl"><table><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div></div>'
+    v2 = (f'<a href="{PROVE2ME}/theorems/{PROGRAM_V2_ID}"><code>{PROGRAM_V2}</code></a>' if PROGRAM_V2_ID
+          else f'<code>{PROGRAM_V2}</code>')
+    v1 = f'<a href="{PROVE2ME}/theorems/{PROGRAM_ID}"><code>{PROGRAM}</code></a>'
     if ja:
         return (
-            '<p>本サイトは、理論的なマインドアップロード研究のうち数学として証明できる部分を、14件の命題に分けました。'
-            f'命題は、形式証明の共同研究サイト<a href="{PROVE2ME}">Prove2Me</a>で、未解決の問題として公開しています。</p>'
-            '<p>モデルでは、脳を、内部状態・入力・出力をもつ決定論的な離散時間の系として表します。'
-            '有限状態の機械と、重み付きのネットワークを扱います。'
+            '<p>本サイトは、理論的なマインドアップロード研究のうち数学として証明できる部分を、17件の命題に分けました。'
+            f'命題は、形式証明の共同研究サイト<a href="{PROVE2ME}">Prove2Me</a>で公開しています。</p>'
+            '<p>モデルでは、脳を、内部状態・入力・出力をもつ決定論的な系として表します。'
+            '有限状態の機械、重み付きのネットワーク、連続時間の微分方程式を扱います。'
             '各命題は、研究計画の課題（R番号・M番号）に対応する理論上の問いを、証明できる形にしたものです。</p>'
-            f'<p><strong>完了の基準：</strong>14件をまとめた<a href="{PROVE2ME}/theorems/{PROGRAM_ID}">主定理 <code>{PROGRAM}</code></a> は、各命題の連言です。'
-            'Prove2Meでは主定理を14件に分解済みで、14件がすべて証明されると、主定理も自動で証明済みになります。'
-            'そのとき、本サイトが定める理論的なマインドアップロード研究（下の8つの柱）は完了したと言えます。</p>'
-            '<p><strong>範囲：</strong>確率的な系、連続時間の系、実際の脳の計測データ、生物学的な妥当性は含みません。'
-            'これらは実験と測定の課題として、研究計画で扱います。'
+            f'<p><strong>完了の基準：</strong>主定理 {v2} は、第1版の主定理 {v1}（T1〜T14）とT15〜T17の連言です。'
+            'Prove2Meでは主定理を17件の命題に分解済みです。17件がすべて証明されると、主定理も自動で証明済みになります。'
+            'そのとき、本サイトが定める理論的なマインドアップロード研究（下の11の柱）は完了したと言えます。</p>'
+            '<p><strong>範囲：</strong>確率分布で表す系、実際の脳の計測データ、生物学的な妥当性は含みません。'
+            '測定の雑音は、誤りの回数に上限がある場合だけを扱います。'
+            'これらの残りは、実験と測定の課題として研究計画で扱います。'
             '命題が証明されても、実際の脳を再現できたことにはなりません。</p>' + table +
             '<p>命題の言葉による説明は、Prove2Meに登録したLeanの命題と同じ内容です。'
             'T2・T3・T8・T10〜T14は先に登録された問題で、ほかは本サイトが追加しました。'
+            '2026年12月2日に、第1版（14件）へ連続時間・雑音・部分の置き換えの3件を加えて第2版にしました。'
             '証明はProve2Meで、どなたでも提出できます。</p>'
         )
     return (
-        '<p>This site splits the provable part of theoretical mind-uploading research into 14 statements. '
-        f'They are published as open problems on <a href="{PROVE2ME}">Prove2Me</a>, a collaborative site for formal proofs.</p>'
-        '<p>The model treats a brain as a deterministic discrete-time system with internal states, inputs and outputs. '
-        'It covers finite-state machines and weighted networks. '
+        '<p>This site splits the provable part of theoretical mind-uploading research into 17 statements. '
+        f'They are published on <a href="{PROVE2ME}">Prove2Me</a>, a collaborative site for formal proofs.</p>'
+        '<p>The model treats a brain as a deterministic system with internal states, inputs and outputs. '
+        'It covers finite-state machines, weighted networks and continuous-time differential equations. '
         'Each statement makes a theoretical question behind a research task (R or M number) provable.</p>'
-        f'<p><strong>Completion criterion:</strong> the <a href="{PROVE2ME}/theorems/{PROGRAM_ID}">program theorem <code>{PROGRAM}</code></a> is the conjunction of all statements. '
-        'On Prove2Me the program theorem is already reduced to the 14 statements, so it becomes proved automatically once all 14 are proved. '
-        'At that point, the theoretical mind-uploading research defined by this site (the eight pillars below) is complete.</p>'
-        '<p><strong>Scope:</strong> stochastic systems, continuous time, measurements of real brains and biological validity are excluded. '
-        'The research plan treats them as experimental and measurement tasks. '
+        f'<p><strong>Completion criterion:</strong> the program theorem {v2} is the conjunction of the first-edition program theorem {v1} (T1–T14) and T15–T17. '
+        'On Prove2Me it is already reduced to the 17 statements, so it becomes proved automatically once all 17 are proved. '
+        'At that point, the theoretical mind-uploading research defined by this site (the eleven pillars below) is complete.</p>'
+        '<p><strong>Scope:</strong> systems described by probability distributions, measurements of real brains and biological validity are excluded. '
+        'Measurement noise is covered only when the number of errors is bounded. '
+        'The research plan treats the rest as experimental and measurement tasks. '
         'Proving these statements does not mean that a real brain has been reproduced.</p>' + table +
         '<p>Each verbal statement says the same as the Lean statement registered on Prove2Me. '
         'T2, T3, T8 and T10–T14 were registered earlier; this site added the others. '
+        'On 2 December 2026 the second edition added three statements on continuous time, noise and replacing parts to the first edition (14 statements). '
         'Anyone can submit proofs on Prove2Me.</p>'
     )
