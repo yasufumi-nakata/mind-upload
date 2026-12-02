@@ -16,6 +16,11 @@ crosswalk = _plan['crosswalk']
 score_ledger = _plan['score_ledger']
 PAGES = {}
 
+NOT_FOUND = {
+    'en': {'title': 'Page not found', 'home': 'Research guide', 'projects': 'Project directory'},
+    'ja': {'title': 'ページが見つかりません', 'home': '研究ガイド', 'projects': '研究プロジェクト一覧'},
+}
+
 def page(key, ja_title, en_title, ja_lead, en_lead, sections):
     PAGES[key] = dict(title={'ja': ja_title, 'en': en_title}, lead={'ja': ja_lead, 'en': en_lead}, sections=sections)
 

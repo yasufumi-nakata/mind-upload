@@ -500,11 +500,32 @@ preferred-citation:
 '''
 
 
+def build_not_found():
+    sections = []
+    for lang, labels in content.NOT_FOUND.items():
+        sections.append(f'''<section lang="{lang}" aria-labelledby="missing-{lang}">
+<h2 id="missing-{lang}">{H(labels['title'])}</h2>
+<nav class="overview-nav" aria-labelledby="missing-{lang}">
+<a href="{page_url('index', lang)}" hreflang="{lang}">{H(labels['home'])}</a>
+<a href="{page_url('projects/index', lang)}" hreflang="{lang}">{H(labels['projects'])}</a>
+</nav></section>''')
+    # Pages serves this document at missing URLs of any depth, so all links start at the root.
+    (ROOT / '404.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>404 · {H(content.NOT_FOUND['en']['title'])} / {H(content.NOT_FOUND['ja']['title'])}</title>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/site.css?v={ASSET_VERSION}">
+<link rel="stylesheet" href="/assets/research.css?v={ASSET_VERSION}"></head>
+<body style="min-height:100vh"><main><header class="ch-hero"><p class="lead">{H(SITE_TITLE)}</p><h1>404</h1></header>
+{''.join(sections)}</main></body></html>
+''', encoding='utf-8')
+
+
 def build():
     (ROOT/'assets/figures').mkdir(exist_ok=True)
     for key in DIAGRAMS:
         for lang in ('en','ja'): diagram_svg(key,lang)
     paths=[]
+    build_not_found()
     for lang in ('en','ja'):
         for key,p in PAGES.items(): paths.append(build_page(key,p,lang))
         prefix='/ja/' if lang=='ja' else '/'
@@ -522,6 +543,6 @@ def build():
     (ROOT/'data/progress.json').write_text(json.dumps(research_plan['export_data'](), ensure_ascii=False, indent=2) + '\n')
     (ROOT/'data/literature-index.json').write_text(json.dumps(
         LITERATURE['make_index'](REFS, PAGES, DATE), ensure_ascii=False, indent=2) + '\n')
-    print(f'Built {len(paths)} pages, 4 legacy redirects, {len(DIAGRAMS)*2} localized diagrams, {len(REFS)} reference records.')
+    print(f'Built {len(paths)} pages, 4 legacy redirects, a bilingual 404 page, {len(DIAGRAMS)*2} localized diagrams, {len(REFS)} reference records.')
 
 if __name__=='__main__': build()
