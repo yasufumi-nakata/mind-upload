@@ -18,6 +18,146 @@
       "title_en": "Distinguish eight states with bit-parity observations",
       "question_ja": "検算済みのケースでは、既存の2つの観測（マスク0とマスク0）が、8状態の28組をどれも区別できません。マスク1〜7の観測を1つ加えて、まだ区別できない状態の集まりを2つに分けてください。",
       "question_en": "In the verified case, the two existing observations (mask 0 and mask 0) separate none of the 28 pairs of the eight states. Add one observation with a mask from 1 to 7 that splits a group of states that are still indistinguishable."
+    },
+    {
+      "id": "unsolved-stimulus-measurements",
+      "project": "unsolved",
+      "observation": "parity",
+      "bits": 4,
+      "states": [0, 1, 2, 3, 6, 7, 11, 15],
+      "existing_masks": [1],
+      "source": {
+        "version": "2026-12-02.1",
+        "work_unit_id": "2026-12-02.1/unsolved/0",
+        "receipt_id": "1a7bbefe-97fd-4fcc-9206-0534b3528448",
+        "digest": "a2c66cd7f053af1d0b378b5b0e058599ae5c2038302862228489fb60d44b4aa3",
+        "revision": "ca2be905fc0f33b9ccb46116899e078ed6514bd7"
+      },
+      "opened": "2026-12-02",
+      "title_ja": "刺激応答表で欠測・ゼロ・有意を見分ける",
+      "title_en": "Distinguish missing, zero and significant measurements",
+      "question_ja": "合成した9部位の表で、対角を除く72組に現れた測定の種類を区別してください。状態番号は、該当する条件の和です。振幅ありを1、検定値qありを2、qが千分の50未満を4、測定した振幅がゼロを8とします。振幅の有無は既知です。",
+      "question_en": "Distinguish the measurement patterns found in the 72 off-diagonal entries of a synthetic nine-site matrix. A state is the sum of its flags. Add 1 for an observed amplitude, 2 for an observed q-value, 4 for q below 50 thousandths, and 8 for a measured zero amplitude. Amplitude availability is already known."
+    },
+    {
+      "id": "theory-equal-response-models",
+      "project": "theory",
+      "observation": "parity",
+      "bits": 3,
+      "states": [0, 2, 3, 6, 7],
+      "existing_masks": [],
+      "source": {
+        "version": "2026-12-02.1",
+        "work_unit_id": "2026-12-02.1/theory/0",
+        "receipt_id": "261266cb-b172-44ac-a872-a4efedb46478",
+        "digest": "f2729a1c7835750e2025fdce2613473b5cd3bbf506808b766986596ff8f3696d",
+        "revision": "ca2be905fc0f33b9ccb46116899e078ed6514bd7"
+      },
+      "opened": "2026-12-02",
+      "title_ja": "同じ刺激応答を返す5モデルを見分ける",
+      "title_en": "Distinguish five models with the same first response",
+      "question_ja": "モデル y(u)=au+bu² で a=−b とし、bは−2から2までの整数とします。5モデルとも刺激 u=1 で応答はゼロです。次の刺激 u=−6 の応答をYとして、モデルを区別してください。状態番号は、Yが負なら1、|Y|が42以上なら2、84以上なら4を加えた値です。",
+      "question_en": "Use y(u)=au+bu² with a=−b and integer b from −2 through 2. All five models return zero at u=1. Distinguish them using the response Y at u=−6. Encode a state by adding 1 if Y is negative, 2 if |Y| is at least 42, and 4 if |Y| is at least 84."
+    },
+    {
+      "id": "leanneuro-seven-state-observations",
+      "project": "leanneuro",
+      "observation": "parity",
+      "bits": 3,
+      "states": [0, 2, 3, 4, 5, 6, 7],
+      "existing_masks": [3, 1],
+      "source": {
+        "version": "2026-12-02.1",
+        "work_unit_id": "2026-12-02.1/leanneuro/33",
+        "receipt_id": "64eb7651-f373-4cbe-84ce-007b35f5c315",
+        "digest": "d98ec45f93ed83278e51d672645dd1b08c223a56b7ab53c85edc37df3fea1b33",
+        "revision": "ca2be905fc0f33b9ccb46116899e078ed6514bd7"
+      },
+      "opened": "2026-12-02",
+      "title_ja": "2つの観測で残った7状態の曖昧さを解く",
+      "title_en": "Resolve collisions left by two observations of seven states",
+      "question_ja": "検算済みの7状態にマスク3と1を適用すると、まだ区別できない組が3つ残ります。公開台帳からそのうちの1組を含むクラスを選び、2状態に異なる値を返す観測を提出してください。",
+      "question_en": "Applying masks 3 and 1 to the seven verified states leaves three indistinguishable pairs. Choose an open class containing one of these pairs and submit an observation that gives different values for its two states."
+    },
+    {
+      "id": "neurocore-held-out-decisions",
+      "project": "neurocore",
+      "observation": "parity",
+      "bits": 4,
+      "states": [0, 1, 2, 4, 5, 6, 12, 13, 14],
+      "existing_masks": [4],
+      "source": {
+        "version": "2026-12-02.1",
+        "work_unit_id": "2026-12-02.1/neurocore/0",
+        "receipt_id": "f7ea9dce-d775-40ff-8f12-293d97968016",
+        "digest": "e6d83e71ee1ad50520b1c7ef902c76942707866b8336c81d68e37974087a451c",
+        "revision": "ca2be905fc0f33b9ccb46116899e078ed6514bd7"
+      },
+      "opened": "2026-12-02",
+      "title_ja": "参加者の評価群と判定結果を見分ける",
+      "title_en": "Identify the evaluation group and decision outcome",
+      "question_ja": "合成信号の3つの評価群には、棄権・誤答・正答がすべて含まれます。判定の有無を手がかりに、9種類を区別してください。状態番号は、学習にも登場した群なら1、検証のみに登場した群なら2、どちらにも未登場なら0から始めます。判定ありなら4、正答ならさらに8を加えます。",
+      "question_en": "The three evaluation groups in the synthetic signal case each contain abstentions, incorrect decisions and correct decisions. Decision availability is known. Distinguish the nine types. Start at 1 for training overlap, 2 for validation only, or 0 for unseen participants. Add 4 for a returned decision and another 8 for a correct one."
+    },
+    {
+      "id": "resources-eeg-channel-features",
+      "project": "resources",
+      "observation": "parity",
+      "bits": 5,
+      "states": [0, 8, 18, 22, 23, 24, 26],
+      "existing_masks": [1],
+      "source": {
+        "version": "2026-12-02.1",
+        "work_unit_id": "2026-12-02.1/resources/0",
+        "receipt_id": "aed65a9e-e1cf-436f-b6e5-78ebfdd62433",
+        "digest": "13aded4e5645549cb7d6938bfd8a3629831dc07eeac7dd4f17e6f14e41df6486",
+        "revision": "ca2be905fc0f33b9ccb46116899e078ed6514bd7"
+      },
+      "opened": "2026-12-02",
+      "title_ja": "参照と周波数の係数から7チャンネルを見分ける",
+      "title_en": "Identify seven EEG channels from their reference and coefficients",
+      "question_ja": "合成EEGで採用された7チャンネルを区別してください。参照電極がM1かどうかは既知です。係数の単位はµVです。状態番号は、M1参照なら1、10 Hz係数が正なら2、5 Hz係数が負なら4、5 Hz係数が2以上なら8、10 Hz係数がゼロ以上なら16を加えます。チャンネル名と係数は出典の retained 欄にあります。",
+      "question_en": "Distinguish the seven retained synthetic EEG channels. Whether the reference is M1 is known. Coefficients are in µV. Add 1 for an M1 reference, 2 for a positive 10 Hz coefficient, 4 for a negative 5 Hz coefficient, 8 for a 5 Hz coefficient of at least 2, and 16 for a nonnegative 10 Hz coefficient. The verified retained rows give the names and coefficients."
+    },
+    {
+      "id": "distributed-cross-shard-models",
+      "project": "distributed",
+      "observation": "parity",
+      "bits": 4,
+      "states": [0, 1, 2, 4, 5, 6, 8, 9, 10],
+      "existing_masks": [1, 2],
+      "source": {
+        "version": "2026-12-02.1",
+        "work_unit_id": "2026-12-02.1/distributed/0",
+        "receipt_id": "ff213cd6-cff1-47a5-9be8-41ea51b820ca",
+        "digest": "bac7ac604a93ea55af5ded5e7006d3f2a7c4f0bcd73b82bc545c4bfba78e4017",
+        "revision": "ca2be905fc0f33b9ccb46116899e078ed6514bd7"
+      },
+      "opened": "2026-12-02",
+      "title_ja": "同じ出力を返すモデルを小仕事をまたいで見分ける",
+      "title_en": "Distinguish equal-output models across three shards",
+      "question_ja": "9×9のモデル格子から、係数aとbの和が8で出力が6になる9モデルを選びます。小仕事内の順位は既知です。同順位で異なる小仕事にあるモデルを区別してください。aとbは0〜8です。小仕事番号jは9a+bを3で割った余りです。順位kはaを3で割った商です。状態番号は4j+kです。",
+      "question_en": "In the 9×9 model grid, nine models have a+b=8 and output 6. Their within-shard rank is known. Distinguish models with the same rank in different shards. The coefficients a and b range from 0 to 8. The shard j is the remainder of (9a+b) divided by 3. The rank k is the integer quotient of a divided by 3. Encode a model as 4j+k."
+    },
+    {
+      "id": "openri-sign-test-rounding",
+      "project": "openri",
+      "observation": "parity",
+      "bits": 3,
+      "states": [0, 1, 2, 3, 4, 5],
+      "existing_masks": [1],
+      "source": {
+        "version": "2026-12-02.1",
+        "work_unit_id": "2026-12-02.1/openri/1",
+        "receipt_id": "f87f45b5-5273-4d76-b4a1-f03af9e1eb09",
+        "digest": "55c4ce2554798ef93c0c7fe81ed69980716830b1e4f7a7466f7eac6a30e0dd50",
+        "revision": "ca2be905fc0f33b9ccb46116899e078ed6514bd7"
+      },
+      "opened": "2026-12-02",
+      "title_ja": "符号検定の報告が丸め値より高いか低いかを見分ける",
+      "title_en": "Distinguish sign-test reports above, below and at the rounded value",
+      "question_ja": "検算済みの両側符号検定では正確な確率は5135/65536です。小数3桁と4桁で、正しい四捨五入値と、末尾を1単位ずつ上下した値を作ります。桁数は既知です。この6例を区別してください。状態番号は、4桁なら1、報告値が正しい丸め値より高ければ2、低ければ4を加えます。",
+      "question_en": "The verified two-sided sign test gives the exact probability 5135/65536. At both three and four decimal places, consider the correctly rounded value and the reports one printed unit above and below it. Precision is known. Distinguish these six examples. Add 1 for four places, 2 for a report above the correct rounding, and 4 for one below it."
     }
   ]
 }

@@ -95,8 +95,8 @@ def project_entry(project_id, lang):
     prefix = '/ja/' if ja else '/'
     link = '参加方法と受付状況' if ja else 'How to join and check availability'
     open_tasks = ''.join(
-        f'<p>{"分解して解く課題：" if ja else "Open challenge: "}'
-        f'<a href="{prefix}contribute/#challenges">{escape(c["title_" + lang])}</a></p>'
+        f'<p>{"分解して解く課題：" if ja else "Challenge: "}'
+        f'<a href="{prefix}contribute/#challenge-{escape(c["id"])}">{escape(c["title_" + lang])}</a></p>'
         for c in CHALLENGES if c['project'] == project_id)
     return (
         f'<p>{escape(card["work_" + lang])}</p>'
@@ -112,15 +112,21 @@ def challenge_board(lang):
     cards = []
     for c in CHALLENGES:
         source = c['source']
-        register = f'{LEDGER}/cases/{source["version"]}/{c["project"]}.json'
+        project = c['project']
+        name = CARDS[project]['name_' + lang]
+        revision = source.get('revision')
+        if revision:
+            register = f'https://raw.githubusercontent.com/yasufumi-nakata/mind-upload/{revision}/cases/{project}.json'
+        else:
+            register = f'{LEDGER}/cases/{source["version"]}/{project}.json'
+        states = ', '.join(map(str, c['states']))
+        label = '登録時の状態番号' if ja else 'State codes at registration'
+        case_label = '検算済みのケース' if ja else 'Verified case'
         cards.append(
-            f'<article class="join-task"><h3>{escape(c["title_" + lang])}</h3><p>{escape(c["question_" + lang])}</p>'
-            + (f'<p>まだ区別できない状態の集まり：r（{", ".join(map(str, c["states"]))}）</p>' if ja else
-               f'<p>Group of states not yet distinguished: r ({", ".join(map(str, c["states"]))})</p>')
-            + (f'<p>出発点：<a href="{register}">検算済みのケース {escape(source["work_unit_id"])}</a>'
-               f'（<a href="{prefix}projects/{escape(c["project"])}/">LeanNeuro</a>）</p></article>' if ja else
-               f'<p>Starting point: <a href="{register}">verified case {escape(source["work_unit_id"])}</a> '
-               f'(<a href="{prefix}projects/{escape(c["project"])}/">LeanNeuro</a>)</p></article>'))
+            f'<article class="join-task" id="challenge-{escape(c["id"])}"><h3>{escape(c["title_" + lang])}</h3>'
+            f'<p>{escape(c["question_" + lang])}</p><p>{label} ({states})</p>'
+            f'<p data-source-for="{escape(c["id"])}"><a href="{register}">{case_label} {escape(source["work_unit_id"])}</a>'
+            f' · <a href="{prefix}projects/{project}/">{escape(name)}</a></p></article>')
     definitions = json.dumps({'challenges': CHALLENGES}, ensure_ascii=False).replace('<', '\\u003c')
     if ja:
         intro = (
@@ -131,7 +137,7 @@ def challenge_board(lang):
             '検算器が答えを知っている計算とは異なり、提出された解き方そのものが新しい情報です。</p>'
             '<p>観測の値は、状態とマスクに共通する1のビットの数の偶奇です。'
             'たとえば状態5（2進数で101）とマスク4（100）の観測値は1です。</p>'
-            '<ol class="join-steps"><li><code>python mindupload.pyz challenge list</code> で、まだ区別できない状態の集まり（クラス）を確かめます。</li>'
+            '<ol class="join-steps"><li><code>python mindupload.pyz challenge list --open</code> で、受付中の課題と、まだ区別できない状態の集まり（クラス）を確かめます。</li>'
             '<li><code>python mindupload.pyz challenge check &lt;課題ID&gt; &lt;クラス&gt; &lt;マスク&gt;</code> で、分けられる組を手元で確かめます。</li>'
             '<li><code>python mindupload.pyz challenge submit &lt;課題ID&gt; &lt;クラス&gt; &lt;マスク&gt;</code> で提出します。'
             'GitHub Actionsが全状態を列挙して検証し、残った集まりを次の課題として公開します。</li></ol>'
@@ -147,7 +153,7 @@ def challenge_board(lang):
             'Unlike calculations whose answers the verifier already knows, a submitted step is new information.</p>'
             '<p>An observation reads the parity of the 1 bits shared by the state and the mask. '
             'For example, state 5 (binary 101) and mask 4 (100) give 1.</p>'
-            '<ol class="join-steps"><li>Run <code>python mindupload.pyz challenge list</code> to see the groups of states not yet distinguished (classes).</li>'
+            '<ol class="join-steps"><li>Run <code>python mindupload.pyz challenge list --open</code> to see open challenges and groups of states not yet distinguished (classes).</li>'
             '<li>Run <code>python mindupload.pyz challenge check &lt;challenge&gt; &lt;class&gt; &lt;mask&gt;</code> to see which pairs a mask separates.</li>'
             '<li>Submit with <code>python mindupload.pyz challenge submit &lt;challenge&gt; &lt;class&gt; &lt;mask&gt;</code>. '
             'GitHub Actions enumerates the states to verify it and publishes the remaining groups as the next challenges.</li></ol>'

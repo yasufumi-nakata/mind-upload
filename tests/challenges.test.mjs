@@ -4,7 +4,7 @@ import test from "node:test";
 import catalogue from "../participation/challenges.json" with { type: "json" };
 import { applyStep, evaluateStep, initialClasses, pairs, parity, summarize, validDefinition } from "../participation/challenges.mjs";
 import { applyRequest, challenges, initialState, publicChallenges, views } from "../participation/ledger.mjs";
-import { eventInput, transact } from "../participation/github-intake.mjs";
+import { eventInput, publishChallenges, transact } from "../participation/github-intake.mjs";
 import { expected as legacyExpected } from "../participation/tasks-2026-11-30.1.mjs";
 import { boardFromDefinitions, checkStep, readBoard, stepDraft } from "../assets/contribute-challenge.js";
 
@@ -72,6 +72,32 @@ test("a parity observation is checked by enumerating the class, and parts compos
   assert.equal(classes.r1.status, "solved");
 });
 
+test("each new project challenge accepts steps down to singletons without changing another challenge", async () => {
+  let state = initialState();
+  const original = publicChallenges(state).challenges[0];
+  for (const def of catalogue.challenges.slice(1)) {
+    let board = publicChallenges(state).challenges.find(entry => entry.id === def.id);
+    assert.equal(board.status, "open");
+    assert.ok(board.remaining_pairs > 0);
+    while (board.open_classes.length) {
+      const target = board.open_classes[0].class;
+      const mask = Array.from({length: def.bits}, (_, bit) => 2 ** bit)
+        .find(value => !checkStep(board, target, value).error);
+      assert.ok(mask, def.id + "/" + target);
+      const checked = checkStep(board, target, mask);
+      const accepted = await applyRequest(state, step({challenge: def.id, class: target, mask}), visitor);
+      assert.equal(accepted.reply.state, "accepted");
+      assert.deepEqual(accepted.reply.separated, checked.separated);
+      assert.equal(accepted.reply.remaining_pairs, board.remaining_pairs - checked.separated.length);
+      state = accepted.state;
+      board = publicChallenges(state).challenges.find(entry => entry.id === def.id);
+    }
+    assert.equal(board.status, "solved");
+    assert.equal(board.remaining_pairs, 0);
+  }
+  assert.deepEqual(publicChallenges(state).challenges[0], original);
+});
+
 test("the official intake accepts a step from the participant's own issue and publishes it with their name", async () => {
   const sent = await applyRequest(initialState(), step({ challenge: def.id, class: "r", mask: 3 }), visitor);
   assert.equal(sent.reply.state, "accepted");
@@ -99,7 +125,40 @@ test("the official intake accepts a step from the participant's own issue and pu
   assert.equal(publicChallenges(odd.state).challenges[0].steps.at(-1).login, null);
 });
 
-test("the intake recognises step issues and always writes the board", async () => {
+test("a catalogue release publishes open challenges without a participant and preserves receipts", async () => {
+  const sent = await applyRequest(initialState(), step({challenge: def.id, class: "r", mask: 4}), visitor);
+  const repo = memoryRepo(sent.state);
+  const expected = publicChallenges(sent.state);
+  const original = expected.challenges.find(entry => entry.id === def.id);
+  await repo.commit(0, {"challenges.json": {challenges: [original]}});
+  await publishChallenges(repo);
+  assert.deepEqual(repo.snapshots[2], {"state.json": sent.state, "challenges.json": expected});
+  assert.equal(repo.snapshots[2]["challenges.json"].challenges[0].steps[0].receipt_id, sent.reply.receipt_id);
+  await publishChallenges(repo);
+  assert.equal(repo.snapshots.length, 3);
+});
+
+test("a release racing a participant and an older intake both preserve published challenges", async () => {
+  const repo = memoryRepo(initialState());
+  const [, accepted] = await Promise.all([publishChallenges(repo),
+    transact(repo, step({challenge: def.id, class: "r", mask: 4}), visitor)]);
+  const current = repo.snapshots.at(-1);
+  const board = current["challenges.json"];
+  assert.deepEqual(board, publicChallenges(current["state.json"]));
+  assert.equal(board.challenges[0].steps[0].receipt_id, accepted.receipt_id);
+
+  // This release knows about a challenge the in-flight intake code has never seen.
+  const future = {...board.challenges[1], id: "future-challenge"};
+  const nextBoard = {challenges: [...board.challenges, future]};
+  await repo.commit(await repo.head(), {"challenges.json": nextBoard});
+  const claim = {v: 2, kind: "claim", id: randomUUID(), version: initialState().version, projects: ["theory"], gpu: false};
+  await transact(repo, claim, visitor);
+  assert.deepEqual(repo.snapshots.at(-1)["challenges.json"], nextBoard);
+  await transact(repo, step({challenge: def.id, class: "r0", mask: 2}), visitor);
+  assert.deepEqual(repo.snapshots.at(-1)["challenges.json"].challenges.at(-1), future);
+});
+
+test("the intake recognises step issues and can initialize a missing board", async () => {
   const request = step({ challenge: def.id, class: "r", mask: 4 });
   const body = "<!-- mindupload:v2 -->\n" + JSON.stringify(request);
   const event = { action: "opened", sender: { id: 9, login: "solver-one" },

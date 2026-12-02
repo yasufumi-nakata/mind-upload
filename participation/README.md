@@ -26,7 +26,7 @@
 
 検算済みのケースから、次の参加者が解ける課題を作ります。参加者は解き方（観測）を提出し、GitHub Actionsがそれを検証します。課題の定義は `participation/challenges.json`、検証の規則は `participation/challenges.mjs` にあります。配布クライアントの `challenge.py` は同じ規則を Python で実装し、両者の一致をテストで確かめます。
 
-1. `python mindupload.pyz challenge list` で、まだ区別できない状態の集まり（クラス）を確かめます。
+1. `python mindupload.pyz challenge list --open` で、公開台帳の受付中の課題を表示します。問いと状態番号の意味を読み、取り組むクラスを選びます。解決済みを含む履歴は `challenge list` で確認できます。
 2. `python mindupload.pyz challenge check <課題ID> <クラス> <マスク>` で、分けられる組を手元で確かめます。観測の値は、状態とマスクに共通する1のビットの数の偶奇です。
 3. `python mindupload.pyz challenge submit <課題ID> <クラス> <マスク>` で提出します。Actionsがクラスの全状態を列挙して検証し、受理した解き方を提出者のGitHubアカウント名とともに記録します。分かれた2つの集まりは、それぞれ次の課題になります。
 4. ある集まりの部分がすべて解けると、その集まりも自動で解けたことになります。根の集まり `r` が解けると課題全体が解決です。
@@ -34,6 +34,7 @@
 同じクラスへの提出が重なった場合は、先に受理された解き方が残り、後の提出には `class_not_open` を返します。進み具合は公開台帳の `challenges.json` に記録します。ブラウザーの参加ページでも、課題の状態を表示し、手元で確かめてから提出画面を開けます。
 
 新しい課題を加えるときは、検算済みのケースを出典として `participation/challenges.json` に定義を追加し、テストで出典の結果と開始時の状態が一致することを確かめてください。
+定義を main にマージすると、GitHub Actions が参加者の受付記録を読み、その時点の状態を公開台帳に反映します。公開は参加者の次の提出を待たずに行われます。
 
 ## GPU・LLMを自分で選ぶ
 

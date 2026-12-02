@@ -1,0 +1,141 @@
+{
+  "revision": "ca2be905fc0f33b9ccb46116899e078ed6514bd7",
+  "cases": {
+    "unsolved": {
+      "work_unit_id": "2026-12-02.1/unsolved/0",
+      "receipt_id": "1a7bbefe-97fd-4fcc-9206-0534b3528448",
+      "result": {
+        "matrix": {
+          "sites": 9,
+          "amplitude_offset": 0,
+          "q_offset": 0,
+          "missing_q_offset": 0
+        },
+        "ordered_pairs": 72,
+        "observed_amplitude": 58,
+        "zero_amplitude": 7,
+        "jointly_observed": 53,
+        "joint_significant": 28,
+        "significant_without_amplitude": 6
+      }
+    },
+    "theory": {
+      "work_unit_id": "2026-12-02.1/theory/0",
+      "receipt_id": "261266cb-b172-44ac-a872-a4efedb46478",
+      "result": {
+        "inputs": [
+          1,
+          -6
+        ],
+        "bin_width": 1,
+        "models": 169,
+        "first_pairs": 650,
+        "joint_pairs": 0,
+        "largest_joint_class": 1
+      }
+    },
+    "leanneuro": {
+      "work_unit_id": "2026-12-02.1/leanneuro/33",
+      "receipt_id": "64eb7651-f373-4cbe-84ce-007b35f5c315",
+      "result": {
+        "state_set": [0, 2, 3, 4, 5, 6, 7],
+        "masks": [3, 1],
+        "states": 7,
+        "first_pairs": 9,
+        "joint_pairs": 3,
+        "exact_decoder_exists": 0,
+        "first_counterexample": [0, 4]
+      }
+    },
+    "neurocore": {
+      "work_unit_id": "2026-12-02.1/neurocore/0",
+      "receipt_id": "f7ea9dce-d775-40ff-8f12-293d97968016",
+      "result": {
+        "train_overlap": [9, 189, 171, 134],
+        "validation_only": [6, 120, 105, 92],
+        "unseen": [9, 177, 161, 118]
+      }
+    },
+    "resources": {
+      "work_unit_id": "2026-12-02.1/resources/0",
+      "receipt_id": "aed65a9e-e1cf-436f-b6e5-78ebfdd62433",
+      "result": {
+        "retained": [
+          [
+            "Fz",
+            "FCz",
+            1,
+            0
+          ],
+          [
+            "Cz",
+            "M1",
+            3,
+            -1
+          ],
+          [
+            "Pz",
+            "FCz",
+            2,
+            2
+          ],
+          [
+            "C3",
+            "FCz",
+            1,
+            -1
+          ],
+          [
+            "C4",
+            "FCz",
+            -1,
+            1
+          ],
+          [
+            "P3",
+            "FCz",
+            0,
+            2
+          ],
+          [
+            "P4",
+            "FCz",
+            -1,
+            2
+          ]
+        ],
+        "excluded": {
+          "non_eeg": 2,
+          "bad": 0,
+          "unknown": 1
+        }
+      }
+    },
+    "distributed": {
+      "work_unit_id": "2026-12-02.1/distributed/0",
+      "receipt_id": "ff213cd6-cff1-47a5-9be8-41ea51b820ca",
+      "result": {
+        "strength": 1,
+        "shards": 3,
+        "extra_replicas": 0,
+        "models": 81,
+        "within_shard_pairs": 45,
+        "cross_shard_pairs": 159,
+        "all_pairs": 204
+      }
+    },
+    "openri": {
+      "work_unit_id": "2026-12-02.1/openri/1",
+      "receipt_id": "f87f45b5-5273-4d76-b4a1-f03af9e1eb09",
+      "result": {
+        "n": 21,
+        "positive": 6,
+        "exact_numerator": 5135,
+        "exact_denominator": 65536,
+        "reported": "0.0783",
+        "recomputed": "0.0784",
+        "needs_review": 1
+      }
+    }
+  }
+}

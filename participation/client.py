@@ -842,10 +842,13 @@ def main(argv=None):
         sub.add_parser(action)
     task = sub.add_parser("challenge", help="分解して解く公開課題を一覧・確認・提出します。")
     task.add_argument("action", choices=("list", "check", "submit"))
+    task.add_argument("--open", action="store_true", help="一覧に公開台帳で受付中の課題だけを表示します。")
     task.add_argument("challenge", nargs="?", help="課題ID（例：leanneuro-parity-8）")
     task.add_argument("class_id", nargs="?", metavar="class", help="まだ区別できない状態のクラス（例：r）")
     task.add_argument("mask", nargs="?", type=int, help="観測のマスク（整数）")
     args = parser.parse_args(argv)
+    if args.command == "challenge" and args.open and args.action != "list":
+        parser.error("--open は challenge list で指定してください。")
     root = Path(os.getenv("MINDUPLOAD_HOME") or ".mindupload").expanduser()
     try:
         if args.command == "challenge":

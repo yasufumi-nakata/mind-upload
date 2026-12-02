@@ -1,5 +1,13 @@
 name: 参加計算の検算と編集受付
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'participation/challenges.json'
+      - 'participation/challenges.mjs'
+      - 'participation/ledger.mjs'
+      - 'participation/github-intake.mjs'
+      - '.github/workflows/participation-intake.yml'
   issues:
     types: [opened]
   issue_comment:
@@ -7,9 +15,29 @@ on:
 
 permissions: {}
 jobs:
+  publish-challenges:
+    if: github.event_name == 'push' && github.repository == 'yasufumi-nakata/mind-upload'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: publish-participation-challenges
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: 現在の受付・解決状態を反映して公開課題を登録
+        run: node participation/github-intake.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
   intake:
     if: >-
-      github.repository == 'yasufumi-nakata/mind-upload' &&
+      github.event_name != 'push' && github.repository == 'yasufumi-nakata/mind-upload' &&
       !github.event.issue.pull_request &&
       github.event.sender.id != 41898282 &&
       startsWith(github.event.issue.title, '[mindupload] ') &&
@@ -23,6 +51,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
