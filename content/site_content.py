@@ -919,6 +919,7 @@ page('projects/index', 'プロジェクト', 'Projects',
      project_sections)
 PAGES['projects/index']['project_index'] = True
 _participation = runpy.run_path(str(Path(__file__).with_name('participation.py')))
+_formal = runpy.run_path(str(Path(__file__).with_name('formal_program.py')))
 if not {card['id'] for card in _participation['CATALOG']['projects']} <= {project['id'] for project in PROJECTS}:
     raise ValueError('Every catalogued task must have a published project page')
 _join_links = {
@@ -965,6 +966,10 @@ for project in PROJECTS:
         example_ja += f'<p><a href="{artifact}">{label_ja}</a></p>'
         example_en += f'<p><a href="{artifact}">{label_en}</a></p>'
     sections.append(s('evidence-example', title_ja, title_en, example_ja, example_en))
+    if project['id'] == 'theory':
+        sections.append(s('formal-program', '理論的なマインドアップロード研究の形式化（Prove2Me）',
+            'A formal program for theoretical mind uploading (Prove2Me)',
+            _formal['formal_section']('ja'), _formal['formal_section']('en')))
     if project['id'] in _participation['CARDS']:
         sections.append(s('contribute', 'このプロジェクトに参加する', 'Contribute to this project',
             _participation['project_entry'](project['id'], 'ja'), _participation['project_entry'](project['id'], 'en')))
