@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from participation import gateway, gpu
-from participation.tasks import solve
+from participation.tasks import CASES, TASKS, solve
 
 
 class GPUBackendTests(unittest.TestCase):
@@ -17,6 +17,9 @@ class GPUBackendTests(unittest.TestCase):
         for seed in (True, -1, 256, 0.5):
             with self.subTest(seed=seed), self.assertRaises(ValueError):
                 gpu.solve_gpu(seed)
+        for case in (True, -1, CASES["neurocore"], 0.5):
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                gpu._classify(case)
 
     def test_gpu_matches_cpu_on_available_device(self):
         try:
@@ -26,6 +29,10 @@ class GPUBackendTests(unittest.TestCase):
         for seed in (0, 37, 128, 255):
             with self.subTest(seed=seed):
                 self.assertEqual(gpu.solve_gpu(seed), solve("neurocore", seed))
+        # Later versions reach the later cycles, which add one window per participant.
+        for case in (1224, 2448 + 611, CASES["neurocore"] - 1):
+            with self.subTest(case=case):
+                self.assertEqual(gpu._classify(case), TASKS["neurocore"](case))
 
 
 def packet(seed=0):
