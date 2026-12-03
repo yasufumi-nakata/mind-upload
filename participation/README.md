@@ -65,6 +65,8 @@
 
 公式リポジトリを取得し、Node.js 18以降とGitHub CLIを用意してください。編集判断にはリポジトリへの書き込み権限を持つGitHubアカウントを使います。公開鍵は `participation/review-key.json` です。対応する秘密鍵は編集者の端末でリポジトリの外に保管します。
 
+採否は[参加提案の採否の基準](../docs/review-criteria.md)（案、所有者の確認待ち）に沿って判断できます。
+
 1. `node participation/reviewer.mjs list pending` で確認待ちの提案IDを調べます。
 2. `node participation/reviewer.mjs inspect <提案ID> --key <秘密JWKのパス>` を実行すると、手元の端末で復号されます。指定された案件の公開出典、参照箇所、検算結果と照らし、観察の裏付けと次の検証の具体性をご確認ください。
 3. 採用するときは `node participation/reviewer.mjs adopt <提案ID>`、見送るときは `node participation/reviewer.mjs decline <提案ID>` で判断を提出します。GitHub ActionsがGitHubの書き込み権限を確認して台帳に記録します。採用時点では提案本文は暗号化されたままです。
