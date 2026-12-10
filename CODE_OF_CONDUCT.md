@@ -29,7 +29,7 @@ This code applies to issues, pull requests, discussions, participation submissio
 
 ### Reporting
 
-Report a specific comment with GitHub's **Report content** option. To contact the editor privately, open an issue that only asks for a private contact channel, without details.
+GitHub's **Report content** option sends a report to GitHub, not to the editor. To contact the editor privately, open an issue that only asks for a private contact channel. Do not include details of the incident in that issue.
 
 <a id="ja"></a>
 
@@ -58,4 +58,4 @@ Report a specific comment with GitHub's **Report content** option. To contact th
 
 ### 報告
 
-特定のコメントは、GitHubの **Report content** から報告してください。編集者へ非公開で連絡する場合は、詳細を書かずに、非公開の連絡方法だけを求めるIssueを作成してください。
+GitHubの **Report content** による報告はGitHubへ送られ、編集者には届きません。編集者へ非公開で連絡する場合は、非公開の連絡方法だけを求めるIssueを作成してください。そのIssueに出来事の詳細は書かないでください。

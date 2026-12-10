@@ -1,5 +1,5 @@
 name: "参加クライアントの不具合 / Participation client problem"
-description: "参加クライアント、参加ページ、Actionsの返信の不具合を報告します。/ Report a problem with the participation client, the participation page or the Actions replies."
+description: "参加クライアント、参加ページ、自動返信の不具合を報告します。/ Report a problem with the participation client, the participation page or the automated replies."
 title: "[参加クライアント] "
 labels: ["bug"]
 body:
@@ -14,10 +14,10 @@ body:
   - type: input
     id: client
     attributes:
-      label: "クライアントのSHA-256とカタログの版 / Client SHA-256 and catalogue version"
-      description: "`mindupload.pyz.sha256` の値と、分かればカタログの版を記載してください。/ Give the value in `mindupload.pyz.sha256` and the catalogue version if known."
+      label: "クライアントのSHA-256とカタログの版（任意） / Client SHA-256 and catalogue version (optional)"
+      description: "クライアントを使った場合は、手元で計算したSHA-256の値（`shasum -a 256 mindupload.pyz` など）と、分かればカタログの版を記載してください。/ If you used the client, give the digest you computed yourself (for example with `shasum -a 256 mindupload.pyz`) and the catalogue version if known."
     validations:
-      required: true
+      required: false
   - type: dropdown
     id: verification
     attributes:
@@ -26,31 +26,39 @@ body:
         - "SHA-256と生成元の確認に成功した / Both the SHA-256 and the provenance check passed"
         - "照合に失敗した / A check failed"
         - "照合していない / Not checked"
+        - "クライアントを使っていない / I did not use the client"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "起きたこと / What happened"
+      description: "何をしたときに、何が起きたかを書いてください。参加ページだけを使った場合は、操作の手順も書いてください。/ Describe what you did and what happened. If you used only the participation page, include your steps."
     validations:
       required: true
   - type: textarea
     id: command
     attributes:
-      label: "実行したコマンド / Command you ran"
+      label: "実行したコマンド（任意） / Command you ran (optional)"
       render: shell
     validations:
-      required: true
+      required: false
   - type: textarea
     id: output
     attributes:
-      label: "エラー出力 / Error output"
+      label: "エラー出力（任意） / Error output (optional)"
       description: "トークン、研究提案の本文、個人のファイルパスは伏せてください。/ Redact tokens, note text and personal file paths."
       render: text
     validations:
-      required: true
+      required: false
   - type: input
     id: environment
     attributes:
-      label: "環境 / Environment"
-      description: "OS、Python、Node.js、GitHub CLIの版を記載してください。/ Give the OS and the versions of Python, Node.js and GitHub CLI."
+      label: "環境（任意） / Environment (optional)"
+      description: "OS、ブラウザー、Python、Node.js、GitHub CLIのうち、使ったものの版を記載してください。/ Give the versions of the OS, browser, Python, Node.js and GitHub CLI that you used."
       placeholder: "macOS 27, Python 3.13.1, Node.js 24.14, gh 2.90"
     validations:
-      required: true
+      required: false
   - type: input
     id: reference
     attributes:
@@ -64,5 +72,5 @@ body:
       options:
         - label: "トークン、研究提案の本文、個人のファイルパスを含めていません。/ This report contains no tokens, note text or personal file paths."
           required: true
-        - label: "既存のIssueに同じ報告がないことを確認しました。/ I searched the existing issues for this report."
+        - label: "既存のIssueに同じ報告がないことを確認しました。/ I checked that no existing issue reports the same problem."
           required: true
