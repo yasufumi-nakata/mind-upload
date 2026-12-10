@@ -2,9 +2,12 @@
 # no template. Keep blank issues enabled so that this path stays available.
 blank_issues_enabled: true
 contact_links:
-  - name: "計算課題への参加 / Join the computing tasks"
+  - name: "Join the computing tasks (English)"
     url: "https://mind-upload.com/contribute/"
-    about: "配布クライアントか参加ページから参加してください。題名が [mindupload] のIssueは手作業で作らないでください。/ Join with the official client or the participation page. Do not create [mindupload] issues by hand."
+    about: "Join with the official client or the participation page. Do not create [mindupload] issues by hand."
+  - name: "計算課題への参加（日本語） / Join the computing tasks (Japanese)"
+    url: "https://mind-upload.com/ja/contribute/"
+    about: "配布クライアントか参加ページから参加してください。題名が [mindupload] のIssueは手作業で作らないでください。"
   - name: "脆弱性の報告 / Report a vulnerability"
     url: "https://github.com/yasufumi-nakata/mind-upload/security/policy"
     about: "公開Issueには書かず、セキュリティポリシーの手順で報告してください。/ Follow the security policy instead of opening a public issue."

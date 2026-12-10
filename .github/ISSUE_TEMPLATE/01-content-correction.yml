@@ -62,7 +62,7 @@ body:
     attributes:
       label: "確認事項 / Confirmations"
       options:
-        - label: "既存のIssueに同じ報告がないことを確認しました。/ I searched the existing issues for this report."
+        - label: "既存のIssueに同じ報告がないことを確認しました。/ I checked that no existing issue reports the same problem."
           required: true
         - label: "論文本文、PDF、認証情報、個人情報を含めていません。/ This report contains no full texts, PDFs, credentials or personal data."
           required: true
