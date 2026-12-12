@@ -59,7 +59,7 @@
     // An explicit choice overrides the media-conditioned browser chrome colours.
     if (root.dataset.theme) {
       document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-        meta.content = dark ? '#0f1319' : '#ffffff';
+        meta.content = dark ? '#050608' : '#0a1122';
       });
     }
     if (!themeToggle) return;
@@ -78,6 +78,51 @@
   }
   systemDark.addEventListener('change', describeTheme);
   describeTheme();
+
+  // Chapter contents: a rail beside the text on wide screens, one folded row above it on narrow ones.
+  var tocDetails = document.querySelector('.toc-details');
+  if (tocDetails) {
+    var wide = window.matchMedia('(min-width: 1024px)');
+    var tocSummary = tocDetails.querySelector('summary');
+    var syncToc = function () {
+      tocDetails.open = wide.matches;
+      // Beside the text the label is only a heading, so it leaves the tab order.
+      if (tocSummary) tocSummary.tabIndex = wide.matches ? -1 : 0;
+    };
+    syncToc();
+    wide.addEventListener('change', syncToc);
+    tocDetails.addEventListener('toggle', function () {
+      if (wide.matches && !tocDetails.open) tocDetails.open = true;
+    });
+    tocDetails.addEventListener('click', function (event) {
+      if (!wide.matches && event.target.closest('a')) tocDetails.open = false;
+    });
+  }
+
+  // On narrow screens the chapter track scrolls sideways: start it at the current chapter.
+  var step = document.querySelector('.chapter-stepper [aria-current="step"]');
+  if (step) {
+    var track = step.parentElement;
+    if (track.scrollWidth > track.clientWidth) track.scrollLeft = step.offsetLeft - track.offsetLeft;
+  }
+
+  // Panels catch a soft light under a mouse or pen pointer (decorative; the CSS defaults leave it off).
+  var spotPanels = '.card,.entry-door,.project-card,.route-card,.join-mode,.join-task,.chapter-pager a,.page-takeaways,.progress-summary,.calculator,.project-related a';
+  document.addEventListener('pointermove', function (event) {
+    if (event.pointerType === 'touch' || !event.target.closest) return;
+    var panel = event.target.closest(spotPanels);
+    if (!panel) return;
+    var box = panel.getBoundingClientRect();
+    panel.style.setProperty('--mx', (event.clientX - box.left) + 'px');
+    panel.style.setProperty('--my', (event.clientY - box.top) + 'px');
+  }, { passive: true });
+  document.addEventListener('pointerout', function (event) {
+    var panel = event.target.closest && event.target.closest(spotPanels);
+    if (panel && !panel.contains(event.relatedTarget)) {
+      panel.style.removeProperty('--mx');
+      panel.style.removeProperty('--my');
+    }
+  }, { passive: true });
 
   // Mark the section being read in the chapter contents.
   var tocLinks = new Map();

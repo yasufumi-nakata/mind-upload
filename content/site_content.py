@@ -1008,7 +1008,7 @@ _join_links = {
 }
 PAGES['projects/index']['intro'] = {lang: '<p>' + _join_links[lang] + '</p>' + project_filter(lang) for lang in ('ja', 'en')}
 def _home_intro(lang):
-    """Home hero: the goal, the evidence so far and the open gap, then one way in per kind of reader."""
+    """Home: the goal, the evidence so far and the open gap (in the title band), then one way in per kind of reader."""
     ja = lang == 'ja'
     base = '/ja/' if ja else '/'
     earned = f'{_SCORE["earned"]:g}'
@@ -1072,11 +1072,13 @@ def _home_intro(lang):
                      f'<h2>{title}</h2><p>{text}</p>'
                      f'<p class="door-cta"><a class="button{"" if i == 0 else " button-secondary"}" href="{base}{href}">{cta}</a></p>'
                      f'<p class="door-sub">{links}</p></article>')
-    return (f'<div class="hero-thesis" data-no-terms="true">{items}</div>'
-            f'<div class="entry-doors" data-no-terms="true" aria-label="{label}">{"".join(cards)}</div>')
+    return (f'<div class="hero-thesis" data-no-terms="true">{items}</div>',
+            f'<div class="entry-doors" data-no-terms="true" role="group" aria-label="{label}">{"".join(cards)}</div>')
 
 
-PAGES['index']['intro'] = {lang: _home_intro(lang) for lang in ('ja', 'en')}
+_home = {lang: _home_intro(lang) for lang in ('ja', 'en')}
+PAGES['index']['hero'] = {lang: _home[lang][0] for lang in ('ja', 'en')}
+PAGES['index']['intro'] = {lang: _home[lang][1] for lang in ('ja', 'en')}
 
 _effect = runpy.run_path(str(Path(__file__).with_name('participation_effect.py')))
 if set(_participation['CARDS']) - set(_effect['LINKS']):

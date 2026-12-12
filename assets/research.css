@@ -1,43 +1,53 @@
 /* Research components: figures, glossary, verified library, calculators, six-domain dashboard. */
 
 /* ---------- figures ---------- */
-.research-figure{margin:24px 0;padding:16px 0;border:0;border-block:1px solid var(--line);border-radius:0;background:transparent}
-.research-figure>a{display:block}
-.research-figure img{display:block;width:100%;height:auto;max-height:690px;object-fit:contain}
-.research-figure figcaption{max-width:78ch;margin-top:10px;color:var(--muted);font-size:.86rem;line-height:1.65}
+.research-figure{margin:36px 0;padding:0;border:0;border-radius:0;background:transparent}
+.research-figure>a{display:block;border-radius:var(--radius)}
+.research-figure img{display:block;width:100%;height:auto;max-height:690px;object-fit:contain;border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+/* Journal plates get a frame; the site's own schematics already draw one. */
+.research-figure img:not([src$=".svg"]){padding:12px;border:1px solid var(--line);background:#ffffff}
+.research-figure figcaption{max-width:78ch;margin-top:12px;color:var(--muted);font-size:.86rem;line-height:1.65}
 .research-figure figcaption strong{color:var(--ink)}
-/* In dark mode every plate sits on one soft mat, so white journal figures do not glare. */
+/* At night the site's own schematics are redrawn light-on-dark: inverted, with hue turned back so teal stays teal,
+   then screened onto the figure surface so their paper becomes the surface itself.
+   Journal plates keep their true colours on a dark mount, dimmed until they are pointed at or focused. */
 @media screen{
-  :root[data-theme="dark"] .research-figure img{padding:12px;border-radius:4px;background:#eef2f7}
-  :root[data-theme="dark"] .research-figure img:is([src$="png"],[src$="webp"],[src$="jpg"]){filter:brightness(.93)}
+  :root[data-theme="dark"] .research-figure>a{background:var(--surface)}
+  :root[data-theme="dark"] .research-figure img[src$=".svg"]{box-shadow:none;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+  :root[data-theme="dark"] .research-figure img:not([src$=".svg"]){border-color:var(--line);background:var(--surface);filter:brightness(.8) contrast(1.05);transition:filter .3s}
+  :root[data-theme="dark"] .research-figure>a:is(:hover,:focus-visible) img:not([src$=".svg"]){filter:none}
 }
 @media screen and (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .research-figure img{padding:12px;border-radius:4px;background:#eef2f7}
-  :root:not([data-theme="light"]) .research-figure img:is([src$="png"],[src$="webp"],[src$="jpg"]){filter:brightness(.93)}
+  :root:not([data-theme="light"]) .research-figure>a{background:var(--surface)}
+  :root:not([data-theme="light"]) .research-figure img[src$=".svg"]{box-shadow:none;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+  :root:not([data-theme="light"]) .research-figure img:not([src$=".svg"]){border-color:var(--line);background:var(--surface);filter:brightness(.8) contrast(1.05);transition:filter .3s}
+  :root:not([data-theme="light"]) .research-figure>a:is(:hover,:focus-visible) img:not([src$=".svg"]){filter:none}
 }
+/* Forced colours replace the surface behind the plate, so the schematic is shown as drawn. */
+@media (forced-colors:active){.research-figure img{filter:none!important;mix-blend-mode:normal!important}}
 
 /* ---------- in-page link rows ---------- */
 .overview-nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
-.overview-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line-strong);border-radius:4px;
-  background:var(--surface);color:var(--accent);font-size:.86rem;font-weight:600;line-height:1.4;text-decoration:none}
-.overview-nav a:hover{border-color:var(--accent);background:var(--accent-subtle)}
+.overview-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:600;line-height:1.4;text-decoration:none;transition:border-color .15s,color .15s}
+.overview-nav a:hover{border-color:var(--accent);color:var(--accent)}
 
 /* ---------- glossary ---------- */
-.glossary-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:8px;padding:12px 0 16px;border-bottom:1px solid var(--line-strong)}
+.glossary-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:8px;padding:12px 0 18px;border-bottom:1px solid var(--line-strong)}
 .glossary-search-label{display:grid;gap:6px;flex:1 1 260px;max-width:420px;color:var(--ink);font-size:.86rem;font-weight:600}
-.glossary-count{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.86rem}
-.glossary-skip{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;padding:8px 14px;border:1px solid var(--line-strong);border-radius:4px;
-  font-size:.86rem;font-weight:600;text-decoration:none}
-.glossary-skip:hover{border-color:var(--accent);background:var(--accent-subtle)}
-.glossary{display:grid;grid-template-columns:minmax(0,1fr);gap:0 36px;margin:0}
-.glossary-entry,.glossary>dd{padding:12px 0;border-bottom:1px solid var(--line)}
-.glossary>dt{padding:12px 0 0}
+.glossary-count{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font:500 .82rem/1.5 var(--mono)}
+.glossary-skip{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;padding:8px 16px;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);font-size:.86rem;font-weight:600;text-decoration:none}
+.glossary-skip:hover{border-color:var(--accent)}
+.glossary{display:grid;grid-template-columns:minmax(0,1fr);gap:0 40px;margin:0}
+.glossary-entry,.glossary>dd{padding:14px 0;border-bottom:1px solid var(--line)}
+.glossary>dt{padding:14px 0 0}
 .glossary>dd{padding-top:4px}
 .glossary dt{color:var(--ink);font-size:1rem;font-weight:700;line-height:1.5;scroll-margin-top:12px}
 .glossary dd{margin:4px 0 0;color:var(--ink-body);font-size:.93rem}
 .glossary>dd{margin:0}
 .glossary-entry:has(:target),.glossary>dt:target,.glossary>dt:target+dd{background:var(--accent-subtle)}
-.glossary-entry:has(:target){margin-inline:-10px;padding-inline:10px;box-shadow:inset 2px 0 0 var(--accent)}
+.glossary-entry:has(:target){margin-inline:-12px;padding-inline:12px;border-radius:var(--radius-sm);box-shadow:inset 2px 0 0 var(--accent)}
 @media (min-width:768px){
   .glossary{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -46,16 +56,16 @@
 .library-controls{position:sticky;top:var(--header-h);z-index:15;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px 16px;align-items:end;
   padding:14px 0;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;background:var(--bg)}
 .library-controls label,.calc-fields label{display:grid;gap:6px;color:var(--ink);font-size:.86rem;font-weight:600;line-height:1.45}
-#library-count{margin:14px 0 4px;color:var(--muted);font-size:.9rem}
+#library-count{margin:14px 0 4px;color:var(--muted);font:500 .84rem/1.5 var(--mono)}
 .library-list{max-width:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line);list-style:none}
-.library-record{margin:0;padding:18px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;overflow-wrap:anywhere}
-.library-record p{max-width:78ch;margin:0 0 6px;font-size:.92rem;line-height:1.65}
+.library-record{margin:0;padding:20px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;overflow-wrap:anywhere}
+.library-record p{max-width:78ch;margin:0 0 6px;font-size:.92rem;line-height:1.66}
 .library-record p:last-child{margin-bottom:0}
 .library-record .small{font-size:.84rem}
-.library-record a.ref-link{color:var(--ink);font-weight:600;text-decoration-color:var(--line-strong)}
+.library-record a.ref-link{color:var(--ink);font-weight:700;text-decoration-color:var(--line-strong)}
 .library-record a.ref-link:hover{color:var(--accent);text-decoration-color:currentColor}
 .record-tags{display:flex;flex-wrap:wrap;gap:6px}
-.record-tags span{padding:1px 7px;border:1px solid var(--line);border-radius:4px;background:var(--bg-subtle);color:var(--muted);font-size:.76rem;line-height:1.6}
+.record-tags span{padding:1px 9px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--muted);font:500 .72rem/1.65 var(--sans)}
 @media (max-width:599.98px){
   .library-controls{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:8px;padding:10px 0}
   .library-controls label{font-size:.78rem}
@@ -66,13 +76,13 @@
 }
 
 /* ---------- calculators ---------- */
-.calculator{margin:1.4em 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:var(--bg-subtle)}
+.calculator{margin:1.6em 0;padding:24px 26px;border-radius:var(--radius-lg)}
 .calculator>h3{margin-top:0}
 .calc-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;align-items:end}
-#calc-result,#acq-result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;padding:20px 0}
+#calc-result,#acq-result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin-top:18px;padding:18px 0 4px;border-top:1px solid var(--line)}
 :is(#calc-result,#acq-result) p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.5}
-:is(#calc-result,#acq-result) strong{display:block;margin-bottom:2px;color:var(--ink);font-size:1.35rem;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
-.calculator .error{grid-column:1/-1;padding:10px 14px;border:1px solid var(--status-open-border);border-radius:4px;
+:is(#calc-result,#acq-result) strong{display:block;margin-bottom:2px;color:var(--ink);font-size:1.4rem;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.calculator .error{grid-column:1/-1;padding:10px 14px;border:1px solid var(--status-open-border);border-radius:var(--radius-sm);
   background:var(--status-open-bg);color:var(--status-open-fg);font-weight:600}
 .calculator .small:last-child{margin-bottom:0}
 @media (max-width:679.98px){
@@ -82,32 +92,34 @@
 
 /* ---------- six-domain dashboard ---------- */
 /* Cells share hairlines: the grid gap shows the container's line colour. */
-.status-grid,.horizon{display:grid;gap:1px;margin:20px 0;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--line);overflow:hidden;list-style:none}
+.status-grid,.horizon{display:grid;gap:1px;margin:22px 0;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--line);overflow:hidden;list-style:none;
+  box-shadow:var(--shadow-sm)}
 .status-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .status-detail{grid-template-columns:repeat(2,minmax(0,1fr))}
-.status-card{min-width:0;padding:16px 18px;background:var(--surface)}
+.status-card{min-width:0;padding:18px 20px;background:var(--surface)}
 .status-heading{display:flex;align-items:baseline;gap:10px}
 .status-heading h3{margin:0;font-size:1rem;line-height:1.45}
-.status-number{flex:none;color:var(--muted);font-size:.8rem;font-weight:700}
-.status-card .status-badge{display:inline-block;margin:10px 0;padding:2px 8px;border:1px solid var(--status-progress-border);border-radius:4px;
-  background:var(--status-progress-bg);color:var(--status-progress-fg);font-size:.78rem;font-weight:600;line-height:1.5}
-.status-card :is(.status-current,.status-next){margin:0;font-size:.88rem;line-height:1.65}
+.status-number{flex:none;color:var(--accent);font:700 .76rem/1.5 var(--mono);letter-spacing:.06em}
+.status-card .status-badge{display:inline-block;margin:10px 0;padding:1px 9px;border:1px solid var(--status-progress-border);border-radius:999px;
+  background:var(--status-progress-bg);color:var(--status-progress-fg);font:600 .74rem/1.65 var(--sans)}
+.status-card :is(.status-current,.status-next){margin:0;font-size:.88rem;line-height:1.66}
 .status-card .status-next{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .status-card details{margin-top:8px}
 .remaining-tasks{margin:0 0 8px;padding-left:0;list-style:none}
-.remaining-tasks li{margin:0;padding:8px 0;border-top:1px solid var(--line);font-size:.88rem;line-height:1.65;scroll-margin-top:12px}
+.remaining-tasks li{margin:0;padding:8px 0;border-top:1px solid var(--line);font-size:.88rem;line-height:1.66;scroll-margin-top:12px}
 .remaining-tasks li:target{background:var(--accent-subtle);box-shadow:-8px 0 0 var(--accent-subtle),8px 0 0 var(--accent-subtle)}
-.task-id{margin-right:6px;color:var(--accent);font-size:.8rem;font-weight:700}
-.dashboard-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;margin:20px 0}
-.dashboard-totals p{margin:0;padding:10px 0 0;border-top:1px solid var(--line-strong);color:var(--muted);font-size:.86rem;line-height:1.5}
-.dashboard-totals strong{display:block;color:var(--ink);font-size:1.9rem;font-weight:700;line-height:1.2}
+.task-id{margin-right:6px;color:var(--accent);font:700 .78rem/1.5 var(--mono)}
+.dashboard-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;margin:22px 0}
+.dashboard-totals p{margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--muted);font-size:.86rem;line-height:1.5;box-shadow:var(--shadow-sm)}
+.dashboard-totals strong{display:block;width:fit-content;color:var(--ink);font-size:2.2rem;font-weight:750;line-height:1.15;letter-spacing:-.03em;
+  background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
 /* ---------- 2050 horizon ---------- */
 .horizon{grid-template-columns:repeat(5,minmax(0,1fr))}
-.horizon>li{min-width:0;margin:0;padding:14px 16px;background:var(--surface)}
-.horizon .horizon-year{display:block;color:var(--accent);font-size:.84rem;font-weight:700;line-height:1.5}
+.horizon>li{min-width:0;margin:0;padding:16px 18px;background:var(--surface)}
+.horizon .horizon-year{display:block;color:var(--accent);font:700 .82rem/1.5 var(--mono);letter-spacing:.04em}
 .horizon h3{margin:6px 0;font-size:.98rem;line-height:1.45}
-.horizon p{margin:6px 0;font-size:.86rem;line-height:1.6}
+.horizon p{margin:6px 0;font-size:.86rem;line-height:1.62}
 .horizon-detail:has(details[open]){grid-template-columns:minmax(0,1fr)}
 .horizon-detail:has(details[open]) details p{max-width:var(--measure);font-size:.9rem}
 
@@ -121,7 +133,7 @@
 }
 @media (max-width:599.98px){
   .status-grid{grid-template-columns:minmax(0,1fr)}
-  .status-card{padding:14px}
+  .status-card{padding:14px 16px}
   .dashboard-totals{gap:12px}
   .dashboard-totals strong{font-size:1.6rem}
 }
@@ -132,6 +144,7 @@
   body{background:#fff;color:#111}
   section{break-inside:auto}
   .research-figure,.status-card,.horizon>li,.glossary-entry,.library-record,ol.refs li{break-inside:avoid}
+  .status-grid,.horizon,.calculator{box-shadow:none}
   .table-wrap,.tbl{overflow:visible}
   table{min-width:0}
   details:not([open])::details-content{display:block!important;content-visibility:visible!important;block-size:auto!important}

@@ -33,7 +33,7 @@ SITE_TITLE = EDITION['SITE_TITLE']
 # not only with the edition date. Modules imported by the participation page are included.
 def asset_version():
     digest = hashlib.sha256()
-    paths = [*ROOT.glob('assets/*.js'), *ROOT.glob('assets/*.css'), ROOT / 'assets/og-image.png',
+    paths = [*ROOT.glob('assets/*.js'), *ROOT.glob('assets/*.css'), ROOT / 'assets/og-image.png', ROOT / 'assets/hero-field.svg',
              *ROOT.glob('participation/*.mjs'), *ROOT.glob('participation/*.json')]
     for path in sorted(paths):
         digest.update(path.relative_to(ROOT).as_posix().encode('utf-8') + b'\0' + path.read_bytes() + b'\0')
@@ -117,8 +117,13 @@ DIAGRAMS = {
                 '評価する記憶の答えを、モデルの学習へ持ち込まない設計にします', 'Keep the answers to memory tests out of model fitting'),
 }
 
-THEME_META = ('<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">'
-              '<meta name="theme-color" content="#0f1319" media="(prefers-color-scheme: dark)">')
+THEME_META = ('<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0a1122" media="(prefers-color-scheme: light)">'
+              '<meta name="theme-color" content="#050608" media="(prefers-color-scheme: dark)">')
+# The site mark: four nodes and their connections, drawn in the header and footer (favicon.svg uses the same figure).
+BRAND_MARK = ('<svg class="brand-mark" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true" focusable="false">'
+              '<path d="M13 5.5 6 19h14L13 5.5v8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" opacity=".8"/>'
+              '<g fill="currentColor"><circle cx="13" cy="5.5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="20" cy="19" r="2.6"/>'
+              '<circle cx="13" cy="14" r="1.9"/></g></svg>')
 # Runs before the stylesheets so a stored theme applies without a flash of the other palette.
 THEME_INIT = ("<script>(function(){try{var t=localStorage.getItem('mu-theme');"
               "if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>")
@@ -400,7 +405,7 @@ def chapter_stepper(key, lang):
         return ''
     links = ''.join(
         f'<a href="{page_url(k, lang)}"' + (' aria-current="step"' if k == key else '')
-        + f'>{i + 1}. {H(CHAPTER_STEP_JA[i] if lang == "ja" else en)}</a>'
+        + f'><span class="step-num">{i + 1}.</span> <span class="step-label">{H(CHAPTER_STEP_JA[i] if lang == "ja" else en)}</span></a>'
         for i, (k, _cja, _cen, _ja, en) in enumerate(CHAPTER_FLOW))
     label = 'ガイドの読書ステップ' if lang == 'ja' else 'Guide reading steps'
     return f'<nav class="chapter-stepper" aria-label="{label}" data-no-terms="true">{links}</nav>'
@@ -464,7 +469,11 @@ def build_page(key,p,lang):
     primary_nav = header_nav(key, lang, is_project)
     has_sidebar_toc = key != 'index' and not p.get('project_index')
     refs_item = f'<li><a href="#references">{"参考文献" if lang == "ja" else "References"}</a></li>' if used else ''
-    toc='<nav class="toc" aria-label="'+('目次' if lang=='ja' else 'On this page')+'"><span class="tag">'+('このページの内容' if lang=='ja' else 'On this page')+'</span><ol>'+''.join(f'<li><a href="#{s["id"]}">{H(s["title"][lang])}</a></li>' for s in p['sections'])+refs_item+'</ol></nav>'
+    # The contents stay open in the HTML. Their label is the summary: the rail's heading on wide screens,
+    # and the row that folds them away on narrow ones (site.js).
+    toc_label = 'このページの内容' if lang == 'ja' else 'On this page'
+    toc=(f'<details class="toc-details" open><summary class="toc-summary" data-no-terms="true">{toc_label}</summary>'
+         '<nav class="toc" aria-label="'+('目次' if lang=='ja' else 'On this page')+'"><ol>'+''.join(f'<li><a href="#{s["id"]}">{H(s["title"][lang])}</a></li>' for s in p['sections'])+refs_item+'</ol></nav></details>')
     if not has_sidebar_toc:
         toc = ''
     schema={'@context':'https://schema.org','@type':'WebSite' if key=='index' else 'Article','name':SITE_TITLE if key=='index' else title,'headline':title,'description':desc,'url':BASE+path,'inLanguage':lang,'dateModified':DATE,'author':{'@type':'Person','name':'yasufumi-nakata','url':'https://github.com/yasufumi-nakata'},'isPartOf':{'@type':'WebSite','name':SITE_TITLE,'url':BASE+'/'},'citation':[REFS[k]['url'] for k in used if REFS[k].get('url')]}
@@ -489,15 +498,19 @@ def build_page(key,p,lang):
     footer='yasufumi-nakataによる個人サイトです。Carboncopies Foundationの公開資料を引用し、実証研究・理論・公開計画を区別して紹介しています。同財団の公式サイトではありません。' if lang=='ja' else 'A personal site by yasufumi-nakata, citing public materials from the Carboncopies Foundation. Experiments, theory and published plans are distinguished. This is not an official Foundation website.'
     footer_links=f'<a href="{prefix}resources.html#repository">'+('作成者・ソース' if lang=='ja' else 'Author &amp; source')+f'</a> · <a href="{prefix}resources.html#citation-rights">'+('引用・利用条件' if lang=='ja' else 'Citation &amp; reuse')+'</a> · <a href="/CITATION.cff">CITATION.cff</a>'
     theme_label = '配色テーマを切り替え' if lang == 'ja' else 'Toggle color theme'
-    hero_open = f'''{breadcrumb}<section class="ch-hero"><span class="badge">{badge}</span><h1>{H(title)}</h1>{project_heading}<p class="lead">{lead}</p><div class="ch-meta"><span>{'更新日' if lang=='ja' else 'Updated'}: {H(EDITION['DATE_JA' if lang=='ja' else 'DATE_EN'])}</span><span>{meta_description}</span></div>'''
+    hero_open = f'''<section class="ch-hero">{breadcrumb}<span class="badge">{badge}</span><h1>{H(title)}</h1>{project_heading}<p class="lead">{lead}</p><div class="ch-meta"><span>{'更新日' if lang=='ja' else 'Updated'}: {H(EDITION['DATE_JA' if lang=='ja' else 'DATE_EN'])}</span><span>{meta_description}</span></div>'''
     stepper = chapter_stepper(key, lang)
+    # The dark title band holds the title, the lead and (on the home page) the current position;
+    # actions and filters follow it on the reading surface.
+    hero_extra = p.get('hero', {}).get(lang, '')
+    intro_block = f'<div class="page-intro">{intro}</div>' if intro else ''
     if has_sidebar_toc:
         pager = chapter_pager(key, lang)
         glossary_at = next((i for i, sec in enumerate(p['sections']) if sec['id'] == 'glossary'), len(sections))
         chapter_body = ''.join(sections[:glossary_at]) + pager + ''.join(sections[glossary_at:])
-        main = f'<main id="main">{hero_open}{intro}{stepper}</section><div class="monograph-layout"><aside class="monograph-toc">{toc}</aside><div class="monograph-content">{page_takeaways(takeaways, key, lang)}{chapter_body}{refs}</div></div></main>'
+        main = f'<main id="main">{hero_open}{hero_extra}{stepper}</section>{intro_block}<div class="monograph-layout"><aside class="monograph-toc">{toc}</aside><div class="monograph-content">{page_takeaways(takeaways, key, lang)}{chapter_body}{refs}</div></div></main>'
     else:
-        main = f'<main id="main">{hero_open}{toc}{intro}{stepper}</section><div class="hub-content">{page_takeaways(takeaways, key, lang)}{"".join(sections)}{refs}</div></main>'
+        main = f'<main id="main">{hero_open}{hero_extra}{toc}{stepper}</section>{intro_block}<div class="hub-content">{page_takeaways(takeaways, key, lang)}{"".join(sections)}{refs}</div></main>'
     out=f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{H(title)} | Mind Uploading</title><meta name="description" content="{H(desc,quote=True)}">
@@ -505,9 +518,9 @@ def build_page(key,p,lang):
 <meta property="og:title" content="{H(title,quote=True)}"><meta property="og:description" content="{H(desc,quote=True)}"><meta property="og:type" content="{'website' if key=='index' else 'article'}"><meta property="og:url" content="{BASE+path}"><meta property="og:locale" content="{'ja_JP' if lang=='ja' else 'en_US'}"><meta property="og:image" content="{BASE}/assets/og-image.png?v={ASSET_VERSION}"><meta property="og:image:alt" content="{H(SITE_TITLE,quote=True)}"><meta name="twitter:card" content="summary_large_image">{THEME_META}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">{THEME_INIT}<link rel="stylesheet" href="/assets/site.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/assets/research.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/assets/routes.css?v={ASSET_VERSION}">{project_assets}<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script><script src="/assets/site.js?v={ASSET_VERSION}" defer></script><script src="/assets/research.js?v={ASSET_VERSION}" defer></script></head>
 <body id="top" data-page="{key}"{' class="project-page"' if is_project else ''}><a class="skip-link" href="#main">{'本文へ移動' if lang=='ja' else 'Skip to content'}</a><div id="progress"></div>
-<header class="site-header"><div class="nav-inner"><a class="brand" href="{prefix}"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">Mind Uploading</span></a><nav class="primary-nav" id="primary-nav" aria-label="{'主要ページ' if lang=='ja' else 'Main pages'}">{primary_nav}</nav><div class="header-tools"><div class="lang-switch" role="group" aria-label="Language / 言語"><a href="{enpath}" hreflang="en" {'aria-current="true"' if lang=='en' else ''}>EN</a><a href="{japath}" hreflang="ja" lang="ja" {'aria-current="true"' if lang=='ja' else ''}>日本語</a></div><button type="button" class="theme-toggle" id="theme-toggle" aria-label="{theme_label}" title="{theme_label}"><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><button type="button" class="nav-toggle" aria-controls="primary-nav" aria-label="{'メニュー' if lang=='ja' else 'Menu'}" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button></div></div></header>
+<header class="site-header"><div class="nav-inner"><a class="brand" href="{prefix}">{BRAND_MARK}<span class="brand-text">Mind Uploading</span></a><nav class="primary-nav" id="primary-nav" aria-label="{'主要ページ' if lang=='ja' else 'Main pages'}">{primary_nav}</nav><div class="header-tools"><div class="lang-switch" role="group" aria-label="Language / 言語"><a href="{enpath}" hreflang="en" {'aria-current="true"' if lang=='en' else ''}>EN</a><a href="{japath}" hreflang="ja" lang="ja" {'aria-current="true"' if lang=='ja' else ''}>日本語</a></div><button type="button" class="theme-toggle" id="theme-toggle" aria-label="{theme_label}" title="{theme_label}"><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><button type="button" class="nav-toggle" aria-controls="primary-nav" aria-label="{'メニュー' if lang=='ja' else 'Menu'}" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button></div></div></header>
 {main}
-<footer class="site-footer"><div class="footer-inner"><a class="brand" href="{prefix}">Mind Uploading</a><p>{footer}</p><nav class="footer-nav">{nav}</nav><p class="small">{footer_links}</p><p class="small">{'図版の出典・利用条件は各図の下に記載しています。' if lang=='ja' else 'Figure sources and reuse terms appear in each caption.'} · <a href="#top">{'ページ上部へ' if lang=='ja' else 'Back to top'}</a></p></div></footer></body></html>'''
+<footer class="site-footer"><div class="footer-inner"><a class="brand" href="{prefix}">{BRAND_MARK}<span class="brand-text">Mind Uploading</span></a><p>{footer}</p><nav class="footer-nav">{nav}</nav><p class="small">{footer_links}</p><p class="small">{'図版の出典・利用条件は各図の下に記載しています。' if lang=='ja' else 'Figure sources and reuse terms appear in each caption.'} · <a href="#top">{'ページ上部へ' if lang=='ja' else 'Back to top'}</a></p></div></footer></body></html>'''
     dest=ROOT/page_file(key,lang)
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(out)
