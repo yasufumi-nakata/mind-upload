@@ -59,7 +59,7 @@
     // An explicit choice overrides the media-conditioned browser chrome colours.
     if (root.dataset.theme) {
       document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-        meta.content = dark ? '#070c18' : '#0a1122';
+        meta.content = dark ? '#050608' : '#0a1122';
       });
     }
     if (!themeToggle) return;

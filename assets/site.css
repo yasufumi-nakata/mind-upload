@@ -27,6 +27,7 @@
   /* title card, header and footer: dark in both themes */
   --hero-bg:#060a14; --hero-bg-2:#0b1328; --hero-ink:#f5f8fc; --hero-body:#c3cde0; --hero-muted:#93a0b6;
   --hero-line:rgba(255,255,255,.1); --hero-glass:rgba(255,255,255,.045); --hero-accent:#5eead4; --hero-cta-fg:#03201c;
+  --glass:rgba(7,11,22,.9); --glass-blur:rgba(7,11,22,.8); --drawer-bg:#070b16;
   /* shape */
   --radius:20px; --radius-lg:26px; --radius-sm:12px; --radius-xl:32px; --inset:10px;
   --shadow-sm:0 1px 2px rgba(10,15,28,.05);
@@ -44,45 +45,49 @@
 :root:lang(en){--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Noto Sans CJK JP",sans-serif}
 /* 42 full-width characters per line; the width of "0" varies too much between Japanese faces to size by ch. */
 :root:lang(ja){--lh:1.86;--measure:42em;--prose-size:1rem}
-/* Dark tokens apply on screen only, so print always uses the paper palette. */
+/* Dark tokens apply on screen only, so print always uses the paper palette.
+   The dark palette is a near-black, almost neutral night: surfaces rise by lightness rather than shadow,
+   lines are hairlines, and colour is kept for the accent and the decorative light. */
 @media screen{
   :root[data-theme="dark"]{
-    color-scheme:dark;
-    --bg:#05080f; --bg-subtle:#0a0f1a; --surface:#0c1220; --surface-2:#121a2b;
-    --ink:#f1f5fb; --ink-body:#c9d3e2; --muted:#8f9bb1;
-    --line:#1a2335; --line-strong:#283349; --control-border:#7c8aa0;
-    --accent:#5eead4; --accent-hover:#99f6e4; --accent-subtle:#0b2427; --accent-line:#1d544f;
+    color-scheme:dark;scrollbar-color:#353a45 #050608;
+    --bg:#050608; --bg-subtle:#08090c; --surface:#0c0d11; --surface-2:#13151a;
+    --ink:#eef0f4; --ink-body:#c1c7d0; --muted:#878f9c;
+    --line:#1c1f26; --line-strong:#2b2f38; --control-border:#6e7685;
+    --accent:#5eead4; --accent-hover:#99f6e4; --accent-subtle:#0a1d1b; --accent-line:#1a4640;
     --cta-bg:#5eead4; --cta-fill:var(--grad); --cta-fg:#03201c; --cta-hover:#99f6e4;
-    --status-met-fg:#7ee2b0; --status-met-bg:#10261d; --status-met-border:#245a41;
-    --status-progress-fg:#f2c879; --status-progress-bg:#2a2111; --status-progress-border:#6b5220;
-    --status-open-fg:#ffb0b0; --status-open-bg:#2c1616; --status-open-border:#703030;
-    --warn-rule:#e0ab4a; --warn-bg:#241c0f; --warn-line:#5c4720;
-    --edge-hi:linear-gradient(140deg,rgba(94,234,212,.55),rgba(40,51,73,.9) 36%,rgba(40,51,73,.9) 64%,rgba(129,140,248,.5));
-    --spot:rgba(94,234,212,.08); --grad-ink:var(--grad);
-    --hero-bg:#03060d; --hero-bg-2:#081022;
-    --shadow-sm:0 1px 2px rgba(0,0,0,.5);
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -22px rgba(0,0,0,.8);
-    --shadow-lift:0 2px 4px rgba(0,0,0,.4),0 28px 56px -24px rgba(0,0,0,.9);
+    --status-met-fg:#7ee2b0; --status-met-bg:#0c1e16; --status-met-border:#21513b;
+    --status-progress-fg:#f2c879; --status-progress-bg:#211a0c; --status-progress-border:#5f491d;
+    --status-open-fg:#ffb0b0; --status-open-bg:#241212; --status-open-border:#652b2b;
+    --warn-rule:#e0ab4a; --warn-bg:#1d170b; --warn-line:#544119;
+    --edge-hi:linear-gradient(140deg,rgba(94,234,212,.5),rgba(46,50,60,.95) 34%,rgba(46,50,60,.95) 66%,rgba(129,140,248,.45));
+    --spot:rgba(94,234,212,.07); --grad-ink:var(--grad);
+    --hero-bg:#020306; --hero-bg-2:#070b15;
+    --glass:rgba(10,11,14,.94); --glass-blur:rgba(10,11,14,.74); --drawer-bg:#0b0c10;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.6);
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 18px 40px -22px rgba(0,0,0,.9);
+    --shadow-lift:0 2px 4px rgba(0,0,0,.5),0 28px 56px -24px rgba(0,0,0,.95);
   }
 }
 @media screen and (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#05080f; --bg-subtle:#0a0f1a; --surface:#0c1220; --surface-2:#121a2b;
-    --ink:#f1f5fb; --ink-body:#c9d3e2; --muted:#8f9bb1;
-    --line:#1a2335; --line-strong:#283349; --control-border:#7c8aa0;
-    --accent:#5eead4; --accent-hover:#99f6e4; --accent-subtle:#0b2427; --accent-line:#1d544f;
+    color-scheme:dark;scrollbar-color:#353a45 #050608;
+    --bg:#050608; --bg-subtle:#08090c; --surface:#0c0d11; --surface-2:#13151a;
+    --ink:#eef0f4; --ink-body:#c1c7d0; --muted:#878f9c;
+    --line:#1c1f26; --line-strong:#2b2f38; --control-border:#6e7685;
+    --accent:#5eead4; --accent-hover:#99f6e4; --accent-subtle:#0a1d1b; --accent-line:#1a4640;
     --cta-bg:#5eead4; --cta-fill:var(--grad); --cta-fg:#03201c; --cta-hover:#99f6e4;
-    --status-met-fg:#7ee2b0; --status-met-bg:#10261d; --status-met-border:#245a41;
-    --status-progress-fg:#f2c879; --status-progress-bg:#2a2111; --status-progress-border:#6b5220;
-    --status-open-fg:#ffb0b0; --status-open-bg:#2c1616; --status-open-border:#703030;
-    --warn-rule:#e0ab4a; --warn-bg:#241c0f; --warn-line:#5c4720;
-    --edge-hi:linear-gradient(140deg,rgba(94,234,212,.55),rgba(40,51,73,.9) 36%,rgba(40,51,73,.9) 64%,rgba(129,140,248,.5));
-    --spot:rgba(94,234,212,.08); --grad-ink:var(--grad);
-    --hero-bg:#03060d; --hero-bg-2:#081022;
-    --shadow-sm:0 1px 2px rgba(0,0,0,.5);
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -22px rgba(0,0,0,.8);
-    --shadow-lift:0 2px 4px rgba(0,0,0,.4),0 28px 56px -24px rgba(0,0,0,.9);
+    --status-met-fg:#7ee2b0; --status-met-bg:#0c1e16; --status-met-border:#21513b;
+    --status-progress-fg:#f2c879; --status-progress-bg:#211a0c; --status-progress-border:#5f491d;
+    --status-open-fg:#ffb0b0; --status-open-bg:#241212; --status-open-border:#652b2b;
+    --warn-rule:#e0ab4a; --warn-bg:#1d170b; --warn-line:#544119;
+    --edge-hi:linear-gradient(140deg,rgba(94,234,212,.5),rgba(46,50,60,.95) 34%,rgba(46,50,60,.95) 66%,rgba(129,140,248,.45));
+    --spot:rgba(94,234,212,.07); --grad-ink:var(--grad);
+    --hero-bg:#020306; --hero-bg-2:#070b15;
+    --glass:rgba(10,11,14,.94); --glass-blur:rgba(10,11,14,.74); --drawer-bg:#0b0c10;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.6);
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 18px 40px -22px rgba(0,0,0,.9);
+    --shadow-lift:0 2px 4px rgba(0,0,0,.5),0 28px 56px -24px rgba(0,0,0,.95);
   }
 }
 
@@ -115,10 +120,10 @@ img,svg{max-width:100%}
 .site-header{position:sticky;top:var(--nav-top);z-index:50;height:var(--nav-h);
   width:min(calc(100% - 2 * var(--gutter)),calc(var(--max) + 8px));
   margin:calc(var(--inset) + var(--nav-top)) auto calc(-1 * (var(--inset) + var(--nav-top) + var(--nav-h)));
-  border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(7,11,22,.9);color:var(--hero-ink);
+  border:1px solid rgba(255,255,255,.12);border-radius:999px;background:var(--glass);color:var(--hero-ink);
   box-shadow:0 14px 36px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07)}
 @supports (backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px)){
-  .site-header{background:rgba(7,11,22,.8);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px)}
+  .site-header{background:var(--glass-blur);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px)}
 }
 .nav-inner{display:flex;align-items:center;gap:6px;height:100%;padding:0 8px 0 14px}
 .footer-inner{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
@@ -172,7 +177,7 @@ img,svg{max-width:100%}
   .header-tools,.nav-inner>.lang-switch{margin-left:auto}
   .primary-nav{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;margin:0;
     max-height:calc(100vh - var(--header-h) - 24px);max-height:calc(100dvh - var(--header-h) - 24px);overflow-y:auto;
-    padding:18px 18px 22px;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:#070b16;box-shadow:var(--panel-shadow);
+    padding:18px 18px 22px;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:var(--drawer-bg);box-shadow:var(--panel-shadow);
     grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px 24px}
   .primary-nav.open{display:grid}
   .nav-group{flex-direction:column;align-items:stretch;gap:2px;min-width:0}
@@ -192,7 +197,7 @@ img,svg{max-width:100%}
 .nav-collapsed .header-tools{margin-left:auto}
 .nav-collapsed .primary-nav{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;margin:0;
   max-height:calc(100vh - var(--header-h) - 24px);max-height:calc(100dvh - var(--header-h) - 24px);overflow-y:auto;
-  padding:18px 18px 22px;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:#070b16;box-shadow:var(--panel-shadow);
+  padding:18px 18px 22px;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:var(--drawer-bg);box-shadow:var(--panel-shadow);
   grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px 24px}
 .nav-collapsed .primary-nav.open{display:grid}
 .nav-collapsed .nav-group{flex-direction:column;align-items:stretch;gap:2px;min-width:0}
@@ -610,6 +615,15 @@ body[data-page="index"] .research-figure img{max-height:460px}
 .footer-nav a:hover{background:rgba(255,255,255,.07)}
 .footer-nav a[aria-current="page"]{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
 .site-footer .small{color:var(--hero-muted)}
+
+/* ---------- night details: what the dark palette alone cannot carry ---------- */
+/* Selections glow in the accent instead of a pale wash. */
+@media screen{
+  :root[data-theme="dark"] ::selection{background:rgba(94,234,212,.32);color:#ffffff}
+}
+@media screen and (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) ::selection{background:rgba(94,234,212,.32);color:#ffffff}
+}
 
 @media (max-width:599.98px){
   section{padding:48px 0 8px}

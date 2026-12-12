@@ -118,7 +118,7 @@ DIAGRAMS = {
 }
 
 THEME_META = ('<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0a1122" media="(prefers-color-scheme: light)">'
-              '<meta name="theme-color" content="#070c18" media="(prefers-color-scheme: dark)">')
+              '<meta name="theme-color" content="#050608" media="(prefers-color-scheme: dark)">')
 # The site mark: four nodes and their connections, drawn in the header and footer (favicon.svg uses the same figure).
 BRAND_MARK = ('<svg class="brand-mark" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true" focusable="false">'
               '<path d="M13 5.5 6 19h14L13 5.5v8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" opacity=".8"/>'

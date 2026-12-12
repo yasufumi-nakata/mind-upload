@@ -20,6 +20,13 @@
 .project-page .project-filters button:hover{background:var(--surface-2);color:var(--ink)}
 .project-page .project-filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:0 8px 18px -10px rgba(10,15,28,.6)}
 .project-page .project-filters button[aria-pressed="true"] span{color:inherit;opacity:.75}
+/* At night the chosen filter is a lifted segment with an accent rim rather than a bright pill. */
+@media screen{
+  :root[data-theme="dark"] .project-page .project-filters button[aria-pressed="true"]{background:#262a33;color:#ffffff;box-shadow:inset 0 0 0 1px rgba(94,234,212,.4),0 8px 18px -10px rgba(0,0,0,.8)}
+}
+@media screen and (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .project-page .project-filters button[aria-pressed="true"]{background:#262a33;color:#ffffff;box-shadow:inset 0 0 0 1px rgba(94,234,212,.4),0 8px 18px -10px rgba(0,0,0,.8)}
+}
 .project-page #project-count{margin:0 10px 0 8px;color:var(--muted);font-size:.82rem;line-height:1.5}
 .project-page .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 .project-page #practice .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}

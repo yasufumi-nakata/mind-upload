@@ -8,15 +8,23 @@
 .research-figure img:not([src$=".svg"]){padding:12px;border:1px solid var(--line);background:#ffffff}
 .research-figure figcaption{max-width:78ch;margin-top:12px;color:var(--muted);font-size:.86rem;line-height:1.65}
 .research-figure figcaption strong{color:var(--ink)}
-/* In dark mode every plate sits on one soft mat, so white journal figures do not glare. */
+/* At night the site's own schematics are redrawn light-on-dark: inverted, with hue turned back so teal stays teal,
+   then screened onto the figure surface so their paper becomes the surface itself.
+   Journal plates keep their true colours on a dark mount, dimmed until they are pointed at or focused. */
 @media screen{
-  :root[data-theme="dark"] .research-figure img{padding:12px;border-color:transparent;background:#e9edf3}
-  :root[data-theme="dark"] .research-figure img:is([src$="png"],[src$="webp"],[src$="jpg"]){filter:brightness(.93)}
+  :root[data-theme="dark"] .research-figure>a{background:var(--surface)}
+  :root[data-theme="dark"] .research-figure img[src$=".svg"]{box-shadow:none;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+  :root[data-theme="dark"] .research-figure img:not([src$=".svg"]){border-color:var(--line);background:var(--surface);filter:brightness(.8) contrast(1.05);transition:filter .3s}
+  :root[data-theme="dark"] .research-figure>a:is(:hover,:focus-visible) img:not([src$=".svg"]){filter:none}
 }
 @media screen and (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .research-figure img{padding:12px;border-color:transparent;background:#e9edf3}
-  :root:not([data-theme="light"]) .research-figure img:is([src$="png"],[src$="webp"],[src$="jpg"]){filter:brightness(.93)}
+  :root:not([data-theme="light"]) .research-figure>a{background:var(--surface)}
+  :root:not([data-theme="light"]) .research-figure img[src$=".svg"]{box-shadow:none;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+  :root:not([data-theme="light"]) .research-figure img:not([src$=".svg"]){border-color:var(--line);background:var(--surface);filter:brightness(.8) contrast(1.05);transition:filter .3s}
+  :root:not([data-theme="light"]) .research-figure>a:is(:hover,:focus-visible) img:not([src$=".svg"]){filter:none}
 }
+/* Forced colours replace the surface behind the plate, so the schematic is shown as drawn. */
+@media (forced-colors:active){.research-figure img{filter:none!important;mix-blend-mode:normal!important}}
 
 /* ---------- in-page link rows ---------- */
 .overview-nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
