@@ -18,6 +18,7 @@ PROMPTS = {
 
 
 def participation_intro(lang):
+    """Three ways to take part, each with its own next action; the agent instruction stays the primary one."""
     ja = lang == 'ja'
     label = 'この一文をLLMに渡してください' if ja else 'Give this instruction to your AI agent'
     copy = '指示をコピー' if ja else 'Copy instruction'
@@ -27,15 +28,42 @@ def participation_intro(lang):
     browser = 'ブラウザーで提案を送る' if ja else 'Submit a note in the browser'
     effect = '参加の効果' if ja else 'What participation achieves'
     challenges = '分解して解く課題' if ja else 'Open challenges'
-    return (
+    if ja:
+        modes = (
+            ('方法 01 · LLMに任せる（指示は1文）', 'LLMが課題を1巡計算します',
+             '下の1文を手元のLLMに渡すと、公開中の課題を1巡計算し、案件別に検算結果を報告します。'),
+            ('方法 02 · ブラウザーで試す（環境構築は不要）', '課題を解く／提案を送る',
+             'このページで、状態を分けるマスクを手元で確かめられます。検算済みのケースには、暗号化した提案を送れます。'),
+            ('方法 03 · 手元のPythonクライアントと公開台帳', '自分の計算機で実行する',
+             'mindupload.pyzをご自身の端末で実行できます。案件ごとの受付状況は公開台帳から確認できます。'),
+        )
+    else:
+        modes = (
+            ('Option 01 · Delegate to your AI agent (one instruction)', 'Your agent runs one round of tasks',
+             'Give your AI agent the instruction below. It runs one round of the available tasks and reports the verification results for each project.'),
+            ('Option 02 · Try it in the browser (no install)', 'Solve a challenge or submit a note',
+             'Check on this page which states a mask separates. On a verified case, you can submit an encrypted note.'),
+            ('Option 03 · Python client and public register', 'Run it on your own computer',
+             'Run mindupload.pyz on your device. The public register shows availability for each project.'),
+        )
+    prompt = (
         f'<div class="join-prompt"><h2>{label}</h2>'
         f'<p id="agent-instruction" tabindex="-1">{escape(PROMPTS[lang])}</p>'
         f'<div class="join-actions"><button type="button" data-copy-instruction hidden>{copy}</button>'
         f'<a href="/contribute/start.md">{guide}</a></div><span class="join-feedback" role="status" data-copy-feedback></span></div>'
-        f'<nav class="join-shortcuts" aria-label="{status}"><a href="#effect">{effect}</a><a href="#challenges">{challenges}</a>'
-        f'<a href="#browser">{browser}</a>'
-        f'<a href="#client">{local}</a><a href="#work">{status}</a></nav>'
     )
+    actions = (
+        prompt,
+        f'<div class="join-actions"><a class="button button-secondary" href="#challenges">{challenges} ↓</a>'
+        f'<a href="#browser">{browser} ↓</a></div>',
+        f'<div class="join-actions"><a class="button button-secondary" href="#client">{local} ↓</a>'
+        f'<a href="#work">{status} ↓</a><a href="#effect">{effect} ↓</a></div>',
+    )
+    cards = ''.join(
+        f'<article class="join-mode{" join-mode-primary" if i == 0 else ""}"><span class="join-mode-step">{step}</span>'
+        f'<h2>{title}</h2><p>{text}</p>{action}</article>'
+        for i, ((step, title, text), action) in enumerate(zip(modes, actions)))
+    return f'<div class="join-modes" data-no-terms="true">{cards}</div>'
 
 
 def client_instructions(lang):
@@ -135,12 +163,13 @@ def challenge_board(lang):
             '<p>観測を1つ加えて分けた状態の集まりは、それぞれが次の小さな課題になります。'
             '小さな課題がすべて解けると、元の課題も解けたことになります。'
             '検算器が答えを知っている計算とは異なり、提出された解き方そのものが新しい情報です。</p>'
+            '<details class="method-details"><summary>観測値（偶奇）の計算方法と、クライアントで提出する手順</summary>'
             '<p>観測の値は、状態とマスクに共通する1のビットの数の偶奇です。'
             'たとえば状態5（2進数で101）とマスク4（100）の観測値は1です。</p>'
             '<ol class="join-steps"><li><code>python mindupload.pyz challenge list --open</code> で、受付中の課題と、まだ区別できない状態の集まり（クラス）を確かめます。</li>'
             '<li><code>python mindupload.pyz challenge check &lt;課題ID&gt; &lt;クラス&gt; &lt;マスク&gt;</code> で、分けられる組を手元で確かめます。</li>'
             '<li><code>python mindupload.pyz challenge submit &lt;課題ID&gt; &lt;クラス&gt; &lt;マスク&gt;</code> で提出します。'
-            'GitHub Actionsが全状態を列挙して検証し、残った集まりを次の課題として公開します。</li></ol>'
+            'GitHub Actionsが全状態を列挙して検証し、残った集まりを次の課題として公開します。</li></ol></details>'
         )
         status = '最新の進み具合は、公開台帳から読み込みます。'
         link = '課題の公開台帳（JSON）'
@@ -151,12 +180,13 @@ def challenge_board(lang):
             '<p>Each group of states split by a new observation becomes a smaller challenge. '
             'When every smaller challenge is solved, the original challenge is solved too. '
             'Unlike calculations whose answers the verifier already knows, a submitted step is new information.</p>'
+            '<details class="method-details"><summary>How an observation is computed, and how to submit with the client</summary>'
             '<p>An observation reads the parity of the 1 bits shared by the state and the mask. '
             'For example, state 5 (binary 101) and mask 4 (100) give 1.</p>'
             '<ol class="join-steps"><li>Run <code>python mindupload.pyz challenge list --open</code> to see open challenges and groups of states not yet distinguished (classes).</li>'
             '<li>Run <code>python mindupload.pyz challenge check &lt;challenge&gt; &lt;class&gt; &lt;mask&gt;</code> to see which pairs a mask separates.</li>'
             '<li>Submit with <code>python mindupload.pyz challenge submit &lt;challenge&gt; &lt;class&gt; &lt;mask&gt;</code>. '
-            'GitHub Actions enumerates the states to verify it and publishes the remaining groups as the next challenges.</li></ol>'
+            'GitHub Actions enumerates the states to verify it and publishes the remaining groups as the next challenges.</li></ol></details>'
         )
         status = 'The latest progress is read from the public register.'
         link = 'Challenge register (JSON)'

@@ -91,6 +91,14 @@
       "mentions": [
         {
           "lang": "ja",
+          "url": "/ja/#milestones"
+        },
+        {
+          "lang": "en",
+          "url": "/#milestones"
+        },
+        {
+          "lang": "ja",
           "url": "/ja/#routes"
         },
         {
@@ -104,14 +112,6 @@
         {
           "lang": "en",
           "url": "/#domains"
-        },
-        {
-          "lang": "ja",
-          "url": "/ja/#milestones"
-        },
-        {
-          "lang": "en",
-          "url": "/#milestones"
         },
         {
           "lang": "ja",
@@ -290,6 +290,14 @@
       "mentions": [
         {
           "lang": "ja",
+          "url": "/ja/#milestones"
+        },
+        {
+          "lang": "en",
+          "url": "/#milestones"
+        },
+        {
+          "lang": "ja",
           "url": "/ja/#at-a-glance"
         },
         {
@@ -311,14 +319,6 @@
         {
           "lang": "en",
           "url": "/#domains"
-        },
-        {
-          "lang": "ja",
-          "url": "/ja/#milestones"
-        },
-        {
-          "lang": "en",
-          "url": "/#milestones"
         },
         {
           "lang": "ja",
@@ -394,19 +394,19 @@
         },
         {
           "lang": "ja",
-          "url": "/ja/history.html#timeline"
-        },
-        {
-          "lang": "en",
-          "url": "/history.html#timeline"
-        },
-        {
-          "lang": "ja",
           "url": "/ja/history.html#score-ledger"
         },
         {
           "lang": "en",
           "url": "/history.html#score-ledger"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/history.html#timeline"
+        },
+        {
+          "lang": "en",
+          "url": "/history.html#timeline"
         }
       ]
     },
@@ -438,14 +438,6 @@
         },
         {
           "lang": "ja",
-          "url": "/ja/history.html#roadmap2050"
-        },
-        {
-          "lang": "en",
-          "url": "/history.html#roadmap2050"
-        },
-        {
-          "lang": "ja",
           "url": "/ja/history.html#target"
         },
         {
@@ -462,11 +454,11 @@
         },
         {
           "lang": "ja",
-          "url": "/ja/history.html#early"
+          "url": "/ja/history.html#roadmap2050"
         },
         {
           "lang": "en",
-          "url": "/history.html#early"
+          "url": "/history.html#roadmap2050"
         },
         {
           "lang": "ja",
@@ -475,6 +467,14 @@
         {
           "lang": "en",
           "url": "/history.html#timeline"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/history.html#early"
+        },
+        {
+          "lang": "en",
+          "url": "/history.html#early"
         },
         {
           "lang": "ja",
@@ -564,19 +564,19 @@
         },
         {
           "lang": "ja",
-          "url": "/ja/history.html#dashboard"
-        },
-        {
-          "lang": "en",
-          "url": "/history.html#dashboard"
-        },
-        {
-          "lang": "ja",
           "url": "/ja/history.html#hardest-gaps"
         },
         {
           "lang": "en",
           "url": "/history.html#hardest-gaps"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/history.html#dashboard"
+        },
+        {
+          "lang": "en",
+          "url": "/history.html#dashboard"
         }
       ]
     },
@@ -600,19 +600,19 @@
       "mentions": [
         {
           "lang": "ja",
-          "url": "/ja/#domains"
-        },
-        {
-          "lang": "en",
-          "url": "/#domains"
-        },
-        {
-          "lang": "ja",
           "url": "/ja/#starting-point"
         },
         {
           "lang": "en",
           "url": "/#starting-point"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/#domains"
+        },
+        {
+          "lang": "en",
+          "url": "/#domains"
         },
         {
           "lang": "ja",
@@ -664,22 +664,6 @@
         },
         {
           "lang": "ja",
-          "url": "/ja/history.html#dashboard"
-        },
-        {
-          "lang": "en",
-          "url": "/history.html#dashboard"
-        },
-        {
-          "lang": "ja",
-          "url": "/ja/history.html#roadmap2050"
-        },
-        {
-          "lang": "en",
-          "url": "/history.html#roadmap2050"
-        },
-        {
-          "lang": "ja",
           "url": "/ja/history.html#target"
         },
         {
@@ -693,6 +677,22 @@
         {
           "lang": "en",
           "url": "/history.html#hardest-gaps"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/history.html#dashboard"
+        },
+        {
+          "lang": "en",
+          "url": "/history.html#dashboard"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/history.html#roadmap2050"
+        },
+        {
+          "lang": "en",
+          "url": "/history.html#roadmap2050"
         },
         {
           "lang": "ja",
@@ -781,6 +781,14 @@
         },
         {
           "lang": "ja",
+          "url": "/ja/history.html#hardest-gaps"
+        },
+        {
+          "lang": "en",
+          "url": "/history.html#hardest-gaps"
+        },
+        {
+          "lang": "ja",
           "url": "/ja/history.html#roadmap2050"
         },
         {
@@ -794,14 +802,6 @@
         {
           "lang": "en",
           "url": "/history.html#quantitative-conditions"
-        },
-        {
-          "lang": "ja",
-          "url": "/ja/history.html#hardest-gaps"
-        },
-        {
-          "lang": "en",
-          "url": "/history.html#hardest-gaps"
         },
         {
           "lang": "ja",
@@ -923,6 +923,14 @@
       "mentions": [
         {
           "lang": "ja",
+          "url": "/ja/#milestones"
+        },
+        {
+          "lang": "en",
+          "url": "/#milestones"
+        },
+        {
+          "lang": "ja",
           "url": "/ja/#at-a-glance"
         },
         {
@@ -944,14 +952,6 @@
         {
           "lang": "en",
           "url": "/#domains"
-        },
-        {
-          "lang": "ja",
-          "url": "/ja/#milestones"
-        },
-        {
-          "lang": "en",
-          "url": "/#milestones"
         },
         {
           "lang": "ja",
@@ -1347,19 +1347,19 @@
         },
         {
           "lang": "ja",
-          "url": "/ja/history.html#dashboard"
-        },
-        {
-          "lang": "en",
-          "url": "/history.html#dashboard"
-        },
-        {
-          "lang": "ja",
           "url": "/ja/history.html#hardest-gaps"
         },
         {
           "lang": "en",
           "url": "/history.html#hardest-gaps"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/history.html#dashboard"
+        },
+        {
+          "lang": "en",
+          "url": "/history.html#dashboard"
         },
         {
           "lang": "ja",
@@ -1476,6 +1476,14 @@
       "mentions": [
         {
           "lang": "ja",
+          "url": "/ja/#milestones"
+        },
+        {
+          "lang": "en",
+          "url": "/#milestones"
+        },
+        {
+          "lang": "ja",
           "url": "/ja/#routes"
         },
         {
@@ -1489,14 +1497,6 @@
         {
           "lang": "en",
           "url": "/#domains"
-        },
-        {
-          "lang": "ja",
-          "url": "/ja/#milestones"
-        },
-        {
-          "lang": "en",
-          "url": "/#milestones"
         },
         {
           "lang": "ja",
@@ -1572,19 +1572,19 @@
         },
         {
           "lang": "ja",
-          "url": "/ja/history.html#timeline"
-        },
-        {
-          "lang": "en",
-          "url": "/history.html#timeline"
-        },
-        {
-          "lang": "ja",
           "url": "/ja/history.html#score-ledger"
         },
         {
           "lang": "en",
           "url": "/history.html#score-ledger"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/history.html#timeline"
+        },
+        {
+          "lang": "en",
+          "url": "/history.html#timeline"
         },
         {
           "lang": "ja",
@@ -1752,19 +1752,19 @@
       "mentions": [
         {
           "lang": "ja",
-          "url": "/ja/#domains"
-        },
-        {
-          "lang": "en",
-          "url": "/#domains"
-        },
-        {
-          "lang": "ja",
           "url": "/ja/#milestones"
         },
         {
           "lang": "en",
           "url": "/#milestones"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/#domains"
+        },
+        {
+          "lang": "en",
+          "url": "/#domains"
         },
         {
           "lang": "ja",
@@ -2028,6 +2028,14 @@
       "mentions": [
         {
           "lang": "ja",
+          "url": "/ja/#milestones"
+        },
+        {
+          "lang": "en",
+          "url": "/#milestones"
+        },
+        {
+          "lang": "ja",
           "url": "/ja/#at-a-glance"
         },
         {
@@ -2049,14 +2057,6 @@
         {
           "lang": "en",
           "url": "/#domains"
-        },
-        {
-          "lang": "ja",
-          "url": "/ja/#milestones"
-        },
-        {
-          "lang": "en",
-          "url": "/#milestones"
         },
         {
           "lang": "ja",
@@ -2108,19 +2108,19 @@
         },
         {
           "lang": "ja",
-          "url": "/ja/history.html#timeline"
-        },
-        {
-          "lang": "en",
-          "url": "/history.html#timeline"
-        },
-        {
-          "lang": "ja",
           "url": "/ja/history.html#score-ledger"
         },
         {
           "lang": "en",
           "url": "/history.html#score-ledger"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/history.html#timeline"
+        },
+        {
+          "lang": "en",
+          "url": "/history.html#timeline"
         }
       ]
     },
@@ -2371,19 +2371,19 @@
       "mentions": [
         {
           "lang": "ja",
-          "url": "/ja/#domains"
-        },
-        {
-          "lang": "en",
-          "url": "/#domains"
-        },
-        {
-          "lang": "ja",
           "url": "/ja/#milestones"
         },
         {
           "lang": "en",
           "url": "/#milestones"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/#domains"
+        },
+        {
+          "lang": "en",
+          "url": "/#domains"
         },
         {
           "lang": "ja",
@@ -2962,19 +2962,19 @@
       "mentions": [
         {
           "lang": "ja",
-          "url": "/ja/#domains"
-        },
-        {
-          "lang": "en",
-          "url": "/#domains"
-        },
-        {
-          "lang": "ja",
           "url": "/ja/#milestones"
         },
         {
           "lang": "en",
           "url": "/#milestones"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/#domains"
+        },
+        {
+          "lang": "en",
+          "url": "/#domains"
         },
         {
           "lang": "ja",
@@ -3042,19 +3042,19 @@
         },
         {
           "lang": "ja",
-          "url": "/ja/history.html#contribute"
-        },
-        {
-          "lang": "en",
-          "url": "/history.html#contribute"
-        },
-        {
-          "lang": "ja",
           "url": "/ja/history.html#score-ledger"
         },
         {
           "lang": "en",
           "url": "/history.html#score-ledger"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/history.html#contribute"
+        },
+        {
+          "lang": "en",
+          "url": "/history.html#contribute"
         },
         {
           "lang": "ja",
@@ -3256,19 +3256,19 @@
       "mentions": [
         {
           "lang": "ja",
-          "url": "/ja/#domains"
-        },
-        {
-          "lang": "en",
-          "url": "/#domains"
-        },
-        {
-          "lang": "ja",
           "url": "/ja/#starting-point"
         },
         {
           "lang": "en",
           "url": "/#starting-point"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/#domains"
+        },
+        {
+          "lang": "en",
+          "url": "/#domains"
         },
         {
           "lang": "ja",

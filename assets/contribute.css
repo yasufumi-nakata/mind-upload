@@ -20,6 +20,21 @@ body[data-page="contribute/index"] code{overflow-wrap:anywhere}
 .join-feedback{display:block;color:var(--ink);font-size:.9rem}
 .join-feedback:not(:empty){margin-top:8px}
 
+/* ---------- three ways to join ---------- */
+.join-modes{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;margin-top:20px}
+.join-mode{display:flex;flex-direction:column;min-width:0;padding:18px 20px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface)}
+.join-mode-primary{border-color:var(--accent);background:var(--bg-subtle);box-shadow:inset 0 2px 0 var(--accent)}
+.join-mode :is(.door-step,.join-mode-step){margin-bottom:6px;color:var(--accent);font-size:.78rem;font-weight:700}
+.join-mode>:is(h2,h3){margin:0 0 8px;font-size:1.08rem;line-height:1.4}
+.join-mode>p{max-width:none;margin:0 0 12px;font-size:.9rem;line-height:1.65}
+.join-mode .join-prompt{max-width:none;margin:8px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.join-mode .join-actions{margin-top:auto}
+.join-modes :is(a,button),.join-actions :is(a,button){min-height:44px}
+.join-modes a{display:inline-flex;align-items:center}
+@media (max-width:959.98px){
+  .join-modes{grid-template-columns:minmax(0,1fr)}
+}
+
 /* ---------- steps ---------- */
 .join-steps{max-width:calc(var(--measure) + 12ch);margin:1.2em 0;padding-inline-start:1.5rem}
 .join-steps li{margin-bottom:.9rem;padding-inline-start:.35rem}
@@ -66,7 +81,8 @@ body[data-page="contribute/index"] code{overflow-wrap:anywhere}
   .join-prompt,.join-task{padding:16px}
 }
 @media print{
-  .join-prompt,.join-task{break-inside:avoid}
+  .join-prompt,.join-task,.join-mode{break-inside:avoid}
+  .join-modes{display:block}
   .join-actions button,.join-status-toolbar button{display:none}
   .join-task-grid{display:block}
   .join-task{margin-bottom:10px}

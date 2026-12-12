@@ -4,7 +4,7 @@
   var root = document.documentElement;
   var ja = root.lang === 'ja';
 
-  // Navigation panel below 1180px.
+  // Navigation panel below 1120px.
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.primary-nav');
   if (toggle && nav) {
@@ -26,7 +26,7 @@
         toggle.focus();
       }
     });
-    var desktop = window.matchMedia('(min-width: 1180px)');
+    var desktop = window.matchMedia('(min-width: 1120px)');
     desktop.addEventListener('change', function (event) {
       if (event.matches) setOpen(false);
     });

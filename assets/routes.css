@@ -30,6 +30,7 @@ h3+.score-item{border-top:1px solid var(--line-strong)}
 .score-item>p.small{margin:0;font-size:.84rem}
 
 /* ---------- research routes ---------- */
+.route-question{margin:-6px 0 12px;color:var(--ink);font-size:.94rem;font-weight:600;line-height:1.55}
 .research-routes{margin:24px 0;overflow-wrap:anywhere}
 .route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .research-routes .route-card{min-width:0;padding:20px 22px;border:1px solid var(--line);border-radius:6px;background:var(--surface);

@@ -115,6 +115,10 @@
   .status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .horizon{grid-template-columns:minmax(0,1fr)}
 }
+/* Beside the contents rail the column is too narrow for five windows until the page reaches 1280px. */
+@media (min-width:1024px) and (max-width:1279.98px){
+  .monograph-content .horizon{grid-template-columns:minmax(0,1fr)}
+}
 @media (max-width:599.98px){
   .status-grid{grid-template-columns:minmax(0,1fr)}
   .status-card{padding:14px}
