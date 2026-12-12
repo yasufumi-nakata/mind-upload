@@ -45,11 +45,30 @@ TERMINOLOGY = runpy.run_path(str(ROOT / 'content/terms.py'))
 TERMS = TERMINOLOGY['TERMS']
 BASE = 'https://mind-upload.com'
 H = html.escape
-NAV = [('science', '科学', 'Science'), ('progress', '到達点', 'Evidence'),
-       ('carboncopies', 'Carboncopies', 'Carboncopies'), ('validation', '検証', 'Validation'),
-       ('future', '戦略と展望', 'Strategy'), ('action', '研究を始める', 'Research'),
-       ('projects/index', 'プロジェクト', 'Projects'),
-       ('history', '歴史・2050', 'History & 2050'), ('resources', '文献', 'Library')]
+# Header navigation: the five-chapter guide, the data/project/library hubs, then one action.
+NAV_GROUPS = [
+    ('guide', '基礎から順に読む', 'Core 5-chapter guide', [
+        ('science', '1. 科学', '1. Science'), ('progress', '2. 到達点', '2. Evidence'),
+        ('validation', '3. 検証', '3. Validation'), ('future', '4. 戦略', '4. Strategy'),
+        ('action', '5. 実験案', '5. Experiments')]),
+    ('hubs', 'データ・案件・文献', 'Data, projects & library', [
+        ('history', '達成率・年表', 'Score & History'), ('projects/index', 'プロジェクト', 'Projects'),
+        ('resources', '文献', 'Library'), ('carboncopies', 'Carboncopies', 'Carboncopies')]),
+    ('action', '研究に参加', 'Participate', [
+        ('contribute/index', '参加する', 'Contribute')]),
+]
+NAV = [item for _, _, _, items in NAV_GROUPS for item in items]
+NAV_CLASS = {'carboncopies': 'nav-drawer-only', 'contribute/index': 'nav-cta'}
+
+# The guided reading order shown as a stepper in each chapter hero and as a pager at its end.
+CHAPTER_FLOW = [
+    ('science', '第1章', 'Ch. 1', '何を測るか（科学的基礎）', 'What to measure'),
+    ('progress', '第2章', 'Ch. 2', 'どこまで実証されたか（到達点）', 'Demonstrated evidence'),
+    ('validation', '第3章', 'Ch. 3', 'どう検証するか（個体対応）', 'How to validate'),
+    ('future', '第4章', 'Ch. 4', '2050年への戦略と試算', 'Strategy & scale'),
+    ('action', '第5章', 'Ch. 5', '最初の比較実験を始める', 'First experiments'),
+]
+CHAPTER_KEYS = [k for k, *_ in CHAPTER_FLOW]
 
 DIAGRAMS = {
  'pipeline': ('測定と再現を結ぶ研究工程', 'The measurement-to-emulation pipeline',
@@ -98,27 +117,15 @@ DIAGRAMS = {
                 '評価する記憶の答えを、モデルの学習へ持ち込まない設計にします', 'Keep the answers to memory tests out of model fitting'),
 }
 
+THEME_META = ('<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">'
+              '<meta name="theme-color" content="#0f1319" media="(prefers-color-scheme: dark)">')
+# Runs before the stylesheets so a stored theme applies without a flash of the other palette.
+THEME_INIT = ("<script>(function(){try{var t=localStorage.getItem('mu-theme');"
+              "if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>")
+
+
 def diagram_svg(key, lang):
-    specialized = render_diagram(key, lang, DIAGRAMS[key])
-    if specialized:
-        (ROOT / f'assets/figures/{key}-{lang}.svg').write_text(specialized)
-        return
-    ja_title, en_title, ja_labels, en_labels, ja_note, en_note = DIAGRAMS[key]
-    title = ja_title if lang == 'ja' else en_title
-    labels = ja_labels if lang == 'ja' else en_labels
-    note = ja_note if lang == 'ja' else en_note
-    n = len(labels)
-    w, gap, left = (1000 - 100 - 20 * (n - 1)) / n, 20, 50
-    parts = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" role="img" aria-labelledby="title desc"><title id="title">{H(title)}</title><desc id="desc">{H(' → '.join(labels)+'. '+note)}</desc><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101d2c"/><stop offset="1" stop-color="#0d1321"/></linearGradient><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#6bdaca"/></marker></defs><rect width="1000" height="350" rx="22" fill="url(#bg)"/><text x="50" y="54" fill="#e9edf7" font-family="system-ui,sans-serif" font-size="23" font-weight="650">{H(title)}</text>''']
-    for i, label in enumerate(labels):
-        x = left + i * (w + gap)
-        parts += [f'<rect x="{x}" y="108" width="{w}" height="118" rx="14" fill="#17243a" stroke="#39546b"/>',
-                  f'<circle cx="{x+27}" cy="136" r="13" fill="#5ed8c6"/><text x="{x+27}" y="141" text-anchor="middle" font-size="14" font-family="system-ui" fill="#0a0d14">{i+1}</text>',
-                  f'<text x="{x+w/2}" y="185" text-anchor="middle" fill="#e9edf7" font-family="system-ui,sans-serif" font-size="{16 if n>4 else 18}">{H(label)}</text>']
-        if i < n - 1:
-            parts.append(f'<path d="M{x+w+2} 166h{gap-5}" stroke="#6bdaca" stroke-width="2" marker-end="url(#arrow)"/>')
-    parts.append(f'<path d="M950 242v22H52v-22" stroke="#7aa2ff" stroke-width="1.5" fill="none" stroke-dasharray="5 5"/><text x="500" y="309" text-anchor="middle" fill="#b6c9de" font-size="17" font-family="system-ui,sans-serif">{H(note)}</text></svg>')
-    (ROOT / f'assets/figures/{key}-{lang}.svg').write_text(''.join(parts))
+    (ROOT / f'assets/figures/{key}-{lang}.svg').write_text(render_diagram(key, lang, DIAGRAMS[key]))
 
 def figure(key, lang):
     if key in DIAGRAMS:
@@ -128,7 +135,7 @@ def figure(key, lang):
         if key == 'carboncopies': credit += ' [[CCRESEARCH]][[CCCHALLENGE]][[CCROADMAP]]'
         elif key in ('fidelity','validation'): credit += ' [[XKB4CG64]]'
         elif key == 'inverse': credit += ' [[274IXB72]]'
-        wh = 'width="1000" height="350"'
+        wh = 'width="1000" height="300"'
     elif key == 'flywire':
         title = 'FlyWireによる成体ハエ脳の接続再構成' if lang == 'ja' else 'FlyWire reconstruction of an adult fly brain'
         src = '/assets/figures/flywire-2024-fig1.webp'
@@ -201,31 +208,37 @@ def library(lang):
     rows=[]
     for r in sorted(candidates,key=lambda r:(str(r.get('year','')),r['title']),reverse=True):
         cat=r.get('category','')
-        status = '本文確認済み・解説に使用' if lang=='ja' else 'Full text reviewed; used in this guide'
         scope = r.get('review_scope',{}).get(lang,'')
         scope_html = f'<p class="small review-scope">{H(scope)}</p>' if scope else ''
         accessed = r.get('accessed', '')
         accessed_html = ('確認日：' if lang == 'ja' else 'Reviewed: ') + (f'<time datetime="{H(accessed, quote=True)}">{H(accessed)}</time>' if accessed else ('未記録' if lang == 'ja' else 'not recorded'))
+        cat_text, pub_text = category_label(cat), publication_type(r, lang)
+        tags = f'<span>{H(cat_text)}</span>' + (f'<span>{H(pub_text)}</span>' if pub_text != cat_text else '')
         search_text = ' '.join([r['title'], *r.get('authors', []), *r.get('author_display', []), *r.get('search_aliases', []), r.get('doi') or '']).lower()
-        rows.append(f'<li class="library-record" data-reference-id="{H(r["id"],quote=True)}" data-category="{H(cat)}" data-search="{H(search_text,quote=True)}"><p class="record-tags"><span>{H(category_label(cat))}</span><span>{publication_type(r,lang)}</span><span>{status}</span></p><p>{citation_record(r,lang,include_accessed=False)}</p><p class="small">{accessed_html}</p>{scope_html}</li>')
+        rows.append(f'<li class="library-record" data-reference-id="{H(r["id"],quote=True)}" data-category="{H(cat)}" data-search="{H(search_text,quote=True)}"><p class="record-tags">{tags}</p><p>{citation_record(r,lang,include_accessed=False)}</p><p class="small">{accessed_html}</p>{scope_html}</li>')
     coverage = '一覧・検索・BibTeX／JSONには、論文・報告・公式／歴史ウェブ資料の同じ全件を収録しています。検索や分野の指定で絞っても、ダウンロードは全件です。' if lang == 'ja' else 'The catalogue, search, BibTeX and JSON cover the same complete set of papers, reports, and official or historical web sources. Downloads retain every record when search or category filters are applied.'
     return f'<p class="small">{coverage}</p><div class="library-controls"><label>{label}<input id="library-search" type="search" placeholder="connectome, Koene, 10.1038…"></label><label>{cat_label}<select id="library-category"><option value="">{all_label}</option>{options}</select></label></div><p id="library-count" role="status" aria-live="polite">{len(candidates)} '+('件' if lang=='ja' else 'records')+f'</p><p><a href="/assets/references.bib" download>BibTeX</a> · <a href="/assets/references.json" download>JSON</a></p><ol class="library-list">'+''.join(rows)+'</ol><p id="library-empty" hidden>'+('該当する文献がありません。検索語か分野を変更してください。' if lang=='ja' else 'No matching records. Change the query or category.')+'</p>'
 
 def calculator(lang):
     fields=[('volume', '撮像体積 V (mm³)', 'Imaged volume V (mm³)',1,0.001,2000000,'any'),
-            ('voxel-x', 'ボクセル幅 dₓ (nm)', 'Voxel width dₓ (nm)',10,1,1000,'any'),
-            ('voxel-y', 'ボクセル幅 dᵧ (nm)', 'Voxel width dᵧ (nm)',10,1,1000,'any'),
-            ('voxel-z', 'ボクセル厚 dᶻ (nm)', 'Voxel depth dᶻ (nm)',10,1,1000,'any'),
+            ('voxel-x', 'ボクセル幅 d<sub>x</sub> (nm)', 'Voxel width d<sub>x</sub> (nm)',10,1,1000,'any'),
+            ('voxel-y', 'ボクセル幅 d<sub>y</sub> (nm)', 'Voxel width d<sub>y</sub> (nm)',10,1,1000,'any'),
+            ('voxel-z', 'ボクセル厚 d<sub>z</sub> (nm)', 'Voxel depth d<sub>z</sub> (nm)',10,1,1000,'any'),
             ('bytes-voxel', 'ボクセル当たり b (byte)', 'Bytes per voxel b',1,1,16,1),
             ('synapses', 'シナプス数 S', 'Synapse count S',50000000,1,1e16,1),
             ('bytes-synapse', 'シナプス当たり状態量 m (byte)', 'State bytes per synapse m',16,1,4096,1),
             ('frequency', '1シナプス当たりの更新頻度 f (Hz)', 'Update frequency per synapse f (Hz)',1000,1,1000000,1)]
-    labels=''.join(f'<label for="calc-{k}">{H(ja if lang=="ja" else en)}<input id="calc-{k}" type="number" value="{value:g}" min="{lo:g}" max="{hi:g}" step="{step}" required></label>' for k,ja,en,value,lo,hi,step in fields)
-    return '<div class="calculator" id="scale-calculator"><div class="calc-fields">'+labels+'</div><div id="calc-result" role="status" aria-live="polite"></div><p class="small"><code>V × 10¹⁸ / (dₓ × dᵧ × dᶻ) × b</code> '+('byte（無圧縮画像）' if lang=='ja' else 'bytes (raw image)')+'<br><code>S × m</code> '+('byte（シナプス状態のみ）' if lang=='ja' else 'bytes (synapse states only)')+'<br><code>S × f</code> '+('回/秒（密な更新。FLOPSではありません）' if lang=='ja' else 'updates/s (dense update count, not FLOPS)')+'</p></div>'
+    labels=''.join(f'<label for="calc-{k}"><span>{ja if lang=="ja" else en}</span><input id="calc-{k}" type="number" value="{value:g}" min="{lo:g}" max="{hi:g}" step="{step}" required></label>' for k,ja,en,value,lo,hi,step in fields)
+    return '<div class="calculator" id="scale-calculator"><div class="calc-fields">'+labels+'</div><div id="calc-result" role="status" aria-live="polite"></div><p class="small"><code>V × 10<sup>18</sup> / (d<sub>x</sub> × d<sub>y</sub> × d<sub>z</sub>) × b</code> '+('byte（無圧縮画像）' if lang=='ja' else 'bytes (raw image)')+'<br><code>S × m</code> '+('byte（シナプス状態のみ）' if lang=='ja' else 'bytes (synapse states only)')+'<br><code>S × f</code> '+('回/秒（密な更新。FLOPSではありません）' if lang=='ja' else 'updates/s (dense update count, not FLOPS)')+'</p></div>'
 
 def glossary(lang):
     """Render the shared bilingual terminology with stable link targets."""
-    parts = ['<dl class="glossary" data-term-glossary="true">']
+    toolbar = (f'<div class="glossary-toolbar" data-no-terms="true"><label class="glossary-search-label" for="glossary-filter">'
+               f'<span>{"用語を検索" if lang == "ja" else "Filter terms"}</span><input id="glossary-filter" type="search" '
+               f'placeholder="{"例: コネクトーム, WBE, EM…" if lang == "ja" else "e.g. connectome, WBE, EM…"}"></label>'
+               f'<span id="glossary-count" class="glossary-count" role="status" aria-live="polite">{len(TERMS)} {"語" if lang == "ja" else "terms"}</span>'
+               f'<a class="glossary-skip" href="#state">{"↑ 本文の先頭（第1節）へ移動" if lang == "ja" else "↑ Back to Chapter Start"}</a></div>')
+    parts = [toolbar, '<dl class="glossary" data-term-glossary="true">']
     for term in TERMS:
         label = term['label'][lang]
         if lang == 'ja' and label != term['label']['en']:
@@ -233,7 +246,7 @@ def glossary(lang):
         if term['abbreviations']:
             label += ' (' + ', '.join(term['abbreviations']) + ')'
         citations = ''.join('[[' + key + ']]' for key in term['refs'])
-        parts.append(f'<dt id="term-{term["id"]}">{H(label)}</dt><dd>{H(term["definition"][lang])}{citations}</dd>')
+        parts.append(f'<div class="glossary-entry"><dt id="term-{term["id"]}">{H(label)}</dt><dd>{H(term["definition"][lang])}{citations}</dd></div>')
     return ''.join(parts) + '</dl>'
 
 
@@ -364,6 +377,66 @@ def expand_body(body,lang):
     renderers = {'library': library, 'calculator': calculator, 'glossary': glossary}
     return re.sub(r'\{\{([a-z_]+)\}\}', lambda m: renderers[m[1]](lang) if m[1] in renderers else figure(m[1],lang),body)
 
+def nav_link(k, ja, en, key, lang, is_project, grouped):
+    current = k == key or (is_project and k == 'projects/index')
+    cls = NAV_CLASS.get(k) if grouped else None
+    return (f'<a href="{page_url(k, lang)}"' + (f' class="{cls}"' if cls else '')
+            + (' aria-current="page"' if current else '') + f'>{H(ja if lang == "ja" else en)}</a>')
+
+
+def header_nav(key, lang, is_project):
+    """Grouped header links; the drawer shows each group's title, the desktop bar a divider."""
+    return ''.join(
+        f'<div class="nav-group nav-group-{gid}"><span class="nav-group-title" data-no-terms="true">{H(ja if lang == "ja" else en)}</span>'
+        + ''.join(nav_link(k, kja, ken, key, lang, is_project, True) for k, kja, ken in items) + '</div>'
+        for gid, ja, en, items in NAV_GROUPS)
+
+
+CHAPTER_STEP_JA = ['何を測るか', 'どこまで実証されたか', 'どう検証するか', '2050年への戦略', '最初の比較実験']
+
+
+def chapter_stepper(key, lang):
+    if key not in CHAPTER_KEYS:
+        return ''
+    links = ''.join(
+        f'<a href="{page_url(k, lang)}"' + (' aria-current="step"' if k == key else '')
+        + f'>{i + 1}. {H(CHAPTER_STEP_JA[i] if lang == "ja" else en)}</a>'
+        for i, (k, _cja, _cen, _ja, en) in enumerate(CHAPTER_FLOW))
+    label = 'ガイドの読書ステップ' if lang == 'ja' else 'Guide reading steps'
+    return f'<nav class="chapter-stepper" aria-label="{label}" data-no-terms="true">{links}</nav>'
+
+
+def chapter_pager(key, lang):
+    if key not in CHAPTER_KEYS:
+        return ''
+    i = CHAPTER_KEYS.index(key)
+    links = ''
+    if i > 0:
+        k, cja, cen, ja, en = CHAPTER_FLOW[i - 1]
+        links += (f'<a class="pager-prev" href="{page_url(k, lang)}"><span class="pager-dir">{"← 前の章へ" if lang == "ja" else "← Previous chapter"}</span>'
+                  f'<strong>{cja if lang == "ja" else cen} {H(ja if lang == "ja" else en)}</strong></a>')
+    if i + 1 < len(CHAPTER_FLOW):
+        k, cja, cen, ja, en = CHAPTER_FLOW[i + 1]
+        links += (f'<a class="pager-next" href="{page_url(k, lang)}"><span class="pager-dir">{"次の章へ →" if lang == "ja" else "Next chapter →"}</span>'
+                  f'<strong>{cja if lang == "ja" else cen} {H(ja if lang == "ja" else en)}</strong></a>')
+    else:
+        links += (f'<a class="pager-next" href="{page_url("contribute/index", lang)}"><span class="pager-dir">{"次のステップ →" if lang == "ja" else "Next step →"}</span>'
+                  f'<strong>{"LLM・計算機で研究に参加する" if lang == "ja" else "Contribute with an agent or computer"}</strong></a>')
+    label = '前後の章へ移動' if lang == 'ja' else 'Previous and next chapters'
+    return f'<nav class="chapter-pager" aria-label="{label}" data-no-terms="true">{links}</nav>'
+
+
+def page_takeaways(items, key, lang):
+    if not items:
+        return ''
+    extra_jump = ''
+    if key == 'science':
+        extra_jump = f'<p class="takeaways-jump"><a href="#glossary">{"用語解説（" + str(len(TERMS)) + "語・検索付き）へ移動 ↓" if lang == "ja" else "Jump to Glossary (" + str(len(TERMS)) + " terms) ↓"}</a></p>'
+    return (f'<aside class="page-takeaways" aria-label="{"このページの要点" if lang == "ja" else "Key takeaways"}" data-no-terms="true">'
+            f'<h2 class="takeaways-title">{"このページの結論（まず押さえる3点）" if lang == "ja" else "Key takeaways at a glance"}</h2>'
+            f'<ul>{"".join(f"<li>{item}</li>" for item in items)}</ul>{extra_jump}</aside>')
+
+
 def build_page(key,p,lang):
     prefix='/ja/' if lang=='ja' else '/'
     path=page_url(key,lang)
@@ -378,7 +451,8 @@ def build_page(key,p,lang):
         k=m[1]
         if k not in REFS: raise KeyError(f'Missing reference {k} in {key}')
         if k not in used: used.append(k)
-        return f'<sup><a href="#ref-{k}" aria-label="{H(REFS[k]["title"],quote=True)}">[{used.index(k)+1}]</a></sup>'
+        return f'<sup class="cite"><a href="#ref-{k}" aria-label="{H(REFS[k]["title"],quote=True)}">[{used.index(k)+1}]</a></sup>'
+    takeaways = [re.sub(r'\[\[([A-Z0-9_]+)\]\]', cite, item) for item in (p.get('takeaways', {}).get(lang) or [])]
     sections=[]
     for section in p['sections']:
         body=re.sub(r'\[\[([A-Z0-9_]+)\]\]',cite,expand_body(section['body'][lang],lang))
@@ -386,13 +460,13 @@ def build_page(key,p,lang):
             body=annotate_terms(body,lang,terms_seen)
         sections.append(f'<section id="{section["id"]}"><h2>{H(section["title"][lang])}</h2>{body}</section>')
     refs=('<section id="references"><h2>'+('参考文献' if lang=='ja' else 'References')+'</h2><ol class="refs">'+''.join(f'<li id="ref-{k}">{citation_record(REFS[k],lang)}</li>' for k in used)+'</ol></section>') if used else ''
-    nav=''.join(f'<a href="{page_url(k,lang)}"'+(' aria-current="page"' if k==key or (is_project and k=='projects/index') else '')+f'>{ja if lang=="ja" else en}</a>' for k,ja,en in NAV)
-    toc='<nav class="toc" aria-label="'+('目次' if lang=='ja' else 'On this page')+'"><span class="tag">'+('このページの内容' if lang=='ja' else 'On this page')+'</span><ol>'+''.join(f'<li><a href="#{s["id"]}">{H(s["title"][lang])}</a></li>' for s in p['sections'])+'</ol></nav>'
-    if key in ('index', 'contribute/index') or p.get('project_index'):
+    nav=''.join(nav_link(k, ja, en, key, lang, is_project, False) for k, ja, en in NAV)
+    primary_nav = header_nav(key, lang, is_project)
+    has_sidebar_toc = key != 'index' and not p.get('project_index')
+    refs_item = f'<li><a href="#references">{"参考文献" if lang == "ja" else "References"}</a></li>' if used else ''
+    toc='<nav class="toc" aria-label="'+('目次' if lang=='ja' else 'On this page')+'"><span class="tag">'+('このページの内容' if lang=='ja' else 'On this page')+'</span><ol>'+''.join(f'<li><a href="#{s["id"]}">{H(s["title"][lang])}</a></li>' for s in p['sections'])+refs_item+'</ol></nav>'
+    if not has_sidebar_toc:
         toc = ''
-    elif key == 'history':
-        jump = [('distance', '実現までの距離', 'Distance to the goal'), ('dashboard', '6領域の進捗', 'Six-domain status'), ('roadmap2050', '2050年への道筋', 'Path to 2050'), ('target', '完成の条件', 'Success criteria'), ('timeline', '技術の歴史', 'Technical history')]
-        toc = '<nav class="overview-nav" aria-label="'+('このページの内容' if lang=='ja' else 'On this page')+'">'+''.join(f'<a href="#{sid}">{ja if lang=="ja" else en}</a>' for sid,ja,en in jump)+'</nav>'
     schema={'@context':'https://schema.org','@type':'WebSite' if key=='index' else 'Article','name':SITE_TITLE if key=='index' else title,'headline':title,'description':desc,'url':BASE+path,'inLanguage':lang,'dateModified':DATE,'author':{'@type':'Person','name':'yasufumi-nakata','url':'https://github.com/yasufumi-nakata'},'isPartOf':{'@type':'WebSite','name':SITE_TITLE,'url':BASE+'/'},'citation':[REFS[k]['url'] for k in used if REFS[k].get('url')]}
     other='/ja/' if lang=='en' else '/'
     badge=('研究ガイド · ' + EDITION['EDITION_JA']) if lang=='ja' else ('Research guide · ' + EDITION['EDITION_EN'])
@@ -414,15 +488,25 @@ def build_page(key,p,lang):
     intro = p.get('intro', {}).get(lang, '')
     footer='yasufumi-nakataによる個人サイトです。Carboncopies Foundationの公開資料を引用し、実証研究・理論・公開計画を区別して紹介しています。同財団の公式サイトではありません。' if lang=='ja' else 'A personal site by yasufumi-nakata, citing public materials from the Carboncopies Foundation. Experiments, theory and published plans are distinguished. This is not an official Foundation website.'
     footer_links=f'<a href="{prefix}resources.html#repository">'+('作成者・ソース' if lang=='ja' else 'Author &amp; source')+f'</a> · <a href="{prefix}resources.html#citation-rights">'+('引用・利用条件' if lang=='ja' else 'Citation &amp; reuse')+'</a> · <a href="/CITATION.cff">CITATION.cff</a>'
+    theme_label = '配色テーマを切り替え' if lang == 'ja' else 'Toggle color theme'
+    hero_open = f'''{breadcrumb}<section class="ch-hero"><span class="badge">{badge}</span><h1>{H(title)}</h1>{project_heading}<p class="lead">{lead}</p><div class="ch-meta"><span>{'更新日' if lang=='ja' else 'Updated'}: {H(EDITION['DATE_JA' if lang=='ja' else 'DATE_EN'])}</span><span>{meta_description}</span></div>'''
+    stepper = chapter_stepper(key, lang)
+    if has_sidebar_toc:
+        pager = chapter_pager(key, lang)
+        glossary_at = next((i for i, sec in enumerate(p['sections']) if sec['id'] == 'glossary'), len(sections))
+        chapter_body = ''.join(sections[:glossary_at]) + pager + ''.join(sections[glossary_at:])
+        main = f'<main id="main">{hero_open}{intro}{stepper}</section><div class="monograph-layout"><aside class="monograph-toc">{toc}</aside><div class="monograph-content">{page_takeaways(takeaways, key, lang)}{chapter_body}{refs}</div></div></main>'
+    else:
+        main = f'<main id="main">{hero_open}{toc}{intro}{stepper}</section><div class="hub-content">{page_takeaways(takeaways, key, lang)}{"".join(sections)}{refs}</div></main>'
     out=f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{H(title)} | Mind Uploading</title><meta name="description" content="{H(desc,quote=True)}">
 <link rel="canonical" href="{BASE+path}"><link rel="alternate" hreflang="en" href="{BASE+enpath}"><link rel="alternate" hreflang="ja" href="{BASE+japath}"><link rel="alternate" hreflang="x-default" href="{BASE+enpath}">
-<meta property="og:title" content="{H(title,quote=True)}"><meta property="og:description" content="{H(desc,quote=True)}"><meta property="og:type" content="{'website' if key=='index' else 'article'}"><meta property="og:url" content="{BASE+path}"><meta property="og:locale" content="{'ja_JP' if lang=='ja' else 'en_US'}"><meta property="og:image" content="{BASE}/assets/og-image.png?v={ASSET_VERSION}"><meta property="og:image:alt" content="{H(SITE_TITLE,quote=True)}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a0d14">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/assets/research.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/assets/routes.css?v={ASSET_VERSION}">{project_assets}<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script><script src="/assets/site.js?v={ASSET_VERSION}" defer></script><script src="/assets/research.js?v={ASSET_VERSION}" defer></script></head>
+<meta property="og:title" content="{H(title,quote=True)}"><meta property="og:description" content="{H(desc,quote=True)}"><meta property="og:type" content="{'website' if key=='index' else 'article'}"><meta property="og:url" content="{BASE+path}"><meta property="og:locale" content="{'ja_JP' if lang=='ja' else 'en_US'}"><meta property="og:image" content="{BASE}/assets/og-image.png?v={ASSET_VERSION}"><meta property="og:image:alt" content="{H(SITE_TITLE,quote=True)}"><meta name="twitter:card" content="summary_large_image">{THEME_META}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">{THEME_INIT}<link rel="stylesheet" href="/assets/site.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/assets/research.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/assets/routes.css?v={ASSET_VERSION}">{project_assets}<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script><script src="/assets/site.js?v={ASSET_VERSION}" defer></script><script src="/assets/research.js?v={ASSET_VERSION}" defer></script></head>
 <body id="top" data-page="{key}"{' class="project-page"' if is_project else ''}><a class="skip-link" href="#main">{'本文へ移動' if lang=='ja' else 'Skip to content'}</a><div id="progress"></div>
-<header class="site-header"><div class="nav-inner"><a class="brand" href="{prefix}"><span class="dot"></span>Mind Uploading</a><nav class="primary-nav" aria-label="{'主要ページ' if lang=='ja' else 'Main pages'}">{nav}</nav><div class="lang-switch" role="group" aria-label="Language / 言語"><a href="{enpath}" hreflang="en" {'aria-current="true"' if lang=='en' else ''}>EN</a><a href="{japath}" hreflang="ja" lang="ja" {'aria-current="true"' if lang=='ja' else ''}>日本語</a></div><button class="nav-toggle" aria-label="{'メニュー' if lang=='ja' else 'Menu'}" aria-expanded="false">☰</button></div></header>
-<main id="main">{breadcrumb}<section class="ch-hero"><span class="badge">{badge}</span><h1>{H(title)}</h1>{project_heading}<p class="lead">{lead}</p><div class="ch-meta"><span>{'更新日' if lang=='ja' else 'Updated'}: {H(EDITION['DATE_JA' if lang=='ja' else 'DATE_EN'])}</span><span>{meta_description}</span></div>{toc}{intro}</section>{''.join(sections)}{refs}</main>
+<header class="site-header"><div class="nav-inner"><a class="brand" href="{prefix}"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">Mind Uploading</span></a><nav class="primary-nav" id="primary-nav" aria-label="{'主要ページ' if lang=='ja' else 'Main pages'}">{primary_nav}</nav><div class="header-tools"><div class="lang-switch" role="group" aria-label="Language / 言語"><a href="{enpath}" hreflang="en" {'aria-current="true"' if lang=='en' else ''}>EN</a><a href="{japath}" hreflang="ja" lang="ja" {'aria-current="true"' if lang=='ja' else ''}>日本語</a></div><button type="button" class="theme-toggle" id="theme-toggle" aria-label="{theme_label}" title="{theme_label}"><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><button type="button" class="nav-toggle" aria-controls="primary-nav" aria-label="{'メニュー' if lang=='ja' else 'Menu'}" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button></div></div></header>
+{main}
 <footer class="site-footer"><div class="footer-inner"><a class="brand" href="{prefix}">Mind Uploading</a><p>{footer}</p><nav class="footer-nav">{nav}</nav><p class="small">{footer_links}</p><p class="small">{'図版の出典・利用条件は各図の下に記載しています。' if lang=='ja' else 'Figure sources and reuse terms appear in each caption.'} · <a href="#top">{'ページ上部へ' if lang=='ja' else 'Back to top'}</a></p></div></footer></body></html>'''
     dest=ROOT/page_file(key,lang)
     dest.parent.mkdir(parents=True,exist_ok=True)
@@ -524,7 +608,7 @@ def build_not_found():
     # Pages serves this document at missing URLs of any depth, so all links start at the root.
     (ROOT / '404.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>404 · {H(content.NOT_FOUND['en']['title'])} / {H(content.NOT_FOUND['ja']['title'])}</title>
+<meta name="robots" content="noindex">{THEME_META}{THEME_INIT}<title>404 · {H(content.NOT_FOUND['en']['title'])} / {H(content.NOT_FOUND['ja']['title'])}</title>
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/site.css?v={ASSET_VERSION}">
 <link rel="stylesheet" href="/assets/research.css?v={ASSET_VERSION}"></head>
 <body style="min-height:100vh"><main><header class="ch-hero"><p class="lead">{H(SITE_TITLE)}</p><h1>404</h1></header>

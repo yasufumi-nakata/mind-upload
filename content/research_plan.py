@@ -144,7 +144,8 @@ def progress_summary(lang):
         next_rows.append(f'<li>{label[n]} → <strong>{future["percent"]:g}%（+{future["added"]:g}'+('ポイント' if n==0 else ' points')+('）' if n==0 else ')')+'</strong></li>')
     target=('100%：特定の人の全脳について，取得から実行をつなぎ，活動・既得記憶・学習・身体相互作用が対応し，独立検証まで成立すること。', '100%: connect acquisition to execution for a specific human whole brain, validating activity, prior memory, learning and body interaction with independent replication.')[n]
     note=('公開した実証条件の充足を採点しています。成功確率・残り年数・作業量を示す値ではありません。', 'Scores fulfilment of published demonstration criteria, not success probability, remaining years or effort.')[n]
-    result = f'<div class="progress-summary"><h3>{heading}</h3><p class="progress-number">{s["percent"]:g}%</p><progress value="{s["earned"]:g}" max="100" aria-label="{heading}">{s["percent"]:g}%</progress><p>'+('確認済み' if n==0 else 'Confirmed')+f' {s["earned"]:g}/100'+('点 ／ 未評価' if n==0 else ' points / unassessed')+f' {s["unknown"]:g}'+('点' if n==0 else ' points')+f' · v{RUBRIC_VERSION} · {REVIEW_DATE}</p><p>{note}</p><ul>'+''.join(next_rows)+f'</ul><p>{target}</p><p><a href="{base}history.html#score-ledger">'+('配点・達成条件・根拠と確認日' if n==0 else 'Weights, criteria, evidence and review dates')+'</a></p></div>'
+    more=('M1・M2を達成したときの変化と100%の条件を見る', 'How M1 and M2 change the rate, and what 100% requires')[n]
+    result = f'<div class="progress-summary"><h3>{heading}</h3><p class="progress-number">{s["percent"]:g}%</p><progress value="{s["earned"]:g}" max="100" aria-label="{heading}">{s["percent"]:g}%</progress><p>'+('確認済み' if n==0 else 'Confirmed')+f' {s["earned"]:g}/100'+('点 ／ 未評価' if n==0 else ' points / unassessed')+f' {s["unknown"]:g}'+('点' if n==0 else ' points')+f' · v{RUBRIC_VERSION} · {REVIEW_DATE}</p><p>{note}</p><details class="summary-details"><summary>{more}</summary><ul>'+''.join(next_rows)+f'</ul><p>{target}</p></details><p><a href="{base}history.html#score-ledger">'+('配点・達成条件・根拠と確認日' if n==0 else 'Weights, criteria, evidence and review dates')+'</a></p></div>'
 
 
     return result if n == 0 else result.replace('（+', ' (+')
@@ -159,7 +160,8 @@ def stage_path(lang):
     return ''.join(parts)+'</ol>'
 
 
-def crosswalk(lang):
+def crosswalk(lang, collapsed=False):
+    """Stage/date/experiment/task table; `collapsed` folds it where stage cards precede it."""
     n=_n(lang); base='/ja/' if n==0 else '/'; parts=['<div class="tbl"><table><caption>'+('4段階・評価時点・実験・12課題の対応' if n==0 else 'Four stages, review dates, experiments and 12 tasks')+'</caption><thead><tr>']
     for label in [('段階・配点','Stage / points'),('評価時点','Review dates'),('実験','Experiments'),('研究課題と領域','Tasks and domains'),('ルート','Routes')]: parts.append('<th>'+label[n]+'</th>')
     parts.append('</tr></thead><tbody>'); cumulative=0
@@ -171,6 +173,9 @@ def crosswalk(lang):
         if st['id'] in ('S3','S4'): milestones+=('の基準を拡張' if n==0 else ' criteria extended')
         parts.append(f'<tr><th>{st["id"]} {st["title"][n]}<br>{points:g}'+('点' if n==0 else ' points')+f' / '+('前段まで全達成で' if n==0 else 'all prior criteria met: ')+f'{cumulative:g}%</th><td>{st["year"]}</td><td>{milestones}</td><td>{tasks}<br>'+ ' / '.join(DOMAIN_NAMES[d][n] for d in domains)+'</td><td>'+ ' / '.join(ROUTE_NAMES[r][n] for r in st['routes'])+'</td></tr>')
     parts.append('</tbody></table></div><p class="small">'+('Mは検証実験，Rは継続する研究課題，段階は統合範囲です。複数段階に同じ課題が関わります。2030–2050年は本サイトの評価時点で，完成予測ではありません。', 'M denotes validation experiments; R denotes continuing research tasks; stages denote integration scope. Tasks can span stages. The years 2030–2050 are this site’s review dates, not completion forecasts.')[n]+'</p>')
+    if collapsed:
+        summary=('4段階・評価時点・実験（M1〜M4）・12課題（R01〜R12）の対応表を開く', 'Open the crosswalk table: four stages, review dates, M1–M4 and R01–R12')[n]
+        return '<details class="crosswalk-details"><summary>'+summary+'</summary>'+''.join(parts)+'</details>'
     return ''.join(parts)
 
 
