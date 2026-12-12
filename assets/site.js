@@ -59,7 +59,7 @@
     // An explicit choice overrides the media-conditioned browser chrome colours.
     if (root.dataset.theme) {
       document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-        meta.content = dark ? '#0f1319' : '#ffffff';
+        meta.content = dark ? '#070c18' : '#0a1122';
       });
     }
     if (!themeToggle) return;
@@ -78,6 +78,25 @@
   }
   systemDark.addEventListener('change', describeTheme);
   describeTheme();
+
+  // Chapter contents: a rail beside the text on wide screens, one folded row above it on narrow ones.
+  var tocDetails = document.querySelector('.toc-details');
+  if (tocDetails) {
+    var wide = window.matchMedia('(min-width: 1024px)');
+    var syncToc = function () { tocDetails.open = wide.matches; };
+    syncToc();
+    wide.addEventListener('change', syncToc);
+    tocDetails.addEventListener('click', function (event) {
+      if (!wide.matches && event.target.closest('a')) tocDetails.open = false;
+    });
+  }
+
+  // On narrow screens the chapter track scrolls sideways: start it at the current chapter.
+  var step = document.querySelector('.chapter-stepper [aria-current="step"]');
+  if (step) {
+    var track = step.parentElement;
+    if (track.scrollWidth > track.clientWidth) track.scrollLeft = step.offsetLeft - track.offsetLeft;
+  }
 
   // Mark the section being read in the chapter contents.
   var tocLinks = new Map();

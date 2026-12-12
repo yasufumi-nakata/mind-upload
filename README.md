@@ -16,7 +16,7 @@ node --test tests/*.test.mjs
 python3 -m http.server 8099
 ```
 
-Open `http://localhost:8099/` or `http://localhost:8099/ja/`. Python 3's standard library is sufficient for building and checking the site. The test suite needs Python 3.10 or later and Node.js 22 or later; CI uses Python 3.13 and Node.js 24. The optional `scripts/render_share_image.py` image regeneration requires Matplotlib; ordinary builds use the existing image. The site itself has no package dependencies or external JavaScript services.
+Open `http://localhost:8099/` or `http://localhost:8099/ja/`. Python 3's standard library is sufficient for building and checking the site. The test suite needs Python 3.10 or later and Node.js 22 or later; CI uses Python 3.13 and Node.js 24. The optional `scripts/render_share_image.py` image regeneration requires Matplotlib; ordinary builds use the existing image. The decorative neural field behind the page title bands, `assets/hero-field.svg`, is drawn by the optional `scripts/render_hero_field.py` (standard library only); ordinary builds use the committed file. The site itself has no package dependencies or external JavaScript services.
 
 ## Structure
 

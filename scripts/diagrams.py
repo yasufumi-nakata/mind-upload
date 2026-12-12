@@ -1,4 +1,4 @@
-"""Original explanatory SVGs drawn as quiet journal plates.
+"""Original explanatory SVGs drawn as quiet journal plates in the site palette (ink, warm paper, teal).
 
 Geometry is explanatory only; no quantitative values are implied by box sizes,
 distances or curve shapes. The figure caption prints the title, so the plate
@@ -8,7 +8,7 @@ from html import escape
 
 WIDTH, HEIGHT = 1000, 300
 LEFT, RIGHT = 36, 964
-INK, INK_2, ACCENT, MUTED = '#0f172a', '#475569', '#0f4c81', '#64748b'
+INK, INK_2, ACCENT, MUTED = '#0b1222', '#3b4658', '#0f766e', '#5a6577'
 SANS = ("'Inter', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', "
         "'Noto Sans CJK JP', system-ui, -apple-system, sans-serif")
 SERIF = "'STIX Two Text', 'Cambria Math', 'Times New Roman', 'Noto Serif CJK JP', serif"
@@ -58,7 +58,7 @@ class Plate:
             + ''.join(f'<marker id="{name}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
                       f'markerHeight="7" orient="auto-start-reverse"><path d="M0 1.2L9 5L0 8.8z" fill="{color}"/></marker>'
                       for name, color in (('ah', INK_2), ('ah-accent', ACCENT), ('ah-b', '#0369a1'), ('ah-c', '#b45309')))
-            + f'</defs><rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{HEIGHT - 1}" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>'
+            + f'</defs><rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{HEIGHT - 1}" rx="10" fill="#fcfbf8" stroke="#dcd7cc" stroke-width="1"/>'
         ]
         kicker = '概念模式図' if lang == 'ja' else 'CONCEPTUAL SCHEMATIC'
         self.text(LEFT, 30, kicker, 11, MUTED, anchor='start', weight=600, extra=' letter-spacing="0.08em"')
@@ -82,9 +82,9 @@ class Plate:
         self.lines(cx, cy, wrap(value, size, max_width), size, color, weight)
 
     def box(self, x, y, w, h, kind='primary'):
-        style = {'primary': 'fill="#ffffff" stroke="#94a3b8" stroke-width="1.25"',
-                 'focal': f'fill="#eff6ff" stroke="{ACCENT}" stroke-width="1.5"',
-                 'group': 'fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"'}[kind]
+        style = {'primary': 'fill="#ffffff" stroke="#a3acb9" stroke-width="1.25"',
+                 'focal': f'fill="#e4f2ee" stroke="{ACCENT}" stroke-width="1.5"',
+                 'group': 'fill="#f3f1ec" stroke="#dcd7cc" stroke-width="1"'}[kind]
         self.add(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="5" {style}/>')
 
     def arrow(self, d, color=INK_2, marker='ah', dash='', width=1.6):
@@ -98,10 +98,10 @@ class Plate:
                  f'fill="#ffffff" text-anchor="middle">{number}</text>')
 
     def note(self, value):
-        self.add(f'<path d="M{LEFT} 252H{RIGHT}" stroke="#e2e8f0" stroke-width="1"/>')
+        self.add(f'<path d="M{LEFT} 252H{RIGHT}" stroke="#e6e1d7" stroke-width="1"/>')
         parts = escape(value).split('_k')
         rendered = parts[0] + ''.join(f'<tspan dy="3" font-size="10.5">k</tspan><tspan dy="-3">{part}</tspan>' for part in parts[1:])
-        self.add(f'<text x="{WIDTH / 2:g}" y="278" font-size="14.5" fill="#334155" text-anchor="middle">{rendered}</text>')
+        self.add(f'<text x="{WIDTH / 2:g}" y="278" font-size="14.5" fill="#3b4658" text-anchor="middle">{rendered}</text>')
 
     def svg(self):
         return ''.join(self.parts) + '</svg>'
@@ -143,7 +143,7 @@ def pipeline(p, labels, key):
         first, last = LEFT + w / 2, LEFT + (n - 1) * (w + gap) + w / 2
         p.arrow(f'M{last:g} {y + h + 2:g}V{y + h + 26:g}H{first:g}V{y + h + 6:g}', ACCENT, 'ah-accent', '6 4', 1.4)
         p.text((first + last) / 2, y + h + 21, '結果から次の計測へ' if p.lang == 'ja' else 'results choose the next measurement',
-               12, ACCENT, extra=' paint-order="stroke" stroke="#f8fafc" stroke-width="6"')
+               12, ACCENT, extra=' paint-order="stroke" stroke="#fcfbf8" stroke-width="6"')
 
 
 def state(p, ja):
@@ -179,10 +179,10 @@ def inverse(p, labels, ja):
     # Response panel: all models agree on observed data, diverge after the intervention.
     p.box(722, 56, 242, 180, 'group')
     p.text(736, 76, '予測される応答' if ja else 'Predicted responses', 12, INK_2, anchor='start', weight=600)
-    p.add('<path d="M740 214H948M740 214V88" stroke="#94a3b8" stroke-width="1"/>')
+    p.add('<path d="M740 214H948M740 214V88" stroke="#a3acb9" stroke-width="1"/>')
     p.arrow('M834 92V212', MUTED, None, '3 3', 1)
     p.text(838, 205, '介入' if ja else 'intervention', 11, MUTED, anchor='start')
-    curves = (('A', '#0f4c81', '', 'M744 168C780 164 810 158 834 158C870 158 890 110 920 104'),
+    curves = (('A', '#0f766e', '', 'M744 168C780 164 810 158 834 158C870 158 890 110 920 104'),
               ('B', '#0369a1', '6 3', 'M744 168C780 164 810 158 834 158C868 158 892 150 920 150'),
               ('C', '#b45309', '2 3', 'M744 168C780 164 810 158 834 158C866 160 892 186 920 192'))
     for name, color, dash, d in curves:
@@ -199,8 +199,8 @@ def scopes(p, labels):
         x = LEFT + i * (w + gap)
         cx = x + w / 2
         p.box(x, 56, w, 180)
-        hi = 'fill="#dbeafe" stroke="#0f4c81" stroke-width="1.8"'
-        plain = 'fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.25"'
+        hi = 'fill="#cdeae3" stroke="#0f766e" stroke-width="1.8"'
+        plain = 'fill="#f3f1ec" stroke="#a3acb9" stroke-width="1.25"'
         p.add(f'<ellipse cx="{cx:g}" cy="108" rx="56" ry="34" {hi if i >= 1 else plain}/>')
         if i == 0:
             p.add(f'<rect x="{cx - 2:g}" y="96" width="22" height="18" rx="2" {hi}/>')
