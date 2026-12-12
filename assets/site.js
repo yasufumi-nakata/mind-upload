@@ -1,68 +1,175 @@
-/* mind-upload.com — shared behavior for chapter pages */
+/* mind-upload.com — shared behaviour. Every page reads fully without this script. */
 (function () {
-  // enable scroll-reveal styling only when JS runs (no-JS users see everything)
-  document.documentElement.classList.add('js');
+  'use strict';
+  var root = document.documentElement;
+  var ja = root.lang === 'ja';
 
-  // failsafe: reveal anything still hidden shortly after load (covers throttled
-  // IntersectionObserver in background tabs and other edge cases)
-  window.addEventListener('load', function () {
-    setTimeout(function () {
-      document.querySelectorAll('.reveal:not(.in)').forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
-      });
-    }, 1200);
-  });
-  // top reading-progress bar
-  var progress = document.getElementById('progress');
-  if (progress) {
-    var onScroll = function () {
-      var h = document.documentElement;
-      var max = h.scrollHeight - h.clientHeight;
-      progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-    };
-    document.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
-  // reveal on scroll
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
-
-  // highlight current page in the global nav
-  var path = location.pathname.replace(/\/index\.html$/, '/');
-  document.querySelectorAll('.primary-nav a').forEach(function (a) {
-    var href = a.getAttribute('href');
-    if (href === path || href === location.pathname) a.classList.add('active');
-  });
-
-  // animate meters / ladder fills when visible
-  var mio = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('[data-fill]').forEach(function (f) {
-          f.style.width = f.getAttribute('data-fill');
-        });
-        mio.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.2 });
-  document.querySelectorAll('.meters, .ladder').forEach(function (el) { mio.observe(el); });
-
-  // mobile nav
+  // Navigation panel below 1120px.
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.primary-nav');
   if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open);
+    var header = toggle.closest('.site-header');
+    var setOpen = function (open) {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setOpen(false);
     });
-    nav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+    document.addEventListener('click', function (event) {
+      if (nav.classList.contains('open') && !header.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    var desktop = window.matchMedia('(min-width: 1120px)');
+    desktop.addEventListener('change', function (event) {
+      if (event.matches) setOpen(false);
+    });
+    // Wide system fonts can make the inline row too long even on a desktop viewport:
+    // fall back to the menu button instead of clipping labels.
+    var fitQueued = false;
+    var fitNav = function () {
+      fitQueued = false;
+      var wasCollapsed = header.classList.contains('nav-collapsed');
+      header.classList.remove('nav-collapsed');
+      var collapse = desktop.matches && nav.scrollWidth > nav.clientWidth + 1;
+      header.classList.toggle('nav-collapsed', collapse);
+      if (wasCollapsed && !collapse) setOpen(false);
+    };
+    window.addEventListener('resize', function () {
+      if (!fitQueued) { fitQueued = true; requestAnimationFrame(fitNav); }
+    }, { passive: true });
+    window.addEventListener('load', fitNav);
+    fitNav();
+  }
+
+  // Theme: an explicit choice is stored; otherwise the system setting applies.
+  var themeToggle = document.getElementById('theme-toggle');
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  var effectiveTheme = function () {
+    return root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+  };
+  var describeTheme = function () {
+    var dark = effectiveTheme() === 'dark';
+    // An explicit choice overrides the media-conditioned browser chrome colours.
+    if (root.dataset.theme) {
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+        meta.content = dark ? '#0f1319' : '#ffffff';
+      });
+    }
+    if (!themeToggle) return;
+    var label = ja ? 'ダークテーマ' : 'Dark theme';
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.setAttribute('title', label);
+    themeToggle.setAttribute('aria-pressed', String(dark));
+  };
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('mu-theme', next); } catch (e) {}
+      describeTheme();
     });
   }
+  systemDark.addEventListener('change', describeTheme);
+  describeTheme();
+
+  // Mark the section being read in the chapter contents.
+  var tocLinks = new Map();
+  document.querySelectorAll('.toc a[href^="#"]').forEach(function (link) {
+    tocLinks.set(decodeURIComponent(link.getAttribute('href').slice(1)), link);
+  });
+  var sections = Array.from(document.querySelectorAll('main section[id]')).filter(function (section) {
+    return tocLinks.has(section.id);
+  });
+  var current = null;
+  var markSection = function () {
+    if (!sections.length) return;
+    // The section whose top has passed just below the sticky header; at the page end, the last one.
+    var reading = sections[0];
+    sections.forEach(function (section) {
+      if (section.getBoundingClientRect().top <= 100) reading = section;
+    });
+    if (root.scrollTop + root.clientHeight >= root.scrollHeight - 2) reading = sections[sections.length - 1];
+    var link = tocLinks.get(reading.id);
+    if (link === current) return;
+    if (current) { current.classList.remove('active'); current.removeAttribute('aria-current'); }
+    current = link;
+    link.classList.add('active');
+    link.setAttribute('aria-current', 'location');
+    // Keep the marked entry in view inside the sticky rail without moving the page.
+    var rail = link.closest('.monograph-toc');
+    if (rail && rail.scrollHeight > rail.clientHeight) {
+      var box = link.getBoundingClientRect();
+      var railBox = rail.getBoundingClientRect();
+      if (box.top < railBox.top) rail.scrollTop -= railBox.top - box.top;
+      else if (box.bottom > railBox.bottom) rail.scrollTop += box.bottom - railBox.bottom;
+    }
+  };
+
+  // Reading progress hairline; one frame-throttled pass also updates the contents marker.
+  var progress = document.getElementById('progress');
+  var queued = false;
+  var onScroll = function () {
+    queued = false;
+    if (progress) {
+      var max = root.scrollHeight - root.clientHeight;
+      progress.style.width = (max > 0 ? Math.min(100, root.scrollTop / max * 100) : 0) + '%';
+    }
+    markSection();
+  };
+  var queueScroll = function () {
+    if (!queued) { queued = true; requestAnimationFrame(onScroll); }
+  };
+  window.addEventListener('scroll', queueScroll, { passive: true });
+  window.addEventListener('resize', queueScroll, { passive: true });
+  onScroll();
+
+  // Glossary filter.
+  var filter = document.getElementById('glossary-filter');
+  var entries = Array.from(document.querySelectorAll('.glossary-entry'));
+  var applyFilter = function () {
+    if (!filter) return;
+    var query = filter.value.trim().toLocaleLowerCase();
+    var shown = 0;
+    entries.forEach(function (entry) {
+      var match = !query || entry.textContent.toLocaleLowerCase().includes(query);
+      entry.hidden = !match;
+      if (match) shown++;
+    });
+    var count = document.getElementById('glossary-count');
+    if (count) count.textContent = ja ? shown + ' / ' + entries.length + ' 語' : shown + ' / ' + entries.length + ' terms';
+  };
+  if (filter) {
+    filter.addEventListener('input', applyFilter);
+    applyFilter();
+  }
+
+  // A link may point at a filtered-out term or into a closed disclosure: show the target first.
+  var showTarget = function () {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    var changed = false;
+    if (filter && target.closest('.glossary-entry[hidden]')) {
+      filter.value = '';
+      applyFilter();
+      changed = true;
+    }
+    for (var details = target.closest('details'); details; details = details.parentElement.closest('details')) {
+      if (!details.open) { details.open = true; changed = true; }
+    }
+    if (changed) target.scrollIntoView();
+  };
+  window.addEventListener('hashchange', showTarget);
+  // Following a link to the hash already in the address bar fires no hashchange.
+  document.addEventListener('click', function (event) {
+    if (event.target.closest('a[href*="#"]')) setTimeout(showTarget);
+  });
+  showTarget();
 })();

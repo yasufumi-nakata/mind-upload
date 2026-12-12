@@ -208,7 +208,7 @@ def route_overview(lang):
     parts = ['<div class="research-routes route-overview"><div class="route-grid">']
     for number, route in enumerate(ROUTES, 1):
         parts.append('<article class="route-card"><p class="route-number">'+('ルート ' if n == 0 else 'Route ')+str(number)+'</p><h3>'+escape(route['title'][n])+'</h3>')
-        parts.append('<ol class="route-steps">')
+        parts.append('<p class="route-question">'+escape(route['question'][n])+'</p><ol class="route-steps">')
         for i, (label, copy) in enumerate(zip(labels, route['short'])):
             citations = _refs(route['evidence_refs']) if i == 0 else ''
             parts.append('<li><h4>'+escape(label)+'</h4><p>'+escape(copy[n])+citations+'</p></li>')
@@ -247,7 +247,7 @@ def _acquisition(lang, overview):
     n = _language(lang)
     a = ACQUISITION
     labels = ('既存の成果と研究基盤', '次に行う実験', '成功後に検証する課題') if n == 0 else ('Evidence and research foundations', 'Next experiment', 'Tests enabled by success')
-    parts = ['<article class="route-card acquisition-foundation"'+('' if overview else ' id="route-acquisition"')+'><p class="route-number">'+('三つのルートを支える共通基盤' if n==0 else 'Shared foundation for all three routes')+'</p><h3>'+escape(a['title'][n])+'</h3><p>'+escape(a['question'][n])+'</p><ol class="route-steps">']
+    parts = ['<article class="route-card acquisition-foundation"'+('' if overview else ' id="route-acquisition"')+'><p class="route-number">'+('三つのルートを支える共通基盤' if n==0 else 'Shared foundation for all three routes')+'</p><h3>'+escape(a['title'][n])+'</h3><p class="route-question">'+escape(a['question'][n])+'</p><ol class="route-steps">']
     for i, text in enumerate(a['short'] if overview else a['steps']):
         parts.append('<li><h4>'+labels[i]+'</h4><p>'+escape(text[n])+(_refs(a['evidence_refs']) if i==0 else '')+'</p></li>')
     parts.append('</ol>')
