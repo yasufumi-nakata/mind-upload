@@ -18,10 +18,10 @@
 
 - [ ] `python3 -m unittest discover -s tests -v`
 - [ ] `node --test tests/*.test.mjs`
-- [ ] `python3 scripts/build_site.py` を実行し、再生成したファイルをコミットしました / I ran the build and committed the regenerated files
+- [ ] `python3 scripts/build_site.py` を実行し、生成物をコミットしました / I ran the build and committed the generated files
 - [ ] `python3 scripts/check_site.py`
 - [ ] 英語と日本語の主張・引用・図をそろえました / English and Japanese claims, citations and figures match
 - [ ] 生成されたHTMLを直接編集していません / I did not edit generated HTML by hand
 - [ ] 論文本文、PDF、認証情報、個人情報、非公開の保存先を含めていません / No full texts, PDFs, credentials, personal data or private storage locations
-- [ ] 表示を変えた場合は、デスクトップとスマートフォンの画面を確認しました / For layout changes, I checked desktop and mobile views
+- [ ] 表示を変えた場合は、デスクトップとスマートフォンの画面を確認し、画面写真を添付しました / For layout changes, I checked desktop and mobile views and attached screenshots
 - [ ] `participation/` を変えた場合は、`participation/README.md` の手順に従い、`python3 scripts/build_participation.py` で配布物を再生成しました / For changes to `participation/`, I followed `participation/README.md` and regenerated the client

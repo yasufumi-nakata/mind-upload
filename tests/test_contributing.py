@@ -13,6 +13,12 @@ LINK = re.compile(r'\]\(([^)\s]+)\)')
 PATHLIKE = re.compile(r'^[\w.*-]+(?:/[\w.*-]*)*$')
 SUFFIXES = {'.bib', '.cff', '.js', '.json', '.md', '.mjs', '.py', '.pyz', '.sha256', '.toml', '.xml', '.yml'}
 SKIPPED_DIRS = {'node_modules', 'vendor'}
+# GitHub Pages runs Jekyll without a _config.yml. Its optional-front-matter plugin renders every
+# other Markdown file through Liquid (SECURITY.md becomes SECURITY.html) but skips these names,
+# which are served only as raw files. The readme-index plugin still renders a README as the
+# index of a folder that has no index page (participation/README.md becomes participation/).
+UNRENDERED_STEMS = {'README', 'LICENSE', 'LICENCE', 'COPYING', 'CODE_OF_CONDUCT', 'CONTRIBUTING',
+                    'ISSUE_TEMPLATE', 'PULL_REQUEST_TEMPLATE'}
 
 
 def read(path):
@@ -47,16 +53,43 @@ def named_paths(text):
 
 
 def published_markdown():
-    """Markdown files that the GitHub Pages Jekyll build reads from the repository root."""
+    """Markdown files that the GitHub Pages Jekyll build reads from the repository."""
     for path in ROOT.rglob('*.md'):
         parts = path.relative_to(ROOT).parts
         if not any(part.startswith(('.', '_')) or part in SKIPPED_DIRS for part in parts):
             yield path
 
 
+def liquid_markdown():
+    """Published Markdown files that Jekyll renders through Liquid."""
+    for path in published_markdown():
+        stem = path.stem.upper()
+        folder_index = stem == 'README' and not any(
+            (path.parent / name).exists() for name in ('index.html', 'index.md'))
+        if stem not in UNRENDERED_STEMS or folder_index:
+            yield path
+
+
 def ci_commands():
-    workflow = read('.github/workflows/ci.yml')
-    return [line.strip() for line in re.findall(r'^\s*run:\s*(.+)$', workflow, re.M)]
+    """Return every command in ci.yml, including those in multi-line `run: |` blocks."""
+    commands, block_indent = [], None
+    for line in read('.github/workflows/ci.yml').splitlines():
+        indent = len(line) - len(line.lstrip())
+        if block_indent is not None:
+            if not line.strip():
+                continue
+            if indent > block_indent:
+                commands.append(line.strip())
+                continue
+            block_indent = None
+        match = re.match(r'^\s*(?:-\s+)?run:\s*(.*)$', line)
+        if match:
+            value = match.group(1).strip()
+            if value in ('|', '>', '|-', '>-', '|+', '>+'):
+                block_indent = indent
+            elif value:
+                commands.append(value)
+    return [command for command in commands if not command.startswith('#')]
 
 
 class ContributionDocumentTests(unittest.TestCase):
@@ -87,13 +120,19 @@ class ContributionDocumentTests(unittest.TestCase):
                     self.assertIn(command, commands)
 
     def test_markdown_is_safe_for_the_jekyll_build(self):
-        # GitHub Pages renders Markdown at the repository root with Liquid.
+        # Keep Liquid tags out of every published Markdown file, rendered or not.
         for path in published_markdown():
             with self.subTest(path=str(path.relative_to(ROOT))):
                 self.assertNotIn('{%', path.read_text(encoding='utf-8'))
-        for document in BILINGUAL:
-            with self.subTest(document=document):
-                self.assertNotIn('{{', read(document))
+        # Liquid would replace output tags in the rendered files. The root README.md documents
+        # {{FIGURE_ID}} placeholders, but Jekyll does not render it because index.html exists.
+        rendered = list(liquid_markdown())
+        self.assertIn(ROOT / 'SECURITY.md', rendered)
+        self.assertIn(ROOT / 'participation/README.md', rendered)
+        self.assertNotIn(ROOT / 'README.md', rendered)
+        for path in rendered:
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                self.assertNotIn('{{', path.read_text(encoding='utf-8'))
 
 
 class IssueFormTests(unittest.TestCase):
@@ -119,14 +158,16 @@ class IssueFormTests(unittest.TestCase):
             title = re.search(r'(?m)^title: "(.*)"$', form.read_text(encoding='utf-8'))
             with self.subTest(form=form.name):
                 self.assertIsNotNone(title)
-                self.assertFalse(title.group(1).startswith('[mindupload]'))
+                self.assertFalse(title.group(1).strip().lower().startswith('[mindupload]'))
         # The participation page opens issues/new with a prefilled title and body.
         self.assertRegex(read('.github/ISSUE_TEMPLATE/config.yml'), r'(?m)^blank_issues_enabled: true$')
 
-    def test_guide_links_every_form(self):
-        guide = read('CONTRIBUTING.md')
-        linked = set(re.findall(r'issues/new\?template=([\w.-]+)', guide))
-        self.assertEqual(linked, {form.name for form in self.forms()})
+    def test_guide_links_every_form_in_both_languages(self):
+        expected = {form.name for form in self.forms()}
+        for language, half in zip(('en', 'ja'), halves(read('CONTRIBUTING.md'))):
+            with self.subTest(language=language):
+                linked = set(re.findall(r'issues/new\?template=([\w.-]+)', half))
+                self.assertEqual(linked, expected)
 
 
 if __name__ == '__main__':
