@@ -5,8 +5,9 @@ body[data-page="contribute/index"] .ch-hero h1{margin-top:0}
 body[data-page="contribute/index"] code{overflow-wrap:anywhere}
 
 /* ---------- instruction: shown like a terminal line, on the dark band colours in both themes ---------- */
-.join-prompt{max-width:calc(var(--measure) + 46px);margin:24px 0 16px;padding:18px 22px;border:1px solid var(--hero-line);border-radius:var(--radius);
-  background:var(--hero-bg);color:var(--hero-body);box-shadow:var(--shadow)}
+.join-prompt{max-width:calc(var(--measure) + 46px);margin:24px 0 16px;padding:20px 24px;border:1px solid rgba(94,234,212,.28);border-radius:var(--radius);
+  background:radial-gradient(90% 120% at 100% 0%,rgba(45,212,191,.16),transparent 60%),var(--hero-bg);color:var(--hero-body);
+  box-shadow:var(--shadow),0 0 0 4px rgba(45,212,191,.06)}
 .join-prompt h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:var(--hero-muted);font:600 .74rem/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase}
 :root:lang(ja) .join-prompt h2{font-size:.8rem;letter-spacing:.03em}
 .join-prompt h2::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--hero-accent);box-shadow:0 0 0 4px rgba(94,234,212,.16)}
@@ -23,19 +24,19 @@ body[data-page="contribute/index"] code{overflow-wrap:anywhere}
 :is(.join-actions,.join-status-toolbar,.join-artifacts) a,
 .join-challenge-form a,.join-task>p>a,.join-note p>a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .join-shortcuts{gap:8px;margin-top:16px}
-.join-shortcuts a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line-strong);border-radius:999px;
-  background:var(--surface);font-size:.86rem;font-weight:600;line-height:1.4;text-decoration:none}
+.join-shortcuts a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);font-size:.86rem;font-weight:600;line-height:1.4;text-decoration:none;box-shadow:var(--shadow-sm)}
 .join-shortcuts a:hover{border-color:var(--accent)}
 .join-feedback{display:block;color:var(--ink);font-size:.9rem}
 .join-feedback:not(:empty){margin-top:8px}
 
 /* ---------- three ways to join: the agent instruction takes the tall left column ---------- */
 .join-modes{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto;gap:16px;margin-top:4px}
-.join-mode{display:flex;flex-direction:column;min-width:0;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);
-  box-shadow:var(--shadow-sm)}
-.join-mode-primary{grid-row:span 2;border-color:var(--accent-line);box-shadow:0 0 0 1px var(--accent-line),var(--shadow)}
+.join-mode{display:flex;flex-direction:column;min-width:0;padding:24px 26px;border-radius:var(--radius-lg)}
+.join-mode-primary{--panel-edge:var(--edge-hi);grid-row:span 2;box-shadow:var(--shadow)}
 .join-mode :is(.door-step,.join-mode-step){margin-bottom:8px;color:var(--accent);font-size:.82rem;font-weight:650;line-height:1.5}
 .join-mode>:is(h2,h3){margin:0 0 8px;font-size:1.14rem;line-height:1.42}
+:root:lang(ja) .join-mode>:is(h2,h3){font-size:1.14rem;line-height:1.5}
 .join-mode>p{max-width:none;margin:0 0 14px;font-size:.92rem;line-height:1.7}
 .join-mode .join-prompt{max-width:none;margin:6px 0 0}
 .join-mode .join-actions{margin-top:auto}
@@ -55,9 +56,8 @@ body[data-page="contribute/index"] code{overflow-wrap:anywhere}
 .join-status-toolbar{margin:20px 0;padding:10px 0;border-block:1px solid var(--line-strong)}
 .join-status-toolbar p{flex:1 1 17rem;max-width:none;margin:0}
 .join-task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.join-task{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);
-  background:var(--surface);box-shadow:var(--shadow-sm);scroll-margin-top:8px}
-.join-task:target{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.join-task{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:24px 26px;border-radius:var(--radius-lg);scroll-margin-top:8px}
+.join-task:target{--panel-edge:linear-gradient(var(--accent),var(--accent));box-shadow:0 0 0 1px var(--accent),var(--shadow)}
 .join-task h3{margin:0 0 8px;font-size:1.14rem;line-height:1.45;overflow-wrap:anywhere}
 .join-task h3 a{color:var(--ink);text-decoration:none}
 .join-task h3 a:hover{color:var(--accent);text-decoration:underline}

@@ -405,7 +405,7 @@ def chapter_stepper(key, lang):
         return ''
     links = ''.join(
         f'<a href="{page_url(k, lang)}"' + (' aria-current="step"' if k == key else '')
-        + f'><span class="step-num">{i + 1:02d}</span><span class="step-label">{H(CHAPTER_STEP_JA[i] if lang == "ja" else en)}</span></a>'
+        + f'><span class="step-num">{i + 1}.</span> <span class="step-label">{H(CHAPTER_STEP_JA[i] if lang == "ja" else en)}</span></a>'
         for i, (k, _cja, _cen, _ja, en) in enumerate(CHAPTER_FLOW))
     label = 'ガイドの読書ステップ' if lang == 'ja' else 'Guide reading steps'
     return f'<nav class="chapter-stepper" aria-label="{label}" data-no-terms="true">{links}</nav>'
@@ -469,11 +469,11 @@ def build_page(key,p,lang):
     primary_nav = header_nav(key, lang, is_project)
     has_sidebar_toc = key != 'index' and not p.get('project_index')
     refs_item = f'<li><a href="#references">{"参考文献" if lang == "ja" else "References"}</a></li>' if used else ''
-    # The contents stay open in the HTML; on narrow screens site.js folds them into the summary row.
+    # The contents stay open in the HTML. Their label is the summary: the rail's heading on wide screens,
+    # and the row that folds them away on narrow ones (site.js).
     toc_label = 'このページの内容' if lang == 'ja' else 'On this page'
-    toc_count = len(p['sections']) + (1 if used else 0)
-    toc=(f'<details class="toc-details" open><summary class="toc-summary" data-no-terms="true">{toc_label}<span class="toc-count">{toc_count}</span></summary>'
-         '<nav class="toc" aria-label="'+('目次' if lang=='ja' else 'On this page')+f'"><span class="tag">{toc_label}</span><ol>'+''.join(f'<li><a href="#{s["id"]}">{H(s["title"][lang])}</a></li>' for s in p['sections'])+refs_item+'</ol></nav></details>')
+    toc=(f'<details class="toc-details" open><summary class="toc-summary" data-no-terms="true">{toc_label}</summary>'
+         '<nav class="toc" aria-label="'+('目次' if lang=='ja' else 'On this page')+'"><ol>'+''.join(f'<li><a href="#{s["id"]}">{H(s["title"][lang])}</a></li>' for s in p['sections'])+refs_item+'</ol></nav></details>')
     if not has_sidebar_toc:
         toc = ''
     schema={'@context':'https://schema.org','@type':'WebSite' if key=='index' else 'Article','name':SITE_TITLE if key=='index' else title,'headline':title,'description':desc,'url':BASE+path,'inLanguage':lang,'dateModified':DATE,'author':{'@type':'Person','name':'yasufumi-nakata','url':'https://github.com/yasufumi-nakata'},'isPartOf':{'@type':'WebSite','name':SITE_TITLE,'url':BASE+'/'},'citation':[REFS[k]['url'] for k in used if REFS[k].get('url')]}

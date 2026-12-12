@@ -2,23 +2,25 @@
 
 /* ---------- four-stage path ---------- */
 .distance-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:22px 0;padding:0;
-  border:1px solid var(--line);border-radius:var(--radius);background:var(--line);overflow:hidden;list-style:none;counter-reset:distance;box-shadow:var(--shadow-sm)}
+  border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--line);overflow:hidden;list-style:none;counter-reset:distance;box-shadow:var(--shadow-sm)}
 .distance-path>li{min-width:0;margin:0;padding:18px 20px;background:var(--surface);counter-increment:distance}
-.distance-path>li::before{content:counter(distance,decimal-leading-zero);display:block;margin-bottom:10px;color:var(--muted);font:600 .74rem/1 var(--mono);letter-spacing:.14em}
+.distance-path>li::before{content:counter(distance,decimal-leading-zero);display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin-bottom:12px;border-radius:50%;
+  background:var(--accent-subtle);color:var(--accent);font:700 .74rem/1 var(--mono)}
 .distance-path span{display:block;color:var(--accent);font-size:.84rem;font-weight:700}
 .distance-path h3{margin:4px 0 6px;font-size:1rem;line-height:1.5}
 .distance-path p{margin:0;font-size:.88rem;line-height:1.66}
 
 /* ---------- evidence-based score ---------- */
-.progress-summary{margin:22px 0;padding:24px 28px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow)}
+.progress-summary{--panel-edge:var(--edge-hi);margin:22px 0;padding:26px 30px;border-radius:var(--radius-lg);box-shadow:var(--shadow)}
 .progress-summary>h3{margin:0;color:var(--muted);font:600 .74rem/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 :root:lang(ja) .progress-summary>h3{font-size:.8rem;letter-spacing:.04em}
-.progress-summary .progress-number{margin:6px 0 14px;color:var(--ink);font-size:clamp(2.8rem,6vw,4rem);font-weight:700;line-height:1;letter-spacing:-.03em}
+.progress-summary .progress-number{width:fit-content;margin:8px 0 16px;color:var(--ink);font-size:clamp(3.2rem,7vw,5rem);font-weight:800;line-height:1;letter-spacing:-.045em;
+  background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .progress-summary progress{display:block;width:100%;height:10px;margin:0 0 16px;border:0;border-radius:999px;background:var(--surface-2);
   accent-color:var(--accent);-webkit-appearance:none;-moz-appearance:none;appearance:none;overflow:hidden}
 .progress-summary progress::-webkit-progress-bar{border-radius:999px;background:var(--surface-2)}
-.progress-summary progress::-webkit-progress-value{border-radius:999px;background:var(--accent)}
-.progress-summary progress::-moz-progress-bar{border-radius:999px;background:var(--accent)}
+.progress-summary progress::-webkit-progress-value{border-radius:999px;background:var(--grad)}
+.progress-summary progress::-moz-progress-bar{border-radius:999px;background:var(--grad)}
 .progress-summary :is(p,ul){max-width:var(--measure);font-size:.92rem}
 .progress-summary>:last-child{margin-bottom:0}
 .score-item{margin:0;padding:0 12px;border:0;border-bottom:1px solid var(--line);scroll-margin-top:8px}
@@ -34,9 +36,8 @@ h3+.score-item{border-top:1px solid var(--line-strong)}
 .route-question{margin:-6px 0 12px;color:var(--ink);font-size:.94rem;font-weight:600;line-height:1.55}
 .research-routes{margin:28px 0;overflow-wrap:anywhere}
 .route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.research-routes .route-card{min-width:0;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
-  box-shadow:var(--shadow-sm);scroll-margin-top:8px}
-.research-routes .route-card:target{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.research-routes .route-card{min-width:0;padding:24px 26px;border-radius:var(--radius-lg);scroll-margin-top:8px}
+.research-routes .route-card:target{--panel-edge:linear-gradient(var(--accent),var(--accent));box-shadow:0 0 0 1px var(--accent),var(--shadow)}
 .route-overview .route-card{display:flex;flex-direction:column}
 .research-routes .route-number{margin:0 0 8px;color:var(--accent);font:600 .74rem/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .research-routes .route-card h3{margin:0 0 14px;font-size:1.14rem;line-height:1.48}
@@ -50,11 +51,11 @@ h3+.score-item{border-top:1px solid var(--line-strong)}
 .research-routes .route-card-link{margin:16px 0 0;font-size:.88rem}
 .route-overview .route-card-link{margin-top:auto;padding-top:14px}
 .research-routes :is(.route-card-link,.route-actions,.acquisition-foundation>p:last-child) a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.research-routes .acquisition-foundation{margin-top:16px;border-style:dashed;border-color:var(--line-strong);box-shadow:none}
+.research-routes .acquisition-foundation{--panel-edge:repeating-linear-gradient(90deg,var(--line-strong) 0 8px,transparent 8px 14px);margin-top:16px;box-shadow:none}
 .research-routes .acquisition-foundation>p:last-child{margin:12px 0 0;font-size:.88rem}
 .acquisition-foundation .route-steps,.route-details .route-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
 :is(.acquisition-foundation,.route-details) .route-steps>li{padding-bottom:0}
-.research-routes .route-convergence{margin-top:16px;padding:22px 24px;border:1px solid var(--accent-line);border-radius:var(--radius);background:var(--accent-subtle)}
+.research-routes .route-convergence{margin-top:16px;padding:24px 26px;border:1px solid var(--accent-line);border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--accent-subtle),var(--surface) 130%)}
 .research-routes .route-convergence h3{margin:0 0 10px;font-size:1.1rem;line-height:1.5}
 .research-routes .route-convergence p{max-width:var(--measure);margin:0 0 10px;font-size:.94rem}
 .research-routes .route-actions{display:flex;flex-wrap:wrap;gap:0 24px;font-size:.9rem}

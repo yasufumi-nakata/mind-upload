@@ -3,7 +3,7 @@
 /* ---------- figures ---------- */
 .research-figure{margin:36px 0;padding:0;border:0;border-radius:0;background:transparent}
 .research-figure>a{display:block;border-radius:var(--radius)}
-.research-figure img{display:block;width:100%;height:auto;max-height:690px;object-fit:contain;border-radius:var(--radius)}
+.research-figure img{display:block;width:100%;height:auto;max-height:690px;object-fit:contain;border-radius:var(--radius);box-shadow:var(--shadow-sm)}
 /* Journal plates get a frame; the site's own schematics already draw one. */
 .research-figure img:not([src$=".svg"]){padding:12px;border:1px solid var(--line);background:#ffffff}
 .research-figure figcaption{max-width:78ch;margin-top:12px;color:var(--muted);font-size:.86rem;line-height:1.65}
@@ -68,7 +68,7 @@
 }
 
 /* ---------- calculators ---------- */
-.calculator{margin:1.6em 0;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-sm)}
+.calculator{margin:1.6em 0;padding:24px 26px;border-radius:var(--radius-lg)}
 .calculator>h3{margin-top:0}
 .calc-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;align-items:end}
 #calc-result,#acq-result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin-top:18px;padding:18px 0 4px;border-top:1px solid var(--line)}
@@ -102,8 +102,9 @@
 .remaining-tasks li:target{background:var(--accent-subtle);box-shadow:-8px 0 0 var(--accent-subtle),8px 0 0 var(--accent-subtle)}
 .task-id{margin-right:6px;color:var(--accent);font:700 .78rem/1.5 var(--mono)}
 .dashboard-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;margin:22px 0}
-.dashboard-totals p{margin:0;padding:12px 0 0;border-top:2px solid var(--ink);color:var(--muted);font-size:.86rem;line-height:1.5}
-.dashboard-totals strong{display:block;color:var(--ink);font-size:2rem;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.dashboard-totals p{margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--muted);font-size:.86rem;line-height:1.5;box-shadow:var(--shadow-sm)}
+.dashboard-totals strong{display:block;width:fit-content;color:var(--ink);font-size:2.2rem;font-weight:750;line-height:1.15;letter-spacing:-.03em;
+  background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
 /* ---------- 2050 horizon ---------- */
 .horizon{grid-template-columns:repeat(5,minmax(0,1fr))}
