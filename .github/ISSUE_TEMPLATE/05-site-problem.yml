@@ -3,6 +3,11 @@ description: "リンク切れ、表示や計算機の不具合、アクセシビ
 title: "[サイト不具合] "
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        セキュリティに関わる問題は、このフォームではなく [セキュリティポリシー](https://github.com/yasufumi-nakata/mind-upload/security/policy) の手順で報告してください。
+        Report security problems through the [security policy](https://github.com/yasufumi-nakata/mind-upload/security/policy), not this form.
   - type: input
     id: url
     attributes:
