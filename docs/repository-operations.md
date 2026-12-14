@@ -43,7 +43,7 @@ mind-upload.com と公式リポジトリの状態を毎日点検し、問題を�
 
 - `main` へのマージ・push、PR のマージやクローズ
 - Issue へのコメント、ラベルの変更、クローズ
-- 参加提案の採用・見送り・公開（`reviewer.mjs adopt`・`decline`・`publish`）
+- 参加提案の採用・見送り・公開（`reviewer.mjs adopt`・`decline`・`decide`・`publish`）
 - GitHub・Cloudflare・DNS の設定の変更
 - ブランチ・作業ツリー・stash の削除（その日に自分が作った作業ツリーを除きます）
 - 外部データのダウンロード、有料 API の利用

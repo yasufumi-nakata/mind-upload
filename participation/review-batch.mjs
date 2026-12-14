@@ -1,7 +1,7 @@
 // Editor-side review sheet for encrypted notes. It reads the public ledger from a git ref or a folder,
 // decrypts each note on this device with the editor's private JWK, checks it against its ledger record,
 // and writes review.json and review.md to a folder outside the repository. Nothing is sent to GitHub;
-// decisions are still submitted one by one with reviewer.mjs adopt or decline.
+// decisions are submitted with reviewer.mjs adopt or decline, or several at once with reviewer.mjs decide.
 import { spawnSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve } from "node:path";
@@ -19,7 +19,7 @@ export const help = `編集者用の一括確認（Node.js 18以降、Git）
       [--state pending|adopted|declined|published|all] [--ref origin/participation-ledger | --ledger-dir <フォルダー>]
 
 公開台帳の提案を手元で復号し、確認表（review.json と review.md）を --out に保存します。
-GitHub への送信は行いません。採否は reviewer.mjs の adopt・decline で送ります。
+GitHub への送信は行いません。採否は reviewer.mjs の adopt・decline、または複数件を decide で送ります。
 復号した本文を含むため、--out にはリポジトリの外のフォルダーを指定してください。`;
 
 export class BatchError extends Error {}

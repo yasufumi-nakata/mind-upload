@@ -5,7 +5,7 @@ import {createCipheriv, createDecipheriv, createPrivateKey, createPublicKey, pri
 import {before, test} from "node:test";
 import {fileURLToPath} from "node:url";
 import {commitmentFor, openNote, sealNote, validateEnvelope} from "../participation/seal.mjs";
-import {runReviewer} from "../participation/reviewer.mjs";
+import {batchInterval, maxBatch, runReviewer} from "../participation/reviewer.mjs";
 
 const kid = "editor-test";
 const note = {locator: "evidence-example", observation: "参加者の分割ごとに合成結果が変わりました。",
@@ -180,4 +180,77 @@ test("publication of a note from an earlier catalogue version checks that versio
   assert.equal(sent.length, 0);
   await publish(registry("evidence-earlier"));
   assert.equal(sent.at(-1).payload.locator, "evidence-earlier");
+});
+
+test("batch decisions are checked against the ledger before any is sent, and sent only with confirmation", async () => {
+  const ids = ["11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222",
+    "33333333-3333-4333-8333-333333333333"];
+  const records = Object.fromEntries(ids.map(id => [id, {note_id: id, project: "neurocore", state: "pending",
+    envelope, commitment: envelope.commitment}]));
+  const decisions = [{note_id: ids[0], decision: "adopt"}, {note_id: ids[1], decision: "decline"},
+    {note_id: ids[2], decision: "adopt"}];
+  const sent = [], shown = [], waits = [];
+  let failAt = -1;
+  const io = {
+    ledger: path => {
+      const record = records[path.replace(/^notes\/|\.json$/gu, "")];
+      if (!record) throw new Error("missing");
+      return record;
+    },
+    decisionsFromFile: () => structuredClone(decisions),
+    send: request => {
+      if (sent.length === failAt) throw new Error("network");
+      sent.push(request);
+      return "issue-" + sent.length;
+    },
+    show: value => shown.push(value), wait: ms => {waits.push(ms);}, keyFromFile: () => assert.fail("no key is read"),
+  };
+  const run = (...args) => runReviewer(["decide", ...args], io);
+
+  await run("decisions.json");
+  assert.equal(sent.length, 0);
+  assert.deepEqual(JSON.parse(shown[0]), {decisions: 3, adopt: 2, decline: 1, send: false, interval_seconds: 15});
+
+  await run("decisions.json", "--confirm-send");
+  assert.deepEqual(sent.map(r => [r.note_id, r.decision]), decisions.map(d => [d.note_id, d.decision]));
+  for (const request of sent) {
+    assert.deepEqual(Object.keys(request).sort(), ["v", "id", "kind", "note_id", "decision"].sort());
+    assert.equal(request.kind, "review");
+  }
+  assert.deepEqual(waits, [batchInterval, batchInterval]);
+
+  // One decided note blocks the whole run before anything is sent.
+  sent.length = 0;
+  records[ids[2]] = {...records[ids[2]], state: "adopted"};
+  await assert.rejects(run("decisions.json", "--confirm-send"), /33333333/u);
+  assert.equal(sent.length, 0);
+  records[ids[2]] = {...records[ids[2]], state: "pending"};
+
+  // A failed send stops the run and lists the unsent decisions.
+  failAt = 1;
+  shown.length = 0;
+  await assert.rejects(run("decisions.json", "--confirm-send"), /1件を送信した後に停止/u);
+  assert.equal(sent.length, 1);
+  assert.deepEqual(JSON.parse(shown.at(-1)).unsent.map(d => d.note_id), ids.slice(1));
+  failAt = -1;
+
+  // Malformed files, extra fields that could carry note text, duplicates, unknown flags and oversize batches.
+  sent.length = 0;
+  const reject = async (list, ...flags) => {
+    io.decisionsFromFile = () => list;
+    await assert.rejects(run("decisions.json", ...flags));
+  };
+  await reject({});
+  await reject([]);
+  await reject([{note_id: ids[0], decision: "publish"}]);
+  await reject([{note_id: "not-an-id", decision: "adopt"}]);
+  await reject([{note_id: ids[0], decision: "adopt", observation: "本文"}]);
+  await reject([decisions[0], decisions[0]]);
+  await reject(decisions, "--confirm-publication");
+  await reject(Array.from({length: maxBatch + 1}, (_, i) =>
+    ({note_id: "44444444-4444-4444-8444-" + String(i).padStart(12, "0"), decision: "decline"})));
+  io.decisionsFromFile = () => decisions;
+  await assert.rejects(runReviewer(["decide"], io));
+  await assert.rejects(run("--confirm-send"));
+  assert.equal(sent.length, 0);
 });
