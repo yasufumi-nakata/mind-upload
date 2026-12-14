@@ -7,6 +7,8 @@ import {openNote, validateEnvelope, validProposalText} from "./seal.mjs";
 const repo = "yasufumi-nakata/mind-upload";
 const branch = "participation-ledger";
 const states = ["pending", "adopted", "declined", "published"];
+export const maxBatch = 30;
+export const batchInterval = 15000;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const help = `編集者用コマンド（Node.js 18以降とGitHub CLI）
 
@@ -14,11 +16,15 @@ const help = `編集者用コマンド（Node.js 18以降とGitHub CLI）
   node participation/reviewer.mjs inspect <提案ID> --key <手元の秘密JWKファイル>
   node participation/reviewer.mjs adopt <提案ID>
   node participation/reviewer.mjs decline <提案ID>
+  node participation/reviewer.mjs decide <判断ファイル> [--confirm-send]
   node participation/reviewer.mjs publish <提案ID> --key <手元の秘密JWKファイル> --confirm-publication
 
 list は初期状態で編集待ちと採用済みの提案を表示します。
 inspect は暗号文を手元で復号し、原稿をこの端末に表示します。
 adopt と decline は判断を公式リポジトリに送信します。
+decide は判断ファイル（[{"note_id": "<提案ID>", "decision": "adopt"}, ...]、decision は adopt か decline）の
+全件を台帳と照合します。--confirm-send がなければ予定だけを表示し、何も送信しません。
+指定すると1件ずつ15秒の間隔を空けて送信します。1回に送れるのは30件までです。
 publish は採用後に使います。確認フラグを指定すると、復号した原稿と検証用のsaltが公開Issueに掲載されます。
 送信後は受付Issueと台帳で判定結果をご確認ください。`;
 
@@ -103,11 +109,88 @@ async function checkPublication(record, payload, ledger) {
   }
 }
 
+async function readDecisions(file) {
+  try { return JSON.parse(await readFile(file, "utf8")); }
+  catch { throw new ReviewError("判断ファイルを読み取れませんでした。JSON の配列でご用意ください。"); }
+}
+
+export function checkDecisions(list) {
+  if (!Array.isArray(list) || list.length === 0)
+    throw new ReviewError("判断ファイルは、1件以上の判断を含む JSON の配列にしてください。");
+  if (list.length > maxBatch)
+    throw new ReviewError("1回に送れる判断は" + maxBatch + "件までです。判断ファイルを分けてください。");
+  const seen = new Set();
+  return list.map((item, index) => {
+    const where = (index + 1) + "件目";
+    if (!item || typeof item !== "object" || Array.isArray(item) ||
+        Object.keys(item).sort().join(",") !== "decision,note_id")
+      throw new ReviewError(where + "は note_id と decision の2項目だけにしてください（本文は書かないでください）。");
+    if (typeof item.note_id !== "string" || !uuid.test(item.note_id))
+      throw new ReviewError(where + "の提案IDの形式が正しくありません。");
+    if (!["adopt", "decline"].includes(item.decision))
+      throw new ReviewError(where + "の decision は adopt か decline にしてください。");
+    if (seen.has(item.note_id)) throw new ReviewError(where + "の提案IDが重複しています：" + item.note_id);
+    seen.add(item.note_id);
+    return {note_id: item.note_id, decision: item.decision};
+  });
+}
+
+// Checks every decision against the ledger before anything is sent, then sends them one at a time
+// with a pause, so the intake workflow is not asked to write the ledger many times at once.
+// A failure stops the run and lists what was sent, so the rest can be resent after checking the ledger.
+async function runBatch(flags, {ledger, decisionsFromFile, send, show, wait}) {
+  const [file, ...rest] = flags;
+  if (!file || file.startsWith("--") || rest.length > 1 || (rest.length && rest[0] !== "--confirm-send"))
+    throw new ReviewError(help);
+  const confirmed = rest[0] === "--confirm-send";
+  const decisions = checkDecisions(await decisionsFromFile(file));
+  for (const item of decisions) {
+    let record;
+    try { record = await ledger("notes/" + item.note_id + ".json"); }
+    catch (e) {
+      if (e instanceof ReviewError) throw e;
+      throw new ReviewError("台帳に提案が見つかりません：" + item.note_id + "（何も送信していません）");
+    }
+    if (record?.note_id !== item.note_id || record.state !== "pending")
+      throw new ReviewError("確認待ちではない提案が含まれています：" + item.note_id + "（何も送信していません）");
+    if (!validateEnvelope(record.envelope, record.envelope?.kid) ||
+        (record.commitment !== undefined && record.commitment !== record.envelope.commitment))
+      throw new ReviewError("台帳の暗号文または原稿ハッシュを確認できません：" + item.note_id + "（何も送信していません）");
+  }
+  const count = decision => decisions.filter(d => d.decision === decision).length;
+  show(safeDisplay({decisions: decisions.length, adopt: count("adopt"), decline: count("decline"),
+    send: confirmed, interval_seconds: batchInterval / 1000}));
+  if (!confirmed) {
+    show("送信していません。内容を確かめてから --confirm-send を付けて実行してください。");
+    return;
+  }
+  const sent = [];
+  for (const [index, item] of decisions.entries()) {
+    if (index > 0) await wait(batchInterval);
+    let issue;
+    try {
+      issue = await send({v: 2, id: randomUUID(), kind: "review", note_id: item.note_id, decision: item.decision});
+    } catch (e) {
+      show(safeDisplay({sent, unsent: decisions.slice(index)}));
+      throw new ReviewError((e instanceof ReviewError ? e.message + "\n" : "") + sent.length +
+        "件を送信した後に停止しました。未送信の判断は、台帳で状態を確かめてから送り直してください。");
+    }
+    sent.push({...item, issue});
+    show("編集判断の受付Issue　" + issue + "（" + item.decision + "　" + item.note_id + "）");
+  }
+  show(sent.length + "件を送信しました。受付Issueと台帳で判定結果をご確認ください。");
+}
+
 export async function runReviewer(args, {
   ledger = readLedger, keyFromFile = readKey, send = submit, show = value => console.log(value),
+  decisionsFromFile = readDecisions, wait = ms => new Promise(done => setTimeout(done, ms)),
 } = {}) {
   const [command, id, ...flags] = args;
   if (!command || command === "--help" || command === "-h") { show(help); return; }
+  if (command === "decide") {
+    await runBatch(id === undefined ? flags : [id, ...flags], {ledger, decisionsFromFile, send, show, wait});
+    return;
+  }
   if (command === "list") {
     if (flags.length || (id && id !== "all" && !states.includes(id))) throw new ReviewError(help);
     const state = await ledger("state.json");
