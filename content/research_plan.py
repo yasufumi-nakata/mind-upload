@@ -100,7 +100,7 @@ _later = (
      ('別チームが人の統合結果を追試します。許容誤差，未検証範囲，費用，遅延，再開条件を公開し，他の必須項目も満たします。', 'An independent team replicates the integrated human result; publish tolerances, untested scope, cost, latency and restart conditions, with every other required item met.'), ('R09','R10','R11','R12')),
 )
 ITEMS += tuple(item(k,s,p,t,scope,c,'not_assessed',
-    ('初期採点では，この全条件を満たす証拠の項目別審査を行っていません。実証の不存在を断定する状態ではありません。', 'This initial review has not audited evidence against every condition of this item. This is not a claim that no demonstration exists.'), (), tasks, tuple(ROUTE_NAMES), 'M3 / M4' if s=='S3' else None)
+    ('初期採点では項目別の審査を待つ段階です。審査では、各条件を満たす証拠を原著と公開データで照合します。', 'This item awaits individual review. The review will compare evidence for each condition against primary sources and public data.'), (), tasks, tuple(ROUTE_NAMES), 'M3 / M4' if s=='S3' else None)
     for k,s,p,t,scope,c,tasks in _later)
 
 STATUS = {'met': ('達成済み', 'Met'), 'not_met': ('確認範囲で未達成', 'Not met in reviewed evidence'), 'not_assessed': ('未評価', 'Not assessed')}
@@ -182,14 +182,14 @@ def crosswalk(lang, collapsed=False):
 def score_ledger(lang):
     n=_n(lang); parts=[progress_summary(lang)]
     intro=(
-        '分母は100点で固定し，達成済みの項目だけを加点します。初期評価は基礎4項目の10点です。M1〜M4の35点は確認した文献では全条件未達成です。後半の55点は今回の項目別審査が未実施で，分母から除きません。',
-        'The denominator is fixed at 100; only met items earn points. The initial score is 10 for four foundations. The reviewed evidence does not meet every M1–M4 condition (35 points). Later criteria (55 points) have not yet received an item-by-item evidence audit and remain in the denominator.')
+        '分母は100点で固定し、達成した項目を加点します。初期評価は基礎4項目の10点です。次の35点はM1〜M4で、それぞれの必須条件をすべて満たすと加点します。残り55点は項目別の審査を待つ「未評価」として分母に含めます。',
+        'The denominator stays at 100. Four foundational results earned 10 points in the initial assessment. The next 35 points are available as each of M1–M4 meets all its required conditions. The remaining 55 points await individual assessment and stay in the denominator.')
     parts.append('<p>'+intro[n]+'</p><p>'+(
         '配点は編集上の判断です。要素技術20点，個体情報・記憶25点，全脳継続動作25点，人での統合と独立検証30点とし，個体の記憶と全工程の対応を重く扱いました。文献から測定された重要度ではありません。各項目は公開資料で条件を検証できることを最低条件とします。データ・コードの制約も明記します。',
         'Weights are editorial: 20 points for components, 25 for individual information and memory, 25 for sustained whole-brain function, and 30 for human integration and independent validation. They prioritize individual memory and end-to-end correspondence; they are not empirically measured importance weights. Every item requires public evidence adequate to assess its criteria, with any data/code restrictions stated.')[n]+'</p>')
     for st in STAGES:
         subset=[x for x in ITEMS if x['stage']==st['id']]; earned=sum(x['points'] for x in subset if x['status']=='met'); total=sum(x['points'] for x in subset)
-        state=('完了','Complete') if stage_complete(st['id']) else ('未完了','Incomplete')
+        state=('必須条件を達成','Required criteria met') if stage_complete(st['id']) else ('次に確かめる条件あり','Further criteria to verify')
         parts.append(f'<h3>{st["title"][n]}：{earned:g}/{total:g}'+('点' if n==0 else ' points')+f' · {state[n]}</h3>')
         for x in subset:
             refs=''.join('[['+r+']]' for r in x['refs'])

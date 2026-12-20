@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate local navigation, citations, assets and bilingual page metadata."""
 import json
+import os
 import re
 import runpy
 from html.parser import HTMLParser
@@ -258,8 +259,18 @@ def glossary_errors(documents):
     return errors
 
 
+def site_html_files(root):
+    """Keep private worktrees out of this checkout's HTML and reference checks."""
+    for directory, children, files in os.walk(root):
+        if Path(directory) == root:
+            children[:] = [d for d in children if d not in {'.git', '.claude', '.mindupload'}]
+        for name in files:
+            if name.endswith('.html'):
+                yield Path(directory) / name
+
+
 def main():
-    files = sorted(ROOT.rglob('*.html'))
+    files = sorted(site_html_files(ROOT))
     page_sources = runpy.run_path(str(ROOT/'content/site_content.py'))['PAGES']
     docs = {p.resolve(): Document(p) for p in files}
     errors, warnings = [], []

@@ -94,15 +94,14 @@ DOMAINS = [{'key': 'structure',
              'Test long runs and state save/resume with sensory feedback and learning.'))},
  {'key': 'validation',
   'title': ('「その個体」を確かめる', 'Validate the original individual'),
-  'status': ('枠組みあり・統合未実証', 'Frameworks; integrated goal unmet'),
+  'status': ('人工回路での比較法', 'Tests on synthetic circuits'),
   'short': ('人工回路の復元比較と機能テスト', 'Synthetic reconstruction and functional tests'),
   'next': ('個体固有の記憶を含む全工程の検証', 'Validate the full chain, including individual memory'),
   'evidence': ('Brain Emulation '
-               'Challengeは正解既知の人工回路で復元法を比較する枠組みです。忠実度研究は用途に応じた機能テストを提案します。本サイトで確認した文献では、人の個体固有の記憶を保持する全脳再現は実証されていません。',
+               'Challengeは正解既知の人工回路で復元法を比較する枠組みです。忠実度研究は用途に応じた機能テストを提案します。この枠組みを人の全脳に広げるには、生前の記録と照合し、その人が覚えた内容を再現できるか確かめます。',
                'The Brain Emulation Challenge compares reconstruction methods on synthetic circuits with known '
-               'ground truth. Fidelity research proposes purpose-dependent functional tests. The reviewed '
-               'literature does not demonstrate whole-brain reproduction retaining a human individual’s '
-               'memories.'),
+               'ground truth. Fidelity research proposes purpose-dependent functional tests. Extending this approach to a whole human brain '
+               'requires comparison with records from life to test whether the model reproduces what the person learned.'),
   'refs': '[[CCCHALLENGE]][[XKB4CG64]][[REPORTFINAL]]',
   'tasks': (('平均・他個体モデルを対照に、モデル調整に使わない個体固有の応答・記憶で盲検評価する。',
              'Use average and other-individual controls; evaluate held-out individual responses and memories '

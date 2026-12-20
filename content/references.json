@@ -5152,5 +5152,418 @@
     "fulltext_status": "text",
     "citation_eligible": true,
     "reading_status": "fulltext_reviewed"
+  },
+  "LESAR2021_LARVAE": {
+    "id": "LESAR2021_LARVAE",
+    "title": "Switch-like and persistent memory formation in individual Drosophila larvae",
+    "authors": [
+      "Amanda Lesar",
+      "Javan Tahir",
+      "Jason Wolk",
+      "Marc Gershow"
+    ],
+    "year": "2021",
+    "doi": "10.7554/eLife.70317",
+    "venue": "eLife",
+    "volume": "10",
+    "issue": "",
+    "pages": "e70317",
+    "type": "journalArticle",
+    "url": "https://doi.org/10.7554/eLife.70317",
+    "category": "記憶・可塑性",
+    "publication_status": "peer_reviewed",
+    "author_display": [
+      "Lesar A",
+      "Tahir J",
+      "Wolk J",
+      "Gershow M"
+    ],
+    "bibtex_authors": [
+      "Lesar, Amanda",
+      "Tahir, Javan",
+      "Wolk, Jason",
+      "Gershow, Marc"
+    ],
+    "search_aliases": [
+      "幼虫",
+      "匂い",
+      "選択",
+      "個体差",
+      "CO₂",
+      "CO2",
+      "odor",
+      "retention",
+      "ショウジョウバエ",
+      "嗅覚",
+      "Drosophila",
+      "fruit fly",
+      "odour"
+    ],
+    "metadata_verified": "Crossref and full-text front matter, 2026-12-21",
+    "accessed": "2026-12-21",
+    "fulltext_status": "pdf",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed",
+    "review_scope": {
+      "ja": "本文と方法を読み、図2・4の図像と説明、表2の該当行を確認しました。図4の公開選択系列から、2回訓練の2群と5回訓練の1群を再集計しました。別添の装置資料と動画は対象外です。",
+      "en": "Read the text and methods, inspected Figures 2 and 4 and their captions, and checked the relevant rows of Table 2. Recomputed summaries from Figure 4 source data for both two-cycle groups and one five-cycle group. Separate apparatus files and videos were outside this review."
+    }
+  },
+  "SMITH2022_REVERSAL": {
+    "id": "SMITH2022_REVERSAL",
+    "title": "Idiosyncratic learning performance in flies",
+    "authors": [
+      "Matthew A.-Y. Smith",
+      "Kyle S. Honegger",
+      "Glenn Turner",
+      "Benjamin de Bivort"
+    ],
+    "year": "2022",
+    "doi": "10.1098/rsbl.2021.0424",
+    "venue": "Biology Letters",
+    "volume": "18",
+    "issue": "2",
+    "pages": "20210424",
+    "type": "journalArticle",
+    "url": "https://doi.org/10.1098/rsbl.2021.0424",
+    "category": "記憶・可塑性",
+    "publication_status": "peer_reviewed",
+    "author_display": [
+      "Smith MA-Y",
+      "Honegger KS",
+      "Turner G",
+      "de Bivort B"
+    ],
+    "bibtex_authors": [
+      "Smith, Matthew A.-Y.",
+      "Honegger, Kyle S.",
+      "Turner, Glenn",
+      "de Bivort, Benjamin"
+    ],
+    "search_aliases": [
+      "ハエ",
+      "逆転学習",
+      "個体差",
+      "匂い",
+      "reversal",
+      "odor",
+      "ショウジョウバエ",
+      "嗅覚",
+      "Drosophila",
+      "fruit fly",
+      "odour"
+    ],
+    "metadata_verified": "Crossref and full-text front matter, 2026-12-21",
+    "accessed": "2026-12-21",
+    "fulltext_status": "pdf",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed",
+    "review_scope": {
+      "ja": "著者公開の誌面本文と方法、図1・2の図像と説明を確認しました。Zenodoの図1の位置記録と解析コードを読み、図1eの相関を別実装で再計算しました。電子補足と図2の再計算は対象外です。",
+      "en": "Read the author-hosted journal text and methods, inspected Figures 1 and 2 and their captions, and recalculated the Figure 1e correlation in a separate implementation using the archived tracks and analysis code on Zenodo. The electronic supplement and reanalysis of Figure 2 were outside scope."
+    }
+  },
+  "CHURGIN2025_PREFERENCE": {
+    "id": "CHURGIN2025_PREFERENCE",
+    "title": "A neural correlate of individual odor preference in Drosophila",
+    "authors": [
+      "Matthew A Churgin",
+      "Danylo O Lavrentovich",
+      "Matthew A-Y Smith",
+      "Ruixuan Gao",
+      "Edward S Boyden",
+      "Benjamin L de Bivort"
+    ],
+    "year": "2025",
+    "doi": "10.7554/eLife.90511",
+    "venue": "eLife",
+    "volume": "12",
+    "issue": "",
+    "pages": "RP90511",
+    "type": "journalArticle",
+    "url": "https://doi.org/10.7554/eLife.90511",
+    "category": "同定・検証・逆問題",
+    "publication_status": "peer_reviewed",
+    "author_display": [
+      "Churgin MA",
+      "Lavrentovich DO",
+      "Smith MA-Y",
+      "Gao R",
+      "Boyden ES",
+      "de Bivort BL"
+    ],
+    "bibtex_authors": [
+      "Churgin, Matthew A",
+      "Lavrentovich, Danylo O",
+      "Smith, Matthew A-Y",
+      "Gao, Ruixuan",
+      "Boyden, Edward S",
+      "de Bivort, Benjamin L"
+    ],
+    "search_aliases": [
+      "匂い",
+      "嗅覚",
+      "個体差",
+      "好み",
+      "選好",
+      "ショウジョウバエ",
+      "Drosophila",
+      "fruit fly",
+      "odor",
+      "odour"
+    ],
+    "metadata_verified": "Crossref and full-text front matter, 2026-12-21",
+    "accessed": "2026-12-21",
+    "fulltext_status": "pdf",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed",
+    "review_scope": {
+      "ja": "書誌年は正式版の公開日（2025年3月11日）に従い、PDFの巻年表記は2023年です。本文と方法、図1・2および図2補足1の図像と説明で、測定順と別個体群の成績を確認しました。生画像の再解析は対象外です。",
+      "en": "The year follows the version of record published on 11 March 2025. The PDF labels the volume 2023. Read the text and methods and inspected Figures 1 and 2 and Figure 2 supplement 1 with captions for measurement order and separate test flies. Raw image analysis was outside scope."
+    }
+  },
+  "HUANG2024_DYNAMICS": {
+    "id": "HUANG2024_DYNAMICS",
+    "title": "Dopamine-mediated interactions between short- and long-term memory dynamics",
+    "authors": [
+      "Cheng Huang",
+      "Junjie Luo",
+      "Seung Je Woo",
+      "Lucas A. Roitman",
+      "Jizhou Li",
+      "Vincent A. Pieribone",
+      "Madhuvanthi Kannan",
+      "Ganesh Vasan",
+      "Mark J. Schnitzer"
+    ],
+    "year": "2024",
+    "doi": "10.1038/s41586-024-07819-w",
+    "venue": "Nature",
+    "volume": "634",
+    "issue": "8036",
+    "pages": "1141–1149",
+    "type": "journalArticle",
+    "url": "https://doi.org/10.1038/s41586-024-07819-w",
+    "category": "記憶・可塑性",
+    "publication_status": "peer_reviewed",
+    "author_display": [
+      "Huang C",
+      "Luo J",
+      "Woo SJ",
+      "Roitman LA",
+      "Li J",
+      "Pieribone VA",
+      "Kannan M",
+      "Vasan G",
+      "Schnitzer MJ"
+    ],
+    "bibtex_authors": [
+      "Huang, Cheng",
+      "Luo, Junjie",
+      "Woo, Seung Je",
+      "Roitman, Lucas A.",
+      "Li, Jizhou",
+      "Pieribone, Vincent A.",
+      "Kannan, Madhuvanthi",
+      "Vasan, Ganesh",
+      "Schnitzer, Mark J."
+    ],
+    "search_aliases": [
+      "嗅覚",
+      "匂い",
+      "消去",
+      "ドーパミン",
+      "キノコ体",
+      "再提示",
+      "extinction",
+      "ショウジョウバエ",
+      "Drosophila",
+      "fruit fly",
+      "odor",
+      "odour"
+    ],
+    "metadata_verified": "Crossref and full-text front matter, 2026-12-21",
+    "accessed": "2026-12-21",
+    "fulltext_status": "pdf",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed",
+    "review_scope": {
+      "ja": "本文と方法、図4・5の図像と説明、図5j・kの公開数値表を確認しました。再提示と測定の時点、行動と撮像の群を区別しました。別添のモデル資料、動画、電位記録の再解析は対象外です。",
+      "en": "Read the text and methods, inspected Figures 4 and 5 with captions, and checked source tables for panels 5j and 5k. Distinguished cue and measurement times and separate behavioral and imaging groups. Separate model supplements, videos and reanalysis of voltage recordings were outside scope."
+    }
+  },
+  "YANG2026_REMINDERS": {
+    "id": "YANG2026_REMINDERS",
+    "title": "Creating true and false memories from forgotten information in Drosophila",
+    "authors": [
+      "Wenbin Yang",
+      "Benedetta Zattera",
+      "Miguel Pavão-Delgado",
+      "Carolin Warnecke",
+      "Johanna Aurelia Schweizer",
+      "Ana Ricciuti",
+      "Büşra Çoban",
+      "Johannes Felsenberg"
+    ],
+    "year": "2026",
+    "doi": "10.1038/s41593-026-02381-2",
+    "venue": "Nature Neuroscience",
+    "volume": "29",
+    "issue": "9",
+    "pages": "2204–2213",
+    "type": "journalArticle",
+    "url": "https://doi.org/10.1038/s41593-026-02381-2",
+    "category": "記憶・可塑性",
+    "publication_status": "peer_reviewed",
+    "author_display": [
+      "Yang W",
+      "Zattera B",
+      "Pavão-Delgado M",
+      "Warnecke C",
+      "Schweizer JA",
+      "Ricciuti A",
+      "Çoban B",
+      "Felsenberg J"
+    ],
+    "bibtex_authors": [
+      "Yang, Wenbin",
+      "Zattera, Benedetta",
+      "Pavão-Delgado, Miguel",
+      "Warnecke, Carolin",
+      "Schweizer, Johanna Aurelia",
+      "Ricciuti, Ana",
+      "Çoban, Büşra",
+      "Felsenberg, Johannes"
+    ],
+    "search_aliases": [
+      "匂い",
+      "想起",
+      "手掛かり",
+      "記憶",
+      "忘却",
+      "再提示",
+      "reminder",
+      "ショウジョウバエ",
+      "嗅覚",
+      "Drosophila",
+      "fruit fly",
+      "odor",
+      "odour"
+    ],
+    "metadata_verified": "Crossref and full-text front matter, 2026-12-21",
+    "accessed": "2026-12-21",
+    "fulltext_status": "pdf",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed",
+    "review_scope": {
+      "ja": "本文と方法、図1・5と拡張データ図5の図像と説明を確認しました。公開数値表の図1c・5a・5bと拡張データ図5aで群の定義と行動成績を照合しました。別添補足表と撮像データの再解析は対象外です。",
+      "en": "Read the text and methods and inspected Figures 1 and 5 and Extended Data Figure 5 with captions. Checked group definitions and behavioral scores in source tables for 1c, 5a, 5b and Extended Data 5a. Separate supplementary tables and imaging reanalysis were outside scope."
+    }
+  },
+  "ASIS2026_ODOR": {
+    "id": "ASIS2026_ODOR",
+    "title": "Specific, cumulative and reversible odour learning in a whole-brain connectome model of Drosophila",
+    "authors": [
+      "Daniel F. Asis"
+    ],
+    "year": "2026",
+    "doi": "10.48550/arXiv.2611.09930",
+    "venue": "arXiv",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "type": "posted-content",
+    "url": "https://arxiv.org/abs/2611.09930v1",
+    "category": "シミュレーション・計算基盤",
+    "publication_status": "preprint",
+    "author_display": [
+      "Asis DF"
+    ],
+    "bibtex_authors": [
+      "Asis, Daniel F."
+    ],
+    "search_aliases": [
+      "ハエ",
+      "匂い",
+      "学習",
+      "FlyWire",
+      "odor",
+      "2611.09930v1",
+      "ショウジョウバエ",
+      "嗅覚",
+      "Drosophila",
+      "fruit fly",
+      "odour"
+    ],
+    "metadata_verified": "arXiv v1 and DataCite, 2026-12-21",
+    "accessed": "2026-12-21",
+    "fulltext_status": "pdf",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed",
+    "review_scope": {
+      "ja": "arXiv第1版の本文、方法、図1・2の図像、図1〜4の説明、表1と同じPDFの表S1・S2を確認しました。設計した学習則、入力の交換、同じモデルでの乱数反復を区別し、シミュレーションの再実行は対象外としました。",
+      "en": "Read arXiv v1 including methods, captions to Figures 1–4, Table 1 and Tables S1–S2 in the PDF. Inspected Figures 1 and 2, distinguishing the specified learning rule, swapped inputs and noise repeats of one model. Rerunning the simulations was outside scope."
+    }
+  },
+  "STEA2026_CHOICE": {
+    "id": "STEA2026_CHOICE",
+    "title": "Characterizing choice behavior in Drosophila melanogaster olfactory classical conditioning",
+    "authors": [
+      "Samuel G. Stea",
+      "Tariq M. Brown",
+      "Rebecca Oramas",
+      "John S. Hernandez",
+      "Reza Azanchi",
+      "Karla R. Kaun"
+    ],
+    "year": "2026",
+    "doi": "10.1242/jeb.253164",
+    "venue": "Journal of Experimental Biology",
+    "volume": "229",
+    "issue": "19",
+    "pages": "jeb253164",
+    "type": "journalArticle",
+    "url": "https://doi.org/10.1242/jeb.253164",
+    "category": "記憶・可塑性",
+    "publication_status": "peer_reviewed",
+    "author_display": [
+      "Stea SG",
+      "Brown TM",
+      "Oramas R",
+      "Hernandez JS",
+      "Azanchi R",
+      "Kaun KR"
+    ],
+    "bibtex_authors": [
+      "Stea, Samuel G.",
+      "Brown, Tariq M.",
+      "Oramas, Rebecca",
+      "Hernandez, John S.",
+      "Azanchi, Reza",
+      "Kaun, Karla R."
+    ],
+    "search_aliases": [
+      "ハエ",
+      "匂い",
+      "選択",
+      "滞在時間",
+      "移動",
+      "duration",
+      "ショウジョウバエ",
+      "嗅覚",
+      "Drosophila",
+      "fruit fly",
+      "odor",
+      "odour"
+    ],
+    "metadata_verified": "Crossref and full-text front matter, 2026-12-21",
+    "accessed": "2026-12-21",
+    "fulltext_status": "pdf",
+    "citation_eligible": true,
+    "reading_status": "fulltext_reviewed",
+    "review_scope": {
+      "ja": "本文と方法、図1・3・4の図像と説明、別添表S2の図3に対応する行と表S4の除外項目を確認しました。個体の滞在時間と集団の選択を区別しました。別添図と動画の再解析は対象外です。",
+      "en": "Read the text and methods, inspected Figures 1, 3 and 4 with captions, and checked Figure 3 rows in Table S2 and exclusion fields in Table S4. Distinguished individual bout duration from group choice. Supplementary figures and video reanalysis were outside scope."
+    }
   }
 }

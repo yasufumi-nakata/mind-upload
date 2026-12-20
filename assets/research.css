@@ -75,6 +75,51 @@
   .library-controls{position:static}
 }
 
+/* The static table and figure also work without scripting and in print. */
+.choice-table{min-width:0;table-layout:fixed}
+.choice-table th:first-child{width:40%;min-width:0}
+.choice-table :is(td,th:not(:first-child)){text-align:right}
+.choice-table td span{display:inline-block;color:var(--muted);font-size:.86em}
+.choice-table td{white-space:normal}
+#choice-plot{margin:1.5em 0;padding:20px 24px;border:1px solid var(--line);border-radius:var(--radius-lg);
+  background:var(--surface);font-variant-numeric:tabular-nums;break-inside:avoid}
+#choice-plot figcaption{margin:0 0 1em;color:var(--ink);font-size:1rem;font-weight:650;line-height:1.55}
+.choice-readout,.choice-ends{display:flex;justify-content:space-between;gap:8px;font-size:.88rem}
+.choice-readout{max-width:560px;margin:auto}
+.choice-readout>span{flex:1;line-height:1.5}
+.choice-readout strong{display:block;color:inherit;font-size:1.25rem}
+.choice-readout>span:last-child{text-align:right}
+.choice-readout>span:nth-child(2){text-align:center}
+.choice-2{color:var(--accent)}
+.choice-5{color:var(--ink)}
+#choice-plot svg{display:block;width:100%;max-width:560px;margin:8px auto;font-size:15px;fill:currentColor}
+#choice-plot svg path{fill:none;stroke:currentColor;stroke-width:3}
+#choice-plot svg .choice-5 path{stroke-dasharray:8 5}
+#choice-plot svg .choice-grid path{stroke:var(--line-strong);stroke-width:1}
+#choice-plot svg .choice-cursor{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3}
+.choice-point{stroke:var(--surface);stroke-width:1.25}
+#choice-controls{max-width:560px;margin:auto}
+#choice-controls label{display:block;text-align:center;font-size:.9rem;font-weight:600}
+#choice-slider{display:block;width:calc(83.478% + 16px);margin:0 0 0 calc(10.435% - 8px);padding:0;background:transparent;
+  border:none;box-shadow:none;cursor:pointer;accent-color:var(--accent)}
+.choice-ends{color:var(--muted);font-size:.8rem;padding:0 2% 0 6%}
+.choice-formula{color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:520px){
+  #choice-plot{padding:14px 12px}
+  .choice-readout,.choice-ends{font-size:.78rem}
+  .choice-readout strong{font-size:1rem}
+  #choice-plot svg{font-size:17px}
+  .choice-ends{padding:0}
+  .choice-table :is(th,td):not(:last-child){padding-right:6px}
+  .choice-table th:first-child{width:36%}
+  .choice-table thead th{letter-spacing:normal;text-transform:none}
+}
+@media print{
+  #choice-controls{display:none}
+  #choice-plot svg{max-width:360px}
+  .choice-table{break-inside:avoid}
+}
+
 /* ---------- calculators ---------- */
 .calculator{margin:1.6em 0;padding:24px 26px;border-radius:var(--radius-lg)}
 .calculator>h3{margin-top:0}

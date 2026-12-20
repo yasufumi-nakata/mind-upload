@@ -1,0 +1,97 @@
+{
+  "Paired x2": {
+    "larvae": 42,
+    "before": {
+      "co2": 514,
+      "choices": 2051,
+      "pooled": 0.2506094588005851,
+      "per_larva": 0.23901332905899975,
+      "fewest": 8,
+      "most": 137
+    },
+    "next_day": {
+      "co2": 201,
+      "choices": 749,
+      "pooled": 0.2683578104138852,
+      "per_larva": 0.25712320408946887,
+      "fewest": 4,
+      "most": 48
+    },
+    "immediate": {
+      "co2": 594,
+      "choices": 1287,
+      "pooled": 0.46153846153846156,
+      "per_larva": 0.42300076689009997,
+      "fewest": 5,
+      "most": 91
+    },
+    "mse": {
+      "own": 0.05089361300837605,
+      "other": 0.05642776762285884,
+      "peer_mean": 0.03095599952470704,
+      "half": 0.03423846714077669
+    },
+    "omit_one": {
+      "half_minus_mean_min": 0.0027754656719155557,
+      "half_minus_mean_max": 0.0038219498086742576
+    },
+    "squared_mean_shift": 0.027515365840677312
+  },
+  "Paired x2, only test next day": {
+    "larvae": 22,
+    "before": {
+      "co2": 209,
+      "choices": 905,
+      "pooled": 0.23093922651933702,
+      "per_larva": 0.21025023089211597,
+      "fewest": 3,
+      "most": 95
+    },
+    "next_day": {
+      "co2": 213,
+      "choices": 496,
+      "pooled": 0.42943548387096775,
+      "per_larva": 0.3604166998064518,
+      "fewest": 3,
+      "most": 56
+    }
+  },
+  "Paired x5": {
+    "larvae": 29,
+    "before": {
+      "co2": 472,
+      "choices": 1899,
+      "pooled": 0.24855186940494997,
+      "per_larva": 0.24632936795654406,
+      "fewest": 7,
+      "most": 132
+    },
+    "next_day": {
+      "co2": 404,
+      "choices": 865,
+      "pooled": 0.46705202312138727,
+      "per_larva": 0.445115151173925,
+      "fewest": 10,
+      "most": 62
+    },
+    "immediate": {
+      "co2": 488,
+      "choices": 968,
+      "pooled": 0.5041322314049587,
+      "per_larva": 0.47900683934936417,
+      "fewest": 4,
+      "most": 84
+    },
+    "mse": {
+      "own": 0.013818135108148864,
+      "other": 0.03187712261088938,
+      "peer_mean": 0.013577038819190698,
+      "half": 0.008783675575158098
+    },
+    "omit_one": {
+      "half_minus_mean_min": -0.005714407203554958,
+      "half_minus_mean_max": -0.0038698662216652396
+    },
+    "squared_mean_shift": 0.0011486465273812011
+  }
+}

@@ -20,6 +20,35 @@
     category.addEventListener('change', filter);
     filter();
   }
+  var choice = document.getElementById('choice-plot');
+  if (choice) {
+    var slider = choice.querySelector('#choice-slider');
+    var points = choice.querySelectorAll('.choice-point');
+    var errors = choice.querySelectorAll('[data-mean]');
+    function updateChoice() {
+      var percent = Number(slider.value);
+      var weight = percent / 100;
+      var x = 48 + 384 * weight;
+      slider.setAttribute('aria-valuetext', ja
+        ? '同じ個体 ' + percent + '%、他個体の平均 ' + (100 - percent) + '%'
+        : 'Same larva ' + percent + '%, peer mean ' + (100 - percent) + '%');
+      choice.querySelector('.choice-weight strong').textContent = percent + '%';
+      choice.querySelector('.choice-cursor').setAttribute('d', 'M' + x + ' 22V202');
+      errors.forEach(function (item, i) {
+        var left = Number(item.dataset.mean);
+        var right = Number(item.dataset.own);
+        var half = Number(item.dataset.half);
+        // The error of a linear blend is quadratic. Three aggregate values suffice.
+        var mse = (1 - weight) * left + weight * right
+          - 2 * weight * (1 - weight) * (left + right - 2 * half);
+        item.querySelector('strong').textContent = mse.toFixed(5);
+        points[i].setAttribute('transform', 'translate(' + x + ' ' + (202 - 3000 * mse) + ')');
+      });
+    }
+    slider.addEventListener('input', updateChoice);
+    updateChoice();
+    choice.querySelector('#choice-controls').hidden = false;
+  }
   var calculator = document.getElementById('scale-calculator');
   if (calculator) {
     var fields = Array.from(calculator.querySelectorAll('input'));
