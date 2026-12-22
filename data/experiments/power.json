@@ -1,0 +1,104 @@
+{
+  "energy": {
+    "hours": 12,
+    "auxiliary_kwh": 0.93,
+    "idle_kwh": 4.93,
+    "inputs": {
+      "dc": {
+        "kwh": 6.59,
+        "events": 9135000000,
+        "reported": 0.601,
+        "printed_10s_kwh": 0.001525,
+        "from_10s": 0.6009852216748769,
+        "bounds_12h": [
+          0.6006786711181654,
+          0.6016567226814094
+        ],
+        "bounds_10s": [
+          0.6007552952766679,
+          0.6012151732442937
+        ],
+        "wall": {
+          "watts": 549.1666666666666,
+          "joules_10s": 5491.666666666666,
+          "microjoules_per_event": 0.6011676701331873
+        },
+        "above_auxiliaries": {
+          "watts": 471.6666666666667,
+          "joules_10s": 4716.666666666667,
+          "microjoules_per_event": 0.5163291370187922
+        },
+        "above_idle": {
+          "watts": 138.33333333333334,
+          "joules_10s": 1383.3333333333335,
+          "microjoules_per_event": 0.15143222039773765
+        }
+      },
+      "poisson": {
+        "kwh": 7.11,
+        "events": 9343000000,
+        "reported": 0.628,
+        "printed_10s_kwh": 0.001646,
+        "from_10s": 0.634228834421492,
+        "bounds_12h": [
+          0.6336847362694209,
+          0.6346445455356345
+        ],
+        "bounds_10s": [
+          0.6340022475517738,
+          0.6344554455445545
+        ],
+        "wall": {
+          "watts": 592.5,
+          "joules_10s": 5925.0,
+          "microjoules_per_event": 0.6341646152199507
+        },
+        "above_auxiliaries": {
+          "watts": 515.0000000000001,
+          "joules_10s": 5150.000000000001,
+          "microjoules_per_event": 0.5512148132291557
+        },
+        "above_idle": {
+          "watts": 181.6666666666667,
+          "joules_10s": 1816.6666666666672,
+          "microjoules_per_event": 0.19444147133326203
+        }
+      }
+    }
+  },
+  "schedule": {
+    "four_parallel_s": 72.64,
+    "one_quarter_s": 49.43,
+    "four_serial_s": 30.6,
+    "ratio": 2.373856209150327,
+    "extra_serial_budget_s": 42.04,
+    "equal_setup_break_even_s": 14.013333333333334,
+    "cases": [
+      {
+        "setup_s": 0,
+        "serial_s": 30.6,
+        "parallel_s": 72.64
+      },
+      {
+        "setup_s": 5,
+        "serial_s": 50.6,
+        "parallel_s": 77.64
+      },
+      {
+        "setup_s": 10,
+        "serial_s": 70.6,
+        "parallel_s": 82.64
+      },
+      {
+        "setup_s": 15,
+        "serial_s": 90.6,
+        "parallel_s": 87.64
+      },
+      {
+        "setup_s": 20,
+        "serial_s": 110.6,
+        "parallel_s": 92.64
+      }
+    ]
+  }
+}

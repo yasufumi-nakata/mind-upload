@@ -1,0 +1,1298 @@
+{
+  "4_7-7_5": {
+    "nuclei": 200,
+    "senders": 8,
+    "complete": 8,
+    "listed": 3,
+    "pairs": 24,
+    "contacts": 26,
+    "all_movies": {
+      "first": {
+        "recipients": {
+          "median": 0.040550430633732405,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.032225680906113434,
+          "higher": 6,
+          "lower": 2,
+          "paired_median": 0.0266289134738943
+        },
+        "nearest": {
+          "median": 0.10363033952996972,
+          "higher": 3,
+          "lower": 5,
+          "paired_median": -0.029701235513483207
+        },
+        "population": {
+          "median": 0.08986782772184455,
+          "higher": 4,
+          "lower": 4,
+          "paired_median": 0.0007342343365738385
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 8,
+          "paired_median": -0.9594495693662677
+        }
+      },
+      "second": {
+        "recipients": {
+          "median": 0.01291895003422177,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.03207220750155352,
+          "higher": 4,
+          "lower": 4,
+          "paired_median": 0.0030507919213584433
+        },
+        "nearest": {
+          "median": 0.11384377316632309,
+          "higher": 1,
+          "lower": 7,
+          "paired_median": -0.10467818868608775
+        },
+        "population": {
+          "median": 0.14472746831684508,
+          "higher": 2,
+          "lower": 6,
+          "paired_median": -0.14040146995184244
+        },
+        "same": {
+          "median": 0.9999999999999999,
+          "higher": 0,
+          "lower": 8,
+          "paired_median": -0.9870810499657781
+        }
+      },
+      "first_to_second": {
+        "recipients": {
+          "median": -0.009265767428645329,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": -0.0033254123675618336,
+          "higher": 6,
+          "lower": 2,
+          "paired_median": 0.03587258997197941
+        },
+        "nearest": {
+          "median": 0.05224211161913106,
+          "higher": 4,
+          "lower": 4,
+          "paired_median": -0.014361783516878807
+        },
+        "population": {
+          "median": 0.007801100911656721,
+          "higher": 2,
+          "lower": 6,
+          "paired_median": -0.026078020144798993
+        },
+        "same": {
+          "median": 0.4861956163967873,
+          "higher": 0,
+          "lower": 8,
+          "paired_median": -0.42347611537709773
+        }
+      },
+      "second_to_first": {
+        "recipients": {
+          "median": 0.05693885491676852,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.03972645452396326,
+          "higher": 3,
+          "lower": 5,
+          "paired_median": -0.010565952304457449
+        },
+        "nearest": {
+          "median": 0.10541512642929843,
+          "higher": 2,
+          "lower": 6,
+          "paired_median": -0.01819690536225775
+        },
+        "population": {
+          "median": 0.09545669987139133,
+          "higher": 3,
+          "lower": 5,
+          "paired_median": -0.04975606339933718
+        },
+        "same": {
+          "median": 0.48619561639678743,
+          "higher": 0,
+          "lower": 8,
+          "paired_median": -0.3528947313246442
+        }
+      },
+      "within": {
+        "recipients": {
+          "median": 0.029763852598383978,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.05526979901163298,
+          "higher": 5,
+          "lower": 3,
+          "paired_median": 0.02327421788510477
+        },
+        "nearest": {
+          "median": 0.1034448203268661,
+          "higher": 3,
+          "lower": 5,
+          "paired_median": -0.0662288862074506
+        },
+        "population": {
+          "median": 0.12126430003669575,
+          "higher": 2,
+          "lower": 6,
+          "paired_median": -0.04627205760225715
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 8,
+          "paired_median": -0.970236147401616
+        }
+      },
+      "across": {
+        "recipients": {
+          "median": 0.025980500378441313,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.05023724154777308,
+          "higher": 5,
+          "lower": 3,
+          "paired_median": 0.013767797592651908
+        },
+        "nearest": {
+          "median": 0.07010066772707288,
+          "higher": 2,
+          "lower": 6,
+          "paired_median": -0.034142191678310396
+        },
+        "population": {
+          "median": 0.060534489185446294,
+          "higher": 2,
+          "lower": 6,
+          "paired_median": -0.04059571629834201
+        },
+        "same": {
+          "median": 0.48619561639678743,
+          "higher": 0,
+          "lower": 8,
+          "paired_median": -0.38818542335087103
+        }
+      },
+      "shift_nearest": {
+        "median": 0.03328175881451998,
+        "improved": 6,
+        "lost": 1,
+        "gained": 0
+      },
+      "shift_matched": {
+        "median": -0.011508965690020216,
+        "improved": 2,
+        "lost": 0,
+        "gained": 0
+      },
+      "shift_population": {
+        "median": 0.020018422094637046,
+        "improved": 5,
+        "lost": 0,
+        "gained": 0
+      }
+    },
+    "centered": {
+      "first": {
+        "recipients": {
+          "median": 0.03379979991366169,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": -0.01769425467433785,
+          "higher": 7,
+          "lower": 1,
+          "paired_median": 0.0492251606893085
+        },
+        "nearest": {
+          "median": 0.09957557159740105,
+          "higher": 3,
+          "lower": 5,
+          "paired_median": -0.038508974648412256
+        },
+        "population": {
+          "median": 0.05976894109689767,
+          "higher": 3,
+          "lower": 5,
+          "paired_median": -0.013743006710092591
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 8,
+          "paired_median": -0.9662002000863383
+        }
+      },
+      "second": {
+        "recipients": {
+          "median": 0.03486651063195244,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.02733588959000781,
+          "higher": 6,
+          "lower": 2,
+          "paired_median": 0.042271952429045585
+        },
+        "nearest": {
+          "median": 0.09631879405023634,
+          "higher": 4,
+          "lower": 4,
+          "paired_median": -0.025189169493689018
+        },
+        "population": {
+          "median": 0.13950207752763996,
+          "higher": 1,
+          "lower": 7,
+          "paired_median": -0.10067979111697795
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 8,
+          "paired_median": -0.9651334893680475
+        }
+      },
+      "first_to_second": {
+        "recipients": {
+          "median": 0.013358661744459883,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": -0.0008800798595471233,
+          "higher": 6,
+          "lower": 2,
+          "paired_median": 0.03648880296806559
+        },
+        "nearest": {
+          "median": 0.0064104709405734435,
+          "higher": 4,
+          "lower": 4,
+          "paired_median": 0.002263063938570277
+        },
+        "population": {
+          "median": 0.0052187002288572835,
+          "higher": 4,
+          "lower": 4,
+          "paired_median": -0.021645337586874498
+        },
+        "same": {
+          "median": 0.43723430984245365,
+          "higher": 0,
+          "lower": 8,
+          "paired_median": -0.3908857643526857
+        }
+      },
+      "second_to_first": {
+        "recipients": {
+          "median": 0.061190853716272704,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.04508398912420143,
+          "higher": 5,
+          "lower": 3,
+          "paired_median": 0.03286444938645457
+        },
+        "nearest": {
+          "median": 0.08442782477068364,
+          "higher": 4,
+          "lower": 4,
+          "paired_median": 0.005625270344242889
+        },
+        "population": {
+          "median": 0.061378105918343265,
+          "higher": 3,
+          "lower": 5,
+          "paired_median": -0.04848246371640338
+        },
+        "same": {
+          "median": 0.4372343098424536,
+          "higher": 0,
+          "lower": 8,
+          "paired_median": -0.3178571887197985
+        }
+      },
+      "within": {
+        "recipients": {
+          "median": 0.038338241423152376,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.045800693155274616,
+          "higher": 6,
+          "lower": 2,
+          "paired_median": 0.0178853247348365
+        },
+        "nearest": {
+          "median": 0.11553935459832226,
+          "higher": 4,
+          "lower": 4,
+          "paired_median": -0.02474538892510865
+        },
+        "population": {
+          "median": 0.0996355093122688,
+          "higher": 2,
+          "lower": 6,
+          "paired_median": -0.031147131767640834
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 8,
+          "paired_median": -0.9616617585768477
+        }
+      },
+      "across": {
+        "recipients": {
+          "median": 0.039218929968157984,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.03575375170355777,
+          "higher": 5,
+          "lower": 3,
+          "paired_median": 0.003703350334591477
+        },
+        "nearest": {
+          "median": 0.06548690370711656,
+          "higher": 3,
+          "lower": 5,
+          "paired_median": -0.013798772266877868
+        },
+        "population": {
+          "median": 0.03272961436367798,
+          "higher": 2,
+          "lower": 6,
+          "paired_median": -0.016173666997316975
+        },
+        "same": {
+          "median": 0.4372343098424536,
+          "higher": 0,
+          "lower": 8,
+          "paired_median": -0.3621225321887507
+        }
+      },
+      "shift_nearest": {
+        "median": 0.027804945423518208,
+        "improved": 6,
+        "lost": 1,
+        "gained": 0
+      },
+      "shift_matched": {
+        "median": -0.014642920759725456,
+        "improved": 3,
+        "lost": 1,
+        "gained": 0
+      },
+      "shift_population": {
+        "median": 0.0327896804527027,
+        "improved": 5,
+        "lost": 1,
+        "gained": 1
+      }
+    }
+  },
+  "4_7-8_5": {
+    "nuclei": 426,
+    "senders": 41,
+    "complete": 41,
+    "listed": 18,
+    "pairs": 145,
+    "contacts": 160,
+    "all_movies": {
+      "first": {
+        "recipients": {
+          "median": 0.06373333293704077,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.04295672767462873,
+          "higher": 26,
+          "lower": 15,
+          "paired_median": 0.04831545649256186
+        },
+        "nearest": {
+          "median": 0.09340425482428258,
+          "higher": 17,
+          "lower": 24,
+          "paired_median": -0.027277604601409287
+        },
+        "population": {
+          "median": 0.09708160591799907,
+          "higher": 15,
+          "lower": 26,
+          "paired_median": -0.039093964148926075
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 41,
+          "paired_median": -0.9362666670629591
+        }
+      },
+      "second": {
+        "recipients": {
+          "median": 0.07717479812696457,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.05916162409779551,
+          "higher": 20,
+          "lower": 21,
+          "paired_median": -0.0029279090773376426
+        },
+        "nearest": {
+          "median": 0.12780815217815658,
+          "higher": 16,
+          "lower": 25,
+          "paired_median": -0.04137661760502024
+        },
+        "population": {
+          "median": 0.13485784936489545,
+          "higher": 11,
+          "lower": 30,
+          "paired_median": -0.0675439556527479
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 41,
+          "paired_median": -0.9228252018730354
+        }
+      },
+      "first_to_second": {
+        "recipients": {
+          "median": 0.058056541865525835,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.0392254165685907,
+          "higher": 23,
+          "lower": 18,
+          "paired_median": 0.014749811648605176
+        },
+        "nearest": {
+          "median": 0.10724784784027237,
+          "higher": 15,
+          "lower": 26,
+          "paired_median": -0.04671305605544129
+        },
+        "population": {
+          "median": 0.08881142458313059,
+          "higher": 17,
+          "lower": 24,
+          "paired_median": -0.027054328279438156
+        },
+        "same": {
+          "median": 0.5235678155426851,
+          "higher": 2,
+          "lower": 39,
+          "paired_median": -0.48041190996047034
+        }
+      },
+      "second_to_first": {
+        "recipients": {
+          "median": 0.0322513436637745,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.039588294995399835,
+          "higher": 24,
+          "lower": 17,
+          "paired_median": 0.013808221004932439
+        },
+        "nearest": {
+          "median": 0.08187793722606063,
+          "higher": 17,
+          "lower": 24,
+          "paired_median": -0.01078137778925978
+        },
+        "population": {
+          "median": 0.08227170190866696,
+          "higher": 19,
+          "lower": 22,
+          "paired_median": -0.038514629120221994
+        },
+        "same": {
+          "median": 0.523567815542685,
+          "higher": 3,
+          "lower": 38,
+          "paired_median": -0.4968195787976806
+        }
+      },
+      "within": {
+        "recipients": {
+          "median": 0.0900776302579284,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.04334642806472886,
+          "higher": 26,
+          "lower": 15,
+          "paired_median": 0.011428147192221245
+        },
+        "nearest": {
+          "median": 0.13510947418387526,
+          "higher": 18,
+          "lower": 23,
+          "paired_median": -0.019838547774207793
+        },
+        "population": {
+          "median": 0.12455780647832253,
+          "higher": 15,
+          "lower": 26,
+          "paired_median": -0.08101926002063684
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 41,
+          "paired_median": -0.9099223697420716
+        }
+      },
+      "across": {
+        "recipients": {
+          "median": 0.048514078268860686,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.052608152208685935,
+          "higher": 21,
+          "lower": 20,
+          "paired_median": 0.0076352176974858466
+        },
+        "nearest": {
+          "median": 0.10101919710183126,
+          "higher": 16,
+          "lower": 25,
+          "paired_median": -0.029021796746229456
+        },
+        "population": {
+          "median": 0.09275145476635677,
+          "higher": 17,
+          "lower": 24,
+          "paired_median": -0.03608680086326079
+        },
+        "same": {
+          "median": 0.5235678155426851,
+          "higher": 3,
+          "lower": 38,
+          "paired_median": -0.4802128964667878
+        }
+      },
+      "shift_nearest": {
+        "median": -0.0011160856952911417,
+        "improved": 19,
+        "lost": 4,
+        "gained": 2
+      },
+      "shift_matched": {
+        "median": -0.018314395330689535,
+        "improved": 15,
+        "lost": 6,
+        "gained": 1
+      },
+      "shift_population": {
+        "median": 0.01322856404755754,
+        "improved": 29,
+        "lost": 0,
+        "gained": 2
+      }
+    },
+    "centered": {
+      "first": {
+        "recipients": {
+          "median": 0.044204203734642684,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.038992932400528514,
+          "higher": 24,
+          "lower": 17,
+          "paired_median": 0.031287394393780546
+        },
+        "nearest": {
+          "median": 0.08744707689666768,
+          "higher": 19,
+          "lower": 22,
+          "paired_median": -0.02012645639356997
+        },
+        "population": {
+          "median": 0.09924273677153486,
+          "higher": 17,
+          "lower": 24,
+          "paired_median": -0.03804319482365453
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 41,
+          "paired_median": -0.9557957962653575
+        }
+      },
+      "second": {
+        "recipients": {
+          "median": 0.048581001407169686,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.020197538346138064,
+          "higher": 22,
+          "lower": 19,
+          "paired_median": 0.009400641122324346
+        },
+        "nearest": {
+          "median": 0.10373013584114009,
+          "higher": 16,
+          "lower": 25,
+          "paired_median": -0.05416260286541448
+        },
+        "population": {
+          "median": 0.09862179217007766,
+          "higher": 13,
+          "lower": 28,
+          "paired_median": -0.038524783559521866
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 41,
+          "paired_median": -0.9514189985928303
+        }
+      },
+      "first_to_second": {
+        "recipients": {
+          "median": 0.05984783778089041,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.03469361746342163,
+          "higher": 21,
+          "lower": 20,
+          "paired_median": 0.0066339511516431
+        },
+        "nearest": {
+          "median": 0.0915109143210021,
+          "higher": 17,
+          "lower": 24,
+          "paired_median": -0.04707513553165085
+        },
+        "population": {
+          "median": 0.0641532093254824,
+          "higher": 18,
+          "lower": 23,
+          "paired_median": -0.01515151414091159
+        },
+        "same": {
+          "median": 0.4885249116470262,
+          "higher": 3,
+          "lower": 38,
+          "paired_median": -0.4595675795503579
+        }
+      },
+      "second_to_first": {
+        "recipients": {
+          "median": 0.02108184675724519,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.026686556246758242,
+          "higher": 24,
+          "lower": 17,
+          "paired_median": 0.018215506063851923
+        },
+        "nearest": {
+          "median": 0.061686856481874386,
+          "higher": 18,
+          "lower": 23,
+          "paired_median": -0.02257514691526503
+        },
+        "population": {
+          "median": 0.06683420006303217,
+          "higher": 16,
+          "lower": 25,
+          "paired_median": -0.02545563324109439
+        },
+        "same": {
+          "median": 0.48852491164702616,
+          "higher": 3,
+          "lower": 38,
+          "paired_median": -0.47471849669558
+        }
+      },
+      "within": {
+        "recipients": {
+          "median": 0.05712810850741104,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.028323767840695055,
+          "higher": 24,
+          "lower": 17,
+          "paired_median": 0.02765919973612374
+        },
+        "nearest": {
+          "median": 0.11052360897105318,
+          "higher": 17,
+          "lower": 24,
+          "paired_median": -0.015070073713327248
+        },
+        "population": {
+          "median": 0.08061303844249174,
+          "higher": 15,
+          "lower": 26,
+          "paired_median": -0.03679725992569684
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 41,
+          "paired_median": -0.942871891492589
+        }
+      },
+      "across": {
+        "recipients": {
+          "median": 0.03608349114103035,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.026613389015103194,
+          "higher": 23,
+          "lower": 18,
+          "paired_median": 0.011808695501488681
+        },
+        "nearest": {
+          "median": 0.09618282081387344,
+          "higher": 16,
+          "lower": 25,
+          "paired_median": -0.019227372659952988
+        },
+        "population": {
+          "median": 0.06346055458181815,
+          "higher": 16,
+          "lower": 25,
+          "paired_median": -0.027517773646233895
+        },
+        "same": {
+          "median": 0.48852491164702616,
+          "higher": 3,
+          "lower": 38,
+          "paired_median": -0.4781848686473245
+        }
+      },
+      "shift_nearest": {
+        "median": -0.0018992858826566983,
+        "improved": 19,
+        "lost": 2,
+        "gained": 1
+      },
+      "shift_matched": {
+        "median": -0.014714014450620233,
+        "improved": 16,
+        "lost": 4,
+        "gained": 3
+      },
+      "shift_population": {
+        "median": 0.007893575295232859,
+        "improved": 27,
+        "lost": 2,
+        "gained": 3
+      }
+    }
+  },
+  "7_5-8_5": {
+    "nuclei": 267,
+    "senders": 17,
+    "complete": 17,
+    "listed": 11,
+    "pairs": 42,
+    "contacts": 43,
+    "all_movies": {
+      "first": {
+        "recipients": {
+          "median": 0.10198929856931271,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.03769539335404322,
+          "higher": 11,
+          "lower": 6,
+          "paired_median": 0.048055554438268325
+        },
+        "nearest": {
+          "median": 0.1296949775400323,
+          "higher": 5,
+          "lower": 12,
+          "paired_median": -0.027480429318121377
+        },
+        "population": {
+          "median": 0.21849994602216605,
+          "higher": 1,
+          "lower": 16,
+          "paired_median": -0.09708646186956957
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 17,
+          "paired_median": -0.8980107014306875
+        }
+      },
+      "second": {
+        "recipients": {
+          "median": 0.0562522190387828,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.04772144861126849,
+          "higher": 10,
+          "lower": 7,
+          "paired_median": 0.08392001818429076
+        },
+        "nearest": {
+          "median": 0.2056900366522307,
+          "higher": 4,
+          "lower": 13,
+          "paired_median": -0.14095252180193985
+        },
+        "population": {
+          "median": 0.09460954468667546,
+          "higher": 6,
+          "lower": 11,
+          "paired_median": -0.031733588056624226
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 17,
+          "paired_median": -0.9437477809612171
+        }
+      },
+      "first_to_second": {
+        "recipients": {
+          "median": 0.08015626700340672,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.012893671208657802,
+          "higher": 13,
+          "lower": 4,
+          "paired_median": 0.06438704912211343
+        },
+        "nearest": {
+          "median": 0.09181420302307165,
+          "higher": 3,
+          "lower": 14,
+          "paired_median": -0.05113690768267912
+        },
+        "population": {
+          "median": 0.10640620717176488,
+          "higher": 5,
+          "lower": 12,
+          "paired_median": -0.08386294740663608
+        },
+        "same": {
+          "median": 0.4285960809357147,
+          "higher": 0,
+          "lower": 17,
+          "paired_median": -0.37123749904458
+        }
+      },
+      "second_to_first": {
+        "recipients": {
+          "median": 0.05953847733273167,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.01998187103501643,
+          "higher": 11,
+          "lower": 6,
+          "paired_median": 0.03189838235225276
+        },
+        "nearest": {
+          "median": 0.1333917430906736,
+          "higher": 6,
+          "lower": 11,
+          "paired_median": -0.10031245983220631
+        },
+        "population": {
+          "median": 0.12113342920561704,
+          "higher": 6,
+          "lower": 11,
+          "paired_median": -0.03357971061521048
+        },
+        "same": {
+          "median": 0.4285960809357147,
+          "higher": 1,
+          "lower": 16,
+          "paired_median": -0.3354949917876358
+        }
+      },
+      "within": {
+        "recipients": {
+          "median": 0.0857029535497366,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.05035210560046214,
+          "higher": 12,
+          "lower": 5,
+          "paired_median": 0.03745455228565679
+        },
+        "nearest": {
+          "median": 0.1596029849135078,
+          "higher": 5,
+          "lower": 12,
+          "paired_median": -0.11366889168650349
+        },
+        "population": {
+          "median": 0.1542583448916189,
+          "higher": 5,
+          "lower": 12,
+          "paired_median": -0.039281139714150204
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 17,
+          "paired_median": -0.9142970464502634
+        }
+      },
+      "across": {
+        "recipients": {
+          "median": 0.06028724202579079,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.033472404210264185,
+          "higher": 13,
+          "lower": 4,
+          "paired_median": 0.034661754827812
+        },
+        "nearest": {
+          "median": 0.11144502457579088,
+          "higher": 5,
+          "lower": 12,
+          "paired_median": -0.10127543517249898
+        },
+        "population": {
+          "median": 0.12478195276346674,
+          "higher": 6,
+          "lower": 11,
+          "paired_median": -0.038036950184621915
+        },
+        "same": {
+          "median": 0.4285960809357147,
+          "higher": 1,
+          "lower": 16,
+          "paired_median": -0.3307995083582477
+        }
+      },
+      "shift_nearest": {
+        "median": 0.010775599370079617,
+        "improved": 10,
+        "lost": 0,
+        "gained": 0
+      },
+      "shift_matched": {
+        "median": -0.014157576473020808,
+        "improved": 7,
+        "lost": 0,
+        "gained": 1
+      },
+      "shift_population": {
+        "median": 0.0020160397435521893,
+        "improved": 9,
+        "lost": 1,
+        "gained": 2
+      }
+    },
+    "centered": {
+      "first": {
+        "recipients": {
+          "median": 0.046888685501349156,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.01799572033298828,
+          "higher": 8,
+          "lower": 9,
+          "paired_median": -0.0014947225844929996
+        },
+        "nearest": {
+          "median": 0.09444747704241666,
+          "higher": 6,
+          "lower": 11,
+          "paired_median": -0.019620044453877536
+        },
+        "population": {
+          "median": 0.14354701592371436,
+          "higher": 4,
+          "lower": 13,
+          "paired_median": -0.03902280797473645
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 17,
+          "paired_median": -0.9531113144986508
+        }
+      },
+      "second": {
+        "recipients": {
+          "median": 0.047826892448402596,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.03713613552632079,
+          "higher": 11,
+          "lower": 6,
+          "paired_median": 0.06411010111651116
+        },
+        "nearest": {
+          "median": 0.16577734379982995,
+          "higher": 5,
+          "lower": 12,
+          "paired_median": -0.10723956024014315
+        },
+        "population": {
+          "median": 0.09648650166994675,
+          "higher": 5,
+          "lower": 12,
+          "paired_median": -0.03443912083571569
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 17,
+          "paired_median": -0.9521731075515972
+        }
+      },
+      "first_to_second": {
+        "recipients": {
+          "median": 0.07372143352207075,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": -0.008251642514579435,
+          "higher": 11,
+          "lower": 6,
+          "paired_median": 0.025730979694172644
+        },
+        "nearest": {
+          "median": 0.0645024560352093,
+          "higher": 6,
+          "lower": 11,
+          "paired_median": -0.029706379776669734
+        },
+        "population": {
+          "median": 0.06540936555073602,
+          "higher": 6,
+          "lower": 11,
+          "paired_median": -0.027080609015958004
+        },
+        "same": {
+          "median": 0.363975461364919,
+          "higher": 1,
+          "lower": 16,
+          "paired_median": -0.34691493480619573
+        }
+      },
+      "second_to_first": {
+        "recipients": {
+          "median": 0.03949211505648953,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.039911137463260304,
+          "higher": 11,
+          "lower": 6,
+          "paired_median": 0.007936437097857574
+        },
+        "nearest": {
+          "median": 0.12178550290428095,
+          "higher": 6,
+          "lower": 11,
+          "paired_median": -0.08399700234580676
+        },
+        "population": {
+          "median": 0.1436514202249105,
+          "higher": 8,
+          "lower": 9,
+          "paired_median": -0.01702004462974188
+        },
+        "same": {
+          "median": 0.363975461364919,
+          "higher": 1,
+          "lower": 16,
+          "paired_median": -0.28658519929774
+        }
+      },
+      "within": {
+        "recipients": {
+          "median": 0.04263458168123502,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.02103501321525739,
+          "higher": 11,
+          "lower": 6,
+          "paired_median": 0.03877530899355394
+        },
+        "nearest": {
+          "median": 0.1182416785278449,
+          "higher": 6,
+          "lower": 11,
+          "paired_median": -0.06729189239209876
+        },
+        "population": {
+          "median": 0.11206708350623874,
+          "higher": 4,
+          "lower": 13,
+          "paired_median": -0.056773607825394895
+        },
+        "same": {
+          "median": 1.0,
+          "higher": 0,
+          "lower": 17,
+          "paired_median": -0.957365418318765
+        }
+      },
+      "across": {
+        "recipients": {
+          "median": 0.05192482637108236,
+          "higher": 0,
+          "lower": 0,
+          "paired_median": 0.0
+        },
+        "matched": {
+          "median": 0.03295884409245775,
+          "higher": 11,
+          "lower": 6,
+          "paired_median": 0.01896598227862461
+        },
+        "nearest": {
+          "median": 0.09241212249887754,
+          "higher": 6,
+          "lower": 11,
+          "paired_median": -0.056851691061238246
+        },
+        "population": {
+          "median": 0.10652802746585092,
+          "higher": 6,
+          "lower": 11,
+          "paired_median": -0.010967275258105813
+        },
+        "same": {
+          "median": 0.363975461364919,
+          "higher": 1,
+          "lower": 16,
+          "paired_median": -0.3444527318683315
+        }
+      },
+      "shift_nearest": {
+        "median": 0.013165657040531631,
+        "improved": 11,
+        "lost": 2,
+        "gained": 2
+      },
+      "shift_matched": {
+        "median": -0.02001269961949287,
+        "improved": 7,
+        "lost": 1,
+        "gained": 1
+      },
+      "shift_population": {
+        "median": 0.011613023332439909,
+        "improved": 10,
+        "lost": 1,
+        "gained": 3
+      }
+    }
+  }
+}

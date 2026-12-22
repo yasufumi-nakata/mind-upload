@@ -1,0 +1,254 @@
+{
+  "observed": {
+    "swim": {
+      "durations": {
+        "n": 100,
+        "features": 18,
+        "matched_ms": 47.90275432,
+        "swapped_ms": 93.71242379424243,
+        "stricter_wins": 7952,
+        "tied_pairs": 4,
+        "pairs": 9900,
+        "first": 10,
+        "median_midrank": 9.0,
+        "better_than_mean_swap": 90,
+        "other_controller_median": {
+          "mae_ms": 67.10897732079029,
+          "wins": 72
+        },
+        "other_fish_median": {
+          "mae_ms": 64.89238544470733,
+          "wins": 68
+        }
+      },
+      "centred": {
+        "n": 100,
+        "features": 18,
+        "matched_ms": 31.78118941,
+        "swapped_ms": 45.33645456525253,
+        "stricter_wins": 6567,
+        "tied_pairs": 8,
+        "pairs": 9900,
+        "first": 4,
+        "median_midrank": 30.25,
+        "better_than_mean_swap": 84,
+        "other_controller_median": {
+          "mae_ms": 30.729812637633756,
+          "wins": 48
+        },
+        "other_fish_median": {
+          "mae_ms": 27.947212090646843,
+          "wins": 42
+        }
+      },
+      "after_swim": {
+        "n": 100,
+        "features": 4,
+        "matched_ms": 22.56789787,
+        "swapped_ms": 22.56789787,
+        "stricter_wins": 0,
+        "tied_pairs": 9900,
+        "pairs": 9900,
+        "first": 0,
+        "median_midrank": 50.5,
+        "better_than_mean_swap": 0,
+        "other_controller_median": {
+          "mae_ms": 22.56789792329073,
+          "wins": 0
+        },
+        "other_fish_median": {
+          "mae_ms": 21.617028303444282,
+          "wins": 40
+        }
+      }
+    },
+    "rest": {
+      "durations": {
+        "n": 100,
+        "features": 18,
+        "matched_ms": 272.78666536000003,
+        "swapped_ms": 569.7809467931313,
+        "stricter_wins": 8446,
+        "tied_pairs": 0,
+        "pairs": 9900,
+        "first": 33,
+        "median_midrank": 3.0,
+        "better_than_mean_swap": 89,
+        "other_controller_median": {
+          "mae_ms": 413.40489799214754,
+          "wins": 76
+        },
+        "other_fish_median": {
+          "mae_ms": 413.144621989794,
+          "wins": 77
+        }
+      },
+      "centred": {
+        "n": 100,
+        "features": 18,
+        "matched_ms": 174.96659127,
+        "swapped_ms": 249.55466602555555,
+        "stricter_wins": 7962,
+        "tied_pairs": 1,
+        "pairs": 9900,
+        "first": 18,
+        "median_midrank": 10.0,
+        "better_than_mean_swap": 93,
+        "other_controller_median": {
+          "mae_ms": 194.4714366565883,
+          "wins": 64
+        },
+        "other_fish_median": {
+          "mae_ms": 191.23008820377763,
+          "wins": 61
+        }
+      },
+      "after_swim": {
+        "n": 100,
+        "features": 4,
+        "matched_ms": 242.34613513999997,
+        "swapped_ms": 320.4702486171717,
+        "stricter_wins": 6664,
+        "tied_pairs": 78,
+        "pairs": 9900,
+        "first": 6,
+        "median_midrank": 28.0,
+        "better_than_mean_swap": 82,
+        "other_controller_median": {
+          "mae_ms": 267.52432832121826,
+          "wins": 57
+        },
+        "other_fish_median": {
+          "mae_ms": 252.71362304687534,
+          "wins": 56
+        }
+      }
+    }
+  },
+  "training": {
+    "swim": {
+      "durations": {
+        "n": 100,
+        "features": 18,
+        "matched_ms": 32.48807982,
+        "swapped_ms": 94.91101585363637,
+        "stricter_wins": 9155,
+        "tied_pairs": 0,
+        "pairs": 9900,
+        "first": 22,
+        "median_midrank": 4.0,
+        "better_than_mean_swap": 100,
+        "other_controller_median": {
+          "mae_ms": 68.39683339205106,
+          "wins": 85
+        },
+        "other_fish_median": {
+          "mae_ms": 66.58213990715097,
+          "wins": 80
+        }
+      },
+      "centred": {
+        "n": 100,
+        "features": 18,
+        "matched_ms": 30.99535066,
+        "swapped_ms": 47.819470125454544,
+        "stricter_wins": 7388,
+        "tied_pairs": 8,
+        "pairs": 9900,
+        "first": 4,
+        "median_midrank": 16.5,
+        "better_than_mean_swap": 89,
+        "other_controller_median": {
+          "mae_ms": 33.991533005481664,
+          "wins": 58
+        },
+        "other_fish_median": {
+          "mae_ms": 31.504990993088427,
+          "wins": 48
+        }
+      },
+      "after_swim": {
+        "n": 100,
+        "features": 4,
+        "matched_ms": 31.54471693,
+        "swapped_ms": 31.54471693,
+        "stricter_wins": 0,
+        "tied_pairs": 9900,
+        "pairs": 9900,
+        "first": 0,
+        "median_midrank": 50.5,
+        "better_than_mean_swap": 0,
+        "other_controller_median": {
+          "mae_ms": 31.544716971937273,
+          "wins": 0
+        },
+        "other_fish_median": {
+          "mae_ms": 30.99318820059479,
+          "wins": 42
+        }
+      }
+    },
+    "rest": {
+      "durations": {
+        "n": 100,
+        "features": 18,
+        "matched_ms": 181.10575658000002,
+        "swapped_ms": 584.0304292927273,
+        "stricter_wins": 9821,
+        "tied_pairs": 0,
+        "pairs": 9900,
+        "first": 67,
+        "median_midrank": 1.0,
+        "better_than_mean_swap": 100,
+        "other_controller_median": {
+          "mae_ms": 431.0559785408556,
+          "wins": 97
+        },
+        "other_fish_median": {
+          "mae_ms": 432.12422342507654,
+          "wins": 98
+        }
+      },
+      "centred": {
+        "n": 100,
+        "features": 18,
+        "matched_ms": 182.22101687,
+        "swapped_ms": 279.12483091212124,
+        "stricter_wins": 9195,
+        "tied_pairs": 0,
+        "pairs": 9900,
+        "first": 32,
+        "median_midrank": 4.0,
+        "better_than_mean_swap": 100,
+        "other_controller_median": {
+          "mae_ms": 228.3209868414174,
+          "wins": 85
+        },
+        "other_fish_median": {
+          "mae_ms": 225.0393952574168,
+          "wins": 78
+        }
+      },
+      "after_swim": {
+        "n": 100,
+        "features": 4,
+        "matched_ms": 268.92567319,
+        "swapped_ms": 362.5760647215152,
+        "stricter_wins": 7116,
+        "tied_pairs": 88,
+        "pairs": 9900,
+        "first": 6,
+        "median_midrank": 21.0,
+        "better_than_mean_swap": 85,
+        "other_controller_median": {
+          "mae_ms": 312.59515374457965,
+          "wins": 65
+        },
+        "other_fish_median": {
+          "mae_ms": 307.35474321444565,
+          "wins": 57
+        }
+      }
+    }
+  }
+}

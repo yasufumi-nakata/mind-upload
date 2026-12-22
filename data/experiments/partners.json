@@ -1,0 +1,909 @@
+{
+  "anatomy": {
+    "rows": 2089627,
+    "axons": 2141,
+    "same_root": 32997,
+    "missing": 1
+  },
+  "records": {
+    "nuclei": 2880,
+    "unmapped": 1,
+    "valid": 2879,
+    "listed": 65
+  },
+  "matched_distance_um": {
+    "n": 4256,
+    "median": 21.234225957166366,
+    "p90": 49.23760254114743
+  },
+  "all": {
+    "senders": 219,
+    "contacts": 4761,
+    "pairs": 4256,
+    "median_k": 15.0,
+    "maximum": 75,
+    "selected": {
+      "n": 219,
+      "median": 0.17240336410334656,
+      "mean": 0.1885148743726964,
+      "baseline_median": 0.17240336410334656,
+      "median_difference": 0.0,
+      "baseline_higher": 0,
+      "baseline_lower": 0
+    },
+    "weighted": {
+      "n": 219,
+      "median": 0.18477153455152637,
+      "mean": 0.18919137305065237,
+      "baseline_median": 0.17240336410334656,
+      "median_difference": 0.0,
+      "baseline_higher": 82,
+      "baseline_lower": 66
+    },
+    "nearest": {
+      "n": 219,
+      "median": 0.2006897500212544,
+      "mean": 0.21224110370520682,
+      "baseline_median": 0.17240336410334656,
+      "median_difference": -0.026101629543612337,
+      "baseline_higher": 94,
+      "baseline_lower": 125
+    },
+    "population": {
+      "n": 219,
+      "median": 0.16441249258764015,
+      "mean": 0.1458568001197451,
+      "baseline_median": 0.17240336410334656,
+      "median_difference": 0.03459216276443417,
+      "baseline_higher": 134,
+      "baseline_lower": 85
+    },
+    "rotated": {
+      "n": 219,
+      "median": -0.02202102646910551,
+      "mean": -0.008457775912231312,
+      "baseline_median": 0.17240336410334656,
+      "median_difference": 0.2023241191986996,
+      "baseline_higher": 187,
+      "baseline_lower": 32
+    },
+    "leaked": {
+      "n": 219,
+      "median": 0.9040277574600922,
+      "mean": 0.8597724173025485,
+      "baseline_median": 0.18477153455152637,
+      "median_difference": -0.6728702687392084,
+      "baseline_higher": 0,
+      "baseline_lower": 218
+    },
+    "mean_pair": {
+      "n": 219,
+      "median": 0.06199778914786085,
+      "mean": 0.06888320203635617,
+      "baseline_median": 0.17240336410334656,
+      "median_difference": 0.10827553421622181,
+      "baseline_higher": 197,
+      "baseline_lower": 18
+    },
+    "matched": {
+      "n": 219,
+      "median": 0.12350850363889429,
+      "mean": 0.13558015117639893,
+      "baseline_median": 0.17240336410334656,
+      "median_difference": 0.04503176376166945,
+      "baseline_higher": 152,
+      "baseline_lower": 67
+    },
+    "matched_pair": {
+      "n": 219,
+      "median": 0.03741869730250626,
+      "mean": 0.04798164042304624,
+      "baseline_median": 0.06199778914786085,
+      "median_difference": 0.015583928228584404,
+      "baseline_higher": 153,
+      "baseline_lower": 66
+    },
+    "same_id_rows": 2935
+  },
+  "listed": {
+    "senders": 63,
+    "contacts": 1231,
+    "pairs": 1089,
+    "median_k": 11.0,
+    "maximum": 71,
+    "selected": {
+      "n": 63,
+      "median": 0.1836856232720641,
+      "mean": 0.20119015119369055,
+      "baseline_median": 0.1836856232720641,
+      "median_difference": 0.0,
+      "baseline_higher": 0,
+      "baseline_lower": 0
+    },
+    "weighted": {
+      "n": 63,
+      "median": 0.1920470069800997,
+      "mean": 0.2039121438216927,
+      "baseline_median": 0.1836856232720641,
+      "median_difference": 0.0,
+      "baseline_higher": 17,
+      "baseline_lower": 20
+    },
+    "nearest": {
+      "n": 63,
+      "median": 0.2270416049203769,
+      "mean": 0.2411163016617558,
+      "baseline_median": 0.1836856232720641,
+      "median_difference": -0.004086267244766462,
+      "baseline_higher": 31,
+      "baseline_lower": 32
+    },
+    "population": {
+      "n": 63,
+      "median": 0.1815743224656518,
+      "mean": 0.17387171105209268,
+      "baseline_median": 0.1836856232720641,
+      "median_difference": 0.028671407284716146,
+      "baseline_higher": 39,
+      "baseline_lower": 24
+    },
+    "rotated": {
+      "n": 63,
+      "median": -0.019409537062923254,
+      "mean": -9.304183337516765e-05,
+      "baseline_median": 0.1836856232720641,
+      "median_difference": 0.2120093928686332,
+      "baseline_higher": 51,
+      "baseline_lower": 12
+    },
+    "leaked": {
+      "n": 63,
+      "median": 0.949691644741741,
+      "mean": 0.9034742577066649,
+      "baseline_median": 0.1920470069800997,
+      "median_difference": -0.7103142771115001,
+      "baseline_higher": 0,
+      "baseline_lower": 63
+    },
+    "mean_pair": {
+      "n": 63,
+      "median": 0.07569769484752294,
+      "mean": 0.0798738675211952,
+      "baseline_median": 0.1836856232720641,
+      "median_difference": 0.1033513968232534,
+      "baseline_higher": 58,
+      "baseline_lower": 4
+    },
+    "matched": {
+      "n": 63,
+      "median": 0.12350850363889429,
+      "mean": 0.13738774350030195,
+      "baseline_median": 0.1836856232720641,
+      "median_difference": 0.06231569731955472,
+      "baseline_higher": 44,
+      "baseline_lower": 19
+    },
+    "matched_pair": {
+      "n": 63,
+      "median": 0.041714532203617205,
+      "mean": 0.05552268282643128,
+      "baseline_median": 0.07569769484752294,
+      "median_difference": 0.026868231147404224,
+      "baseline_higher": 42,
+      "baseline_lower": 21
+    },
+    "same_id_rows": 946
+  },
+  "others": {
+    "senders": 156,
+    "contacts": 3530,
+    "pairs": 3167,
+    "median_k": 16.0,
+    "maximum": 75,
+    "selected": {
+      "n": 156,
+      "median": 0.1691485734350781,
+      "mean": 0.18339601257960259,
+      "baseline_median": 0.1691485734350781,
+      "median_difference": 0.0,
+      "baseline_higher": 0,
+      "baseline_lower": 0
+    },
+    "weighted": {
+      "n": 156,
+      "median": 0.17265884981967505,
+      "mean": 0.18324644639311685,
+      "baseline_median": 0.1691485734350781,
+      "median_difference": 0.0,
+      "baseline_higher": 65,
+      "baseline_lower": 46
+    },
+    "nearest": {
+      "n": 156,
+      "median": 0.19045078526521933,
+      "mean": 0.2005799660689082,
+      "baseline_median": 0.1691485734350781,
+      "median_difference": -0.02721126979548901,
+      "baseline_higher": 63,
+      "baseline_lower": 93
+    },
+    "population": {
+      "n": 156,
+      "median": 0.1327564317974336,
+      "mean": 0.13454308608937396,
+      "baseline_median": 0.1691485734350781,
+      "median_difference": 0.03743367727294874,
+      "baseline_higher": 95,
+      "baseline_lower": 61
+    },
+    "rotated": {
+      "n": 156,
+      "median": -0.022235901919562255,
+      "mean": -0.011835841597923216,
+      "baseline_median": 0.1691485734350781,
+      "median_difference": 0.19993208922150646,
+      "baseline_higher": 136,
+      "baseline_lower": 20
+    },
+    "leaked": {
+      "n": 156,
+      "median": 0.8829775060147251,
+      "mean": 0.8421235971393475,
+      "baseline_median": 0.17265884981967505,
+      "median_difference": -0.6677863985820761,
+      "baseline_higher": 0,
+      "baseline_lower": 155
+    },
+    "mean_pair": {
+      "n": 156,
+      "median": 0.05560867678997036,
+      "mean": 0.06444466405209427,
+      "baseline_median": 0.1691485734350781,
+      "median_difference": 0.11315461745429164,
+      "baseline_higher": 139,
+      "baseline_lower": 14
+    },
+    "matched": {
+      "n": 156,
+      "median": 0.12119781838346258,
+      "mean": 0.1348501619686689,
+      "baseline_median": 0.1691485734350781,
+      "median_difference": 0.03835941918486466,
+      "baseline_higher": 108,
+      "baseline_lower": 48
+    },
+    "matched_pair": {
+      "n": 156,
+      "median": 0.036276666997888174,
+      "mean": 0.04493621945244843,
+      "baseline_median": 0.05560867678997036,
+      "median_difference": 0.013714219850512743,
+      "baseline_higher": 111,
+      "baseline_lower": 45
+    },
+    "same_id_rows": 1989
+  },
+  "has_same_root": {
+    "senders": 218,
+    "contacts": 4757,
+    "pairs": 4253,
+    "median_k": 15.0,
+    "maximum": 75,
+    "selected": {
+      "n": 218,
+      "median": 0.17389761503821816,
+      "mean": 0.1891441048403978,
+      "baseline_median": 0.17389761503821816,
+      "median_difference": 0.0,
+      "baseline_higher": 0,
+      "baseline_lower": 0
+    },
+    "weighted": {
+      "n": 218,
+      "median": 0.18668012776394377,
+      "mean": 0.18965762754815355,
+      "baseline_median": 0.17389761503821816,
+      "median_difference": 0.0,
+      "baseline_higher": 82,
+      "baseline_lower": 65
+    },
+    "nearest": {
+      "n": 218,
+      "median": 0.2003713125426791,
+      "mean": 0.2122336265944002,
+      "baseline_median": 0.17389761503821816,
+      "median_difference": -0.025912234281351212,
+      "baseline_higher": 94,
+      "baseline_lower": 124
+    },
+    "population": {
+      "n": 218,
+      "median": 0.1643816392919723,
+      "mean": 0.14550708603219345,
+      "baseline_median": 0.17389761503821816,
+      "median_difference": 0.03501072687116885,
+      "baseline_higher": 134,
+      "baseline_lower": 84
+    },
+    "rotated": {
+      "n": 218,
+      "median": -0.020715281766014382,
+      "mean": -0.008327417947204189,
+      "baseline_median": 0.17389761503821816,
+      "median_difference": 0.20286802490006994,
+      "baseline_higher": 186,
+      "baseline_lower": 32
+    },
+    "leaked": {
+      "n": 218,
+      "median": 0.904107303404849,
+      "mean": 0.8633147316360675,
+      "baseline_median": 0.18668012776394377,
+      "median_difference": -0.6729541669403212,
+      "baseline_higher": 0,
+      "baseline_lower": 218
+    },
+    "mean_pair": {
+      "n": 218,
+      "median": 0.062090729958063126,
+      "mean": 0.06906830844006194,
+      "baseline_median": 0.17389761503821816,
+      "median_difference": 0.10969185066988132,
+      "baseline_higher": 196,
+      "baseline_lower": 18
+    },
+    "matched": {
+      "n": 218,
+      "median": 0.12391436234060615,
+      "mean": 0.1358143456660885,
+      "baseline_median": 0.17389761503821816,
+      "median_difference": 0.045042721014224824,
+      "baseline_higher": 152,
+      "baseline_lower": 66
+    },
+    "matched_pair": {
+      "n": 218,
+      "median": 0.037364900829790416,
+      "mean": 0.04795691857441158,
+      "baseline_median": 0.062090729958063126,
+      "median_difference": 0.015698361966051292,
+      "baseline_higher": 153,
+      "baseline_lower": 65
+    },
+    "same_id_rows": 2935
+  },
+  "complete": {
+    "senders": 219,
+    "contacts": 4761,
+    "pairs": 4256,
+    "median_k": 15.0,
+    "maximum": 75,
+    "selected": {
+      "n": 219,
+      "median": 0.17240336410334656,
+      "mean": 0.1885148743726964,
+      "baseline_median": 0.17240336410334656,
+      "median_difference": 0.0,
+      "baseline_higher": 0,
+      "baseline_lower": 0
+    },
+    "weighted": {
+      "n": 219,
+      "median": 0.18477153455152637,
+      "mean": 0.18919137305065237,
+      "baseline_median": 0.17240336410334656,
+      "median_difference": 0.0,
+      "baseline_higher": 82,
+      "baseline_lower": 66
+    },
+    "nearest": {
+      "n": 219,
+      "median": 0.2006897500212544,
+      "mean": 0.21224110370520682,
+      "baseline_median": 0.17240336410334656,
+      "median_difference": -0.026101629543612337,
+      "baseline_higher": 94,
+      "baseline_lower": 125
+    },
+    "population": {
+      "n": 219,
+      "median": 0.16441249258764015,
+      "mean": 0.1458568001197451,
+      "baseline_median": 0.17240336410334656,
+      "median_difference": 0.03459216276443417,
+      "baseline_higher": 134,
+      "baseline_lower": 85
+    },
+    "rotated": {
+      "n": 219,
+      "median": -0.02202102646910551,
+      "mean": -0.008457775912231312,
+      "baseline_median": 0.17240336410334656,
+      "median_difference": 0.2023241191986996,
+      "baseline_higher": 187,
+      "baseline_lower": 32
+    },
+    "leaked": {
+      "n": 219,
+      "median": 0.9040277574600922,
+      "mean": 0.8597724173025485,
+      "baseline_median": 0.18477153455152637,
+      "median_difference": -0.6728702687392084,
+      "baseline_higher": 0,
+      "baseline_lower": 218
+    },
+    "mean_pair": {
+      "n": 219,
+      "median": 0.06199778914786085,
+      "mean": 0.06888320203635617,
+      "baseline_median": 0.17240336410334656,
+      "median_difference": 0.10827553421622181,
+      "baseline_higher": 197,
+      "baseline_lower": 18
+    },
+    "matched": {
+      "n": 219,
+      "median": 0.12350850363889429,
+      "mean": 0.13558015117639893,
+      "baseline_median": 0.17240336410334656,
+      "median_difference": 0.04503176376166945,
+      "baseline_higher": 152,
+      "baseline_lower": 67
+    },
+    "matched_pair": {
+      "n": 219,
+      "median": 0.03741869730250626,
+      "mean": 0.04798164042304624,
+      "baseline_median": 0.06199778914786085,
+      "median_difference": 0.015583928228584404,
+      "baseline_higher": 153,
+      "baseline_lower": 66
+    },
+    "same_id_rows": 2935
+  },
+  "min2": {
+    "senders": 215,
+    "contacts": 4757,
+    "pairs": 4252,
+    "median_k": 15.0,
+    "maximum": 75,
+    "selected": {
+      "n": 215,
+      "median": 0.17539186597308973,
+      "mean": 0.18896395993986653,
+      "baseline_median": 0.17539186597308973,
+      "median_difference": 0.0,
+      "baseline_higher": 0,
+      "baseline_lower": 0
+    },
+    "weighted": {
+      "n": 215,
+      "median": 0.18858872097636115,
+      "mean": 0.18965304463973792,
+      "baseline_median": 0.17539186597308973,
+      "median_difference": 0.0,
+      "baseline_higher": 82,
+      "baseline_lower": 66
+    },
+    "nearest": {
+      "n": 215,
+      "median": 0.20211585949044533,
+      "mean": 0.21474042523058212,
+      "baseline_median": 0.17539186597308973,
+      "median_difference": -0.02780424474627495,
+      "baseline_higher": 91,
+      "baseline_lower": 124
+    },
+    "population": {
+      "n": 215,
+      "median": 0.16441249258764015,
+      "mean": 0.14665276895113727,
+      "baseline_median": 0.17539186597308973,
+      "median_difference": 0.032230461561786605,
+      "baseline_higher": 131,
+      "baseline_lower": 84
+    },
+    "rotated": {
+      "n": 215,
+      "median": -0.02202102646910551,
+      "mean": -0.007974653222400967,
+      "baseline_median": 0.17539186597308973,
+      "median_difference": 0.2023241191986996,
+      "baseline_higher": 184,
+      "baseline_lower": 31
+    },
+    "leaked": {
+      "n": 215,
+      "median": 0.8997247914851291,
+      "mean": 0.8572133962007488,
+      "baseline_median": 0.18858872097636115,
+      "median_difference": -0.6717619996918687,
+      "baseline_higher": 0,
+      "baseline_lower": 214
+    },
+    "mean_pair": {
+      "n": 215,
+      "median": 0.06023057517487317,
+      "mean": 0.06710658207168743,
+      "baseline_median": 0.17539186597308973,
+      "median_difference": 0.11180571764053199,
+      "baseline_higher": 197,
+      "baseline_lower": 18
+    },
+    "matched": {
+      "n": 215,
+      "median": 0.1259262945011518,
+      "mean": 0.13778796496208587,
+      "baseline_median": 0.17539186597308973,
+      "median_difference": 0.04319316553361435,
+      "baseline_higher": 149,
+      "baseline_lower": 66
+    },
+    "matched_pair": {
+      "n": 215,
+      "median": 0.03741869730250626,
+      "mean": 0.04855971447378707,
+      "baseline_median": 0.06023057517487317,
+      "median_difference": 0.015486333195252111,
+      "baseline_higher": 150,
+      "baseline_lower": 65
+    },
+    "same_id_rows": 2860
+  },
+  "min5": {
+    "senders": 188,
+    "contacts": 4655,
+    "pairs": 4161,
+    "median_k": 17.0,
+    "maximum": 75,
+    "selected": {
+      "n": 188,
+      "median": 0.18067687298069274,
+      "mean": 0.1907389728144611,
+      "baseline_median": 0.18067687298069274,
+      "median_difference": 0.0,
+      "baseline_higher": 0,
+      "baseline_lower": 0
+    },
+    "weighted": {
+      "n": 188,
+      "median": 0.19203408428021657,
+      "mean": 0.192085188735212,
+      "baseline_median": 0.18067687298069274,
+      "median_difference": 0.0,
+      "baseline_higher": 78,
+      "baseline_lower": 64
+    },
+    "nearest": {
+      "n": 188,
+      "median": 0.2034676794463458,
+      "mean": 0.21322012925010808,
+      "baseline_median": 0.18067687298069274,
+      "median_difference": -0.026952937144943644,
+      "baseline_higher": 81,
+      "baseline_lower": 107
+    },
+    "population": {
+      "n": 188,
+      "median": 0.15747811130082634,
+      "mean": 0.14060056045755312,
+      "baseline_median": 0.18067687298069274,
+      "median_difference": 0.04274954685017643,
+      "baseline_higher": 118,
+      "baseline_lower": 70
+    },
+    "rotated": {
+      "n": 188,
+      "median": -0.020715281766014382,
+      "mean": -0.007818509915393347,
+      "baseline_median": 0.18067687298069274,
+      "median_difference": 0.20286802490006994,
+      "baseline_higher": 162,
+      "baseline_lower": 26
+    },
+    "leaked": {
+      "n": 188,
+      "median": 0.8839363316065982,
+      "mean": 0.8449240828188865,
+      "baseline_median": 0.19203408428021657,
+      "median_difference": -0.6619016687812769,
+      "baseline_higher": 0,
+      "baseline_lower": 188
+    },
+    "mean_pair": {
+      "n": 188,
+      "median": 0.05794649277907519,
+      "mean": 0.06182354660596736,
+      "baseline_median": 0.18067687298069274,
+      "median_difference": 0.11820654347966947,
+      "baseline_higher": 173,
+      "baseline_lower": 15
+    },
+    "matched": {
+      "n": 188,
+      "median": 0.12663188286932672,
+      "mean": 0.13753410798294938,
+      "baseline_median": 0.18067687298069274,
+      "median_difference": 0.04622354540592332,
+      "baseline_higher": 138,
+      "baseline_lower": 50
+    },
+    "matched_pair": {
+      "n": 188,
+      "median": 0.036276666997888174,
+      "mean": 0.04353172357436224,
+      "baseline_median": 0.05794649277907519,
+      "median_difference": 0.01627240853577648,
+      "baseline_higher": 138,
+      "baseline_lower": 50
+    },
+    "same_id_rows": 2377
+  },
+  "min8": {
+    "senders": 165,
+    "contacts": 4506,
+    "pairs": 4023,
+    "median_k": 19.0,
+    "maximum": 75,
+    "selected": {
+      "n": 165,
+      "median": 0.19212363435177643,
+      "mean": 0.20294265587209429,
+      "baseline_median": 0.19212363435177643,
+      "median_difference": 0.0,
+      "baseline_higher": 0,
+      "baseline_lower": 0
+    },
+    "weighted": {
+      "n": 165,
+      "median": 0.21212353689627203,
+      "mean": 0.20415935075256797,
+      "baseline_median": 0.19212363435177643,
+      "median_difference": 0.0,
+      "baseline_higher": 74,
+      "baseline_lower": 59
+    },
+    "nearest": {
+      "n": 165,
+      "median": 0.20498694298616368,
+      "mean": 0.21905477867276438,
+      "baseline_median": 0.19212363435177643,
+      "median_difference": -0.02464893738502777,
+      "baseline_higher": 73,
+      "baseline_lower": 92
+    },
+    "population": {
+      "n": 165,
+      "median": 0.15224863209694492,
+      "mean": 0.1412081705927321,
+      "baseline_median": 0.19212363435177643,
+      "median_difference": 0.05473549044957317,
+      "baseline_higher": 109,
+      "baseline_lower": 56
+    },
+    "rotated": {
+      "n": 165,
+      "median": -0.01869424869089161,
+      "mean": -0.0063309606192838985,
+      "baseline_median": 0.19212363435177643,
+      "median_difference": 0.20943744700255393,
+      "baseline_higher": 146,
+      "baseline_lower": 19
+    },
+    "leaked": {
+      "n": 165,
+      "median": 0.860588745819515,
+      "mean": 0.8324016757148787,
+      "baseline_median": 0.21212353689627203,
+      "median_difference": -0.6418406039845774,
+      "baseline_higher": 0,
+      "baseline_lower": 165
+    },
+    "mean_pair": {
+      "n": 165,
+      "median": 0.05938260772284749,
+      "mean": 0.06360557861032486,
+      "baseline_median": 0.19212363435177643,
+      "median_difference": 0.1299858448574028,
+      "baseline_higher": 154,
+      "baseline_lower": 11
+    },
+    "matched": {
+      "n": 165,
+      "median": 0.1351764972638783,
+      "mean": 0.14748772648398933,
+      "baseline_median": 0.19212363435177643,
+      "median_difference": 0.0466543831868541,
+      "baseline_higher": 124,
+      "baseline_lower": 41
+    },
+    "matched_pair": {
+      "n": 165,
+      "median": 0.03741869730250626,
+      "mean": 0.045324321722154025,
+      "baseline_median": 0.05938260772284749,
+      "median_difference": 0.01631583632125011,
+      "baseline_higher": 124,
+      "baseline_lower": 41
+    },
+    "same_id_rows": 2051
+  },
+  "min10": {
+    "senders": 152,
+    "contacts": 4382,
+    "pairs": 3911,
+    "median_k": 20.0,
+    "maximum": 75,
+    "selected": {
+      "n": 152,
+      "median": 0.19065635325442853,
+      "mean": 0.20681662100598971,
+      "baseline_median": 0.19065635325442853,
+      "median_difference": 0.0,
+      "baseline_higher": 0,
+      "baseline_lower": 0
+    },
+    "weighted": {
+      "n": 152,
+      "median": 0.2126326830002423,
+      "mean": 0.20813888590857804,
+      "baseline_median": 0.19065635325442853,
+      "median_difference": 0.0,
+      "baseline_higher": 70,
+      "baseline_lower": 56
+    },
+    "nearest": {
+      "n": 152,
+      "median": 0.20872534990261066,
+      "mean": 0.22162351556776794,
+      "baseline_median": 0.19065635325442853,
+      "median_difference": -0.018329852869514496,
+      "baseline_higher": 68,
+      "baseline_lower": 84
+    },
+    "population": {
+      "n": 152,
+      "median": 0.1327564317974336,
+      "mean": 0.13232600237855396,
+      "baseline_median": 0.19065635325442853,
+      "median_difference": 0.06589990018189623,
+      "baseline_higher": 107,
+      "baseline_lower": 45
+    },
+    "rotated": {
+      "n": 152,
+      "median": -0.01847223192301415,
+      "mean": -0.0070558137015268975,
+      "baseline_median": 0.19065635325442853,
+      "median_difference": 0.21154666821727147,
+      "baseline_higher": 135,
+      "baseline_lower": 17
+    },
+    "leaked": {
+      "n": 152,
+      "median": 0.8570705689177807,
+      "mean": 0.8257938320434126,
+      "baseline_median": 0.2126326830002423,
+      "median_difference": -0.6225140091650978,
+      "baseline_higher": 0,
+      "baseline_lower": 152
+    },
+    "mean_pair": {
+      "n": 152,
+      "median": 0.05902547765839938,
+      "mean": 0.06355712906254486,
+      "baseline_median": 0.19065635325442853,
+      "median_difference": 0.13365832222218021,
+      "baseline_higher": 143,
+      "baseline_lower": 9
+    },
+    "matched": {
+      "n": 152,
+      "median": 0.13030294069591308,
+      "mean": 0.14702833369558707,
+      "baseline_median": 0.19065635325442853,
+      "median_difference": 0.0490849388720056,
+      "baseline_higher": 115,
+      "baseline_lower": 37
+    },
+    "matched_pair": {
+      "n": 152,
+      "median": 0.036276666997888174,
+      "mean": 0.043860047240726396,
+      "baseline_median": 0.05902547765839938,
+      "median_difference": 0.017095848339579247,
+      "baseline_higher": 115,
+      "baseline_lower": 37
+    },
+    "same_id_rows": 1923
+  },
+  "min20": {
+    "senders": 81,
+    "contacts": 3260,
+    "pairs": 2888,
+    "median_k": 30.0,
+    "maximum": 75,
+    "selected": {
+      "n": 81,
+      "median": 0.2039109499683894,
+      "mean": 0.21072887792617193,
+      "baseline_median": 0.2039109499683894,
+      "median_difference": 0.0,
+      "baseline_higher": 0,
+      "baseline_lower": 0
+    },
+    "weighted": {
+      "n": 81,
+      "median": 0.19976020020350413,
+      "mean": 0.21087692510772194,
+      "baseline_median": 0.2039109499683894,
+      "median_difference": 0.00010870538592561152,
+      "baseline_higher": 41,
+      "baseline_lower": 34
+    },
+    "nearest": {
+      "n": 81,
+      "median": 0.2006897500212544,
+      "mean": 0.22696662911333534,
+      "baseline_median": 0.2039109499683894,
+      "median_difference": -0.01159036342431869,
+      "baseline_higher": 36,
+      "baseline_lower": 45
+    },
+    "population": {
+      "n": 81,
+      "median": 0.11932677925829327,
+      "mean": 0.12941795951906884,
+      "baseline_median": 0.2039109499683894,
+      "median_difference": 0.07670605877980885,
+      "baseline_higher": 60,
+      "baseline_lower": 21
+    },
+    "rotated": {
+      "n": 81,
+      "median": -0.00882190590036987,
+      "mean": -0.002168393847402323,
+      "baseline_median": 0.2039109499683894,
+      "median_difference": 0.2144230728293438,
+      "baseline_higher": 72,
+      "baseline_lower": 9
+    },
+    "leaked": {
+      "n": 81,
+      "median": 0.8116602071137032,
+      "mean": 0.7708091161472445,
+      "baseline_median": 0.19976020020350413,
+      "median_difference": -0.5599646996469094,
+      "baseline_higher": 0,
+      "baseline_lower": 81
+    },
+    "mean_pair": {
+      "n": 81,
+      "median": 0.04708319684068671,
+      "mean": 0.05650621900195827,
+      "baseline_median": 0.2039109499683894,
+      "median_difference": 0.14280411630862186,
+      "baseline_higher": 78,
+      "baseline_lower": 3
+    },
+    "matched": {
+      "n": 81,
+      "median": 0.1351764972638783,
+      "mean": 0.1511626820471735,
+      "baseline_median": 0.2039109499683894,
+      "median_difference": 0.04634980067379224,
+      "baseline_higher": 63,
+      "baseline_lower": 18
+    },
+    "matched_pair": {
+      "n": 81,
+      "median": 0.033033892465885985,
+      "mean": 0.03930870085401846,
+      "baseline_median": 0.04708319684068671,
+      "median_difference": 0.014647085737230371,
+      "baseline_higher": 61,
+      "baseline_lower": 20
+    },
+    "same_id_rows": 947
+  }
+}

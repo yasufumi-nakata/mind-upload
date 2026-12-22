@@ -1,0 +1,82 @@
+{
+  "mapping": {
+    "n": 148,
+    "different": 8,
+    "same_broad": 148,
+    "labels": {
+      "AL": {
+        "AL": 35,
+        "RL": 1,
+        "V1": 0
+      },
+      "RL": {
+        "AL": 7,
+        "RL": 69,
+        "V1": 0
+      },
+      "V1": {
+        "AL": 0,
+        "RL": 0,
+        "V1": 36
+      }
+    },
+    "strategy": {
+      "full cleaning and extension": {
+        "axon_fully_extended": 21,
+        "axon_interareal": 57,
+        "axon_partially_extended": 6
+      },
+      "full cleaning and partial axonal extension": {
+        "axon_fully_extended": 0,
+        "axon_interareal": 59,
+        "axon_partially_extended": 5
+      }
+    }
+  },
+  "by_projection": {
+    "HVA->HVA": {
+      "n_pair": 53,
+      "proximity": 0.01543159732366648,
+      "contact": 0.02649250391536867,
+      "total": 0.04192410123903515,
+      "contact_share": 0.6319158463128063,
+      "n_model": 52,
+      "pre_post_p": 0.8057699000341334,
+      "post_post_p": 6.640011840161223e-05,
+      "post_post_adjusted": 0.0001593602841638693
+    },
+    "HVA->V1": {
+      "n_pair": 39,
+      "proximity": 0.00711539869557899,
+      "contact": 0.02874342263198625,
+      "total": 0.03585882132756524,
+      "contact_share": 0.8015718745861491,
+      "n_model": 38,
+      "pre_post_p": 0.8185914495479665,
+      "post_post_p": 1.785665517672896e-07,
+      "post_post_adjusted": 7.142662070691586e-07
+    },
+    "V1->HVA": {
+      "n_pair": 17,
+      "proximity": 0.01067677775726599,
+      "contact": 0.02322224900126457,
+      "total": 0.03389902675853056,
+      "contact_share": 0.6850417614252239,
+      "n_model": 17,
+      "pre_post_p": 0.54766845703125,
+      "post_post_p": 0.2633209228515625,
+      "post_post_adjusted": 0.2872591885653409
+    },
+    "V1->V1": {
+      "n_pair": 35,
+      "proximity": 0.008918672151464437,
+      "contact": 0.03037191360324089,
+      "total": 0.03929058575470533,
+      "contact_share": 0.7730074016421005,
+      "n_model": 35,
+      "pre_post_p": 0.9806487238383852,
+      "post_post_p": 4.081928636878729e-06,
+      "post_post_adjusted": 1.224578591063619e-05
+    }
+  }
+}

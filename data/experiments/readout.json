@@ -1,0 +1,113 @@
+{
+  "4_7": {
+    "columns": 7493,
+    "repeats": [
+      7,
+      8,
+      6,
+      7,
+      8,
+      7
+    ],
+    "offset": 10,
+    "available": 7411,
+    "as_release": {
+      "shared": 7411,
+      "missing_same": 82,
+      "missing_different": 0,
+      "within": 7411,
+      "median": 2.440362674160923e-07,
+      "maximum": 7.172494295012641e-06
+    },
+    "shifted": {
+      "shared": 7332,
+      "missing_same": 3,
+      "missing_different": 158,
+      "within": 0,
+      "median": 0.11843306055090946,
+      "maximum": 0.7696532031649096
+    },
+    "full_300": {
+      "shared": 7405,
+      "missing_same": 76,
+      "missing_different": 12,
+      "within": 25,
+      "median": 0.0026301792220145837,
+      "maximum": 0.2188527711707533
+    }
+  },
+  "7_5": {
+    "columns": 8194,
+    "repeats": [
+      9,
+      7,
+      10,
+      9,
+      8,
+      10
+    ],
+    "offset": 10,
+    "available": 7787,
+    "as_release": {
+      "shared": 7787,
+      "missing_same": 407,
+      "missing_different": 0,
+      "within": 7787,
+      "median": 2.501429504642161e-07,
+      "maximum": 1.944533515714497e-06
+    },
+    "shifted": {
+      "shared": 7408,
+      "missing_same": 28,
+      "missing_different": 758,
+      "within": 0,
+      "median": 0.14105779661596507,
+      "maximum": 0.8890943600909409
+    },
+    "full_300": {
+      "shared": 7776,
+      "missing_same": 394,
+      "missing_different": 24,
+      "within": 21,
+      "median": 0.003026878809046951,
+      "maximum": 0.2651814215797058
+    }
+  },
+  "8_5": {
+    "columns": 9941,
+    "repeats": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "offset": 10,
+    "available": 9880,
+    "as_release": {
+      "shared": 9880,
+      "missing_same": 61,
+      "missing_different": 0,
+      "within": 9880,
+      "median": 2.498716903942544e-07,
+      "maximum": 2.1404910717018333e-06
+    },
+    "shifted": {
+      "shared": 9820,
+      "missing_same": 1,
+      "missing_different": 120,
+      "within": 0,
+      "median": 0.13482850787341646,
+      "maximum": 0.785456409775948
+    },
+    "full_300": {
+      "shared": 9878,
+      "missing_same": 50,
+      "missing_different": 13,
+      "within": 28,
+      "median": 0.00302566940159843,
+      "maximum": 0.31500415290437445
+    }
+  }
+}

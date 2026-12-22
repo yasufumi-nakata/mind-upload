@@ -1,0 +1,106 @@
+{
+  "neurons": 139255,
+  "first": {
+    "rows": 16847997,
+    "pairs": 15091983,
+    "contacts": 54492922,
+    "rows_at_five": 3869878,
+    "pairs_at_five": 2700513,
+    "contacts_at_five": 34153566,
+    "matches_file_at_five": true
+  },
+  "second": {
+    "rows": 22285323,
+    "pairs": 19773733,
+    "contacts": 76944499,
+    "rows_at_five": 5342446,
+    "pairs_at_five": 3732460,
+    "contacts_at_five": 50666648,
+    "matches_file_at_five": true
+  },
+  "model_agrees_with_first": true,
+  "comparison": [
+    {
+      "minimum": 1,
+      "first": 15091983,
+      "second": 19773733,
+      "both": 13447535,
+      "only_first": 1644448,
+      "only_second": 6326198,
+      "jaccard": 0.6278560723714119,
+      "first_walks": 4623800693,
+      "second_walks": 7405583500,
+      "shared_walks": 3645643408,
+      "walk_jaccard": 0.4348468662727148
+    },
+    {
+      "minimum": 3,
+      "first": 4916231,
+      "second": 6588042,
+      "both": 4599347,
+      "only_first": 316884,
+      "only_second": 1988695,
+      "jaccard": 0.6660964940102182,
+      "first_walks": 703481933,
+      "second_walks": 1086574347,
+      "shared_walks": 623070347,
+      "walk_jaccard": 0.5339141881498584
+    },
+    {
+      "minimum": 5,
+      "first": 2700513,
+      "second": 3732460,
+      "both": 2568212,
+      "only_first": 132301,
+      "only_second": 1164248,
+      "jaccard": 0.6645202639956261,
+      "first_walks": 285584422,
+      "second_walks": 453365482,
+      "shared_walks": 261363547,
+      "walk_jaccard": 0.5472592404895686
+    },
+    {
+      "minimum": 10,
+      "first": 1066822,
+      "second": 1554065,
+      "both": 1034510,
+      "only_first": 32312,
+      "only_second": 519555,
+      "jaccard": 0.6521211540510232,
+      "first_walks": 72119692,
+      "second_walks": 119612727,
+      "shared_walks": 68357399,
+      "walk_jaccard": 0.5540619081561243
+    },
+    {
+      "minimum": 20,
+      "first": 366864,
+      "second": 577822,
+      "both": 360441,
+      "only_first": 6423,
+      "only_second": 217381,
+      "jaccard": 0.6169346763772048,
+      "first_walks": 15364891,
+      "second_walks": 32151507,
+      "shared_walks": 14844246,
+      "walk_jaccard": 0.4543394019469547
+    }
+  ],
+  "fixed_size": {
+    "budget": 2700513,
+    "cutoff": 6,
+    "strictly_above": 2479721,
+    "tied": 522351,
+    "slots": 220792,
+    "certain_overlap": 2137267,
+    "available": 240902,
+    "overlap": [
+      2137267,
+      2358059
+    ],
+    "jaccard_range": [
+      0.654848289962586,
+      0.7749209899417246
+    ]
+  }
+}

@@ -1,0 +1,2124 @@
+{
+  "behavior": {
+    "mice": 98,
+    "groups": 7,
+    "sessions": 294,
+    "trials": 237269,
+    "omissions": 354,
+    "zero_responses": 40846
+  },
+  "bwm": {
+    "mice": 139,
+    "groups": 12,
+    "sessions": 459,
+    "trials": 295920,
+    "omissions": 1148,
+    "zero_responses": 34450
+  },
+  "link": {
+    "names": 33,
+    "catalog_matches": [
+      [
+        98,
+        99
+      ],
+      [
+        115,
+        115
+      ]
+    ],
+    "gap_from_third": [
+      9,
+      32.0,
+      131
+    ]
+  },
+  "raw_zero_shift": 0.3119144,
+  "third": {
+    "training": {
+      "mice": 96,
+      "groups": 7,
+      "sessions": 194,
+      "trials": 156214,
+      "omissions": 227,
+      "zero_responses": 26720
+    },
+    "testing": {
+      "mice": 96,
+      "groups": 7,
+      "sessions": 97,
+      "trials": 78662,
+      "omissions": 121,
+      "zero_responses": 13680
+    },
+    "gap": [
+      1,
+      1.0,
+      13
+    ],
+    "reversal": [
+      {
+        "first": 1,
+        "last": 2,
+        "mice": 94,
+        "trials": 462,
+        "toward_new_side": 0.3930116
+      },
+      {
+        "first": 3,
+        "last": 5,
+        "mice": 95,
+        "trials": 728,
+        "toward_new_side": 0.5402567
+      },
+      {
+        "first": 6,
+        "last": 10,
+        "mice": 96,
+        "trials": 1152,
+        "toward_new_side": 0.6139933
+      },
+      {
+        "first": 11,
+        "last": 20,
+        "mice": 96,
+        "trials": 2272,
+        "toward_new_side": 0.6886734
+      }
+    ],
+    "priors": {
+      "4": {
+        "n": 96,
+        "trials": 13680,
+        "groups": 7,
+        "action": 0.1913845,
+        "bias": 0.2502824,
+        "donors_beaten": 0.7290724,
+        "intercept": 0.1865714,
+        "last": 0.214769,
+        "own": 0.1868021,
+        "own_matched": 0.1868021,
+        "side": 0.212861,
+        "slope": 0.1917362,
+        "swap": 0.2031212,
+        "paired": {
+          "bias_minus_action": {
+            "n": 96,
+            "mean": 0.058898,
+            "median": 0.0575459,
+            "better": 94,
+            "groups": 7,
+            "drop_group": [
+              0.0574769,
+              0.0601019
+            ]
+          },
+          "last_minus_action": {
+            "n": 96,
+            "mean": 0.0233845,
+            "median": 0.0225652,
+            "better": 92,
+            "groups": 7,
+            "drop_group": [
+              0.0222308,
+              0.0241645
+            ]
+          },
+          "side_minus_action": {
+            "n": 96,
+            "mean": 0.0214766,
+            "median": 0.0163693,
+            "better": 87,
+            "groups": 7,
+            "drop_group": [
+              0.0199368,
+              0.0225261
+            ]
+          },
+          "action_minus_own": {
+            "n": 96,
+            "mean": 0.0045824,
+            "median": 0.0016397,
+            "better": 59,
+            "groups": 7,
+            "drop_group": [
+              0.0032999,
+              0.0052926
+            ]
+          },
+          "swap_minus_own": {
+            "n": 96,
+            "mean": 0.0163191,
+            "median": 0.013411,
+            "better": 84,
+            "groups": 7,
+            "drop_group": [
+              0.0141101,
+              0.0171441
+            ]
+          },
+          "action_minus_intercept": {
+            "n": 96,
+            "mean": 0.004813,
+            "median": 0.0016462,
+            "better": 61,
+            "groups": 7,
+            "drop_group": [
+              0.003587,
+              0.0052975
+            ]
+          },
+          "action_minus_slope": {
+            "n": 96,
+            "mean": -0.0003517,
+            "median": 1e-06,
+            "better": 49,
+            "groups": 7,
+            "drop_group": [
+              -0.0004978,
+              0.0001299
+            ]
+          },
+          "intercept_minus_own": {
+            "n": 96,
+            "mean": -0.0002307,
+            "median": 8.9e-05,
+            "better": 49,
+            "groups": 7,
+            "drop_group": [
+              -0.000495,
+              0.0001119
+            ]
+          },
+          "slope_minus_own": {
+            "n": 96,
+            "mean": 0.0049341,
+            "median": 0.0013958,
+            "better": 59,
+            "groups": 7,
+            "drop_group": [
+              0.0037623,
+              0.0054544
+            ]
+          }
+        }
+      },
+      "16": {
+        "n": 96,
+        "trials": 13680,
+        "groups": 7,
+        "action": 0.1913845,
+        "bias": 0.2502824,
+        "donors_beaten": 0.7325719,
+        "intercept": 0.1860204,
+        "last": 0.214769,
+        "own": 0.185896,
+        "own_matched": 0.185896,
+        "side": 0.212861,
+        "slope": 0.1913289,
+        "swap": 0.1985378,
+        "paired": {
+          "bias_minus_action": {
+            "n": 96,
+            "mean": 0.058898,
+            "median": 0.0575459,
+            "better": 94,
+            "groups": 7,
+            "drop_group": [
+              0.0574769,
+              0.0601019
+            ]
+          },
+          "last_minus_action": {
+            "n": 96,
+            "mean": 0.0233845,
+            "median": 0.0225652,
+            "better": 92,
+            "groups": 7,
+            "drop_group": [
+              0.0222308,
+              0.0241645
+            ]
+          },
+          "side_minus_action": {
+            "n": 96,
+            "mean": 0.0214766,
+            "median": 0.0163693,
+            "better": 87,
+            "groups": 7,
+            "drop_group": [
+              0.0199368,
+              0.0225261
+            ]
+          },
+          "action_minus_own": {
+            "n": 96,
+            "mean": 0.0054884,
+            "median": 0.0020654,
+            "better": 65,
+            "groups": 7,
+            "drop_group": [
+              0.0044463,
+              0.0059769
+            ]
+          },
+          "swap_minus_own": {
+            "n": 96,
+            "mean": 0.0126418,
+            "median": 0.0089275,
+            "better": 86,
+            "groups": 7,
+            "drop_group": [
+              0.0108828,
+              0.0132405
+            ]
+          },
+          "action_minus_intercept": {
+            "n": 96,
+            "mean": 0.0053641,
+            "median": 0.001617,
+            "better": 67,
+            "groups": 7,
+            "drop_group": [
+              0.0043438,
+              0.0058368
+            ]
+          },
+          "action_minus_slope": {
+            "n": 96,
+            "mean": 5.56e-05,
+            "median": 6.6e-05,
+            "better": 53,
+            "groups": 7,
+            "drop_group": [
+              -1.28e-05,
+              0.0002665
+            ]
+          },
+          "intercept_minus_own": {
+            "n": 96,
+            "mean": 0.0001243,
+            "median": 0.0002502,
+            "better": 55,
+            "groups": 7,
+            "drop_group": [
+              2.8e-05,
+              0.0002729
+            ]
+          },
+          "slope_minus_own": {
+            "n": 96,
+            "mean": 0.0054328,
+            "median": 0.0017134,
+            "better": 66,
+            "groups": 7,
+            "drop_group": [
+              0.0044341,
+              0.0059184
+            ]
+          }
+        }
+      },
+      "64": {
+        "n": 96,
+        "trials": 13680,
+        "groups": 7,
+        "action": 0.1913845,
+        "bias": 0.2502824,
+        "donors_beaten": 0.7282672,
+        "intercept": 0.1868267,
+        "last": 0.214769,
+        "own": 0.1867087,
+        "own_matched": 0.1867087,
+        "side": 0.212861,
+        "slope": 0.1912862,
+        "swap": 0.193812,
+        "paired": {
+          "bias_minus_action": {
+            "n": 96,
+            "mean": 0.058898,
+            "median": 0.0575459,
+            "better": 94,
+            "groups": 7,
+            "drop_group": [
+              0.0574769,
+              0.0601019
+            ]
+          },
+          "last_minus_action": {
+            "n": 96,
+            "mean": 0.0233845,
+            "median": 0.0225652,
+            "better": 92,
+            "groups": 7,
+            "drop_group": [
+              0.0222308,
+              0.0241645
+            ]
+          },
+          "side_minus_action": {
+            "n": 96,
+            "mean": 0.0214766,
+            "median": 0.0163693,
+            "better": 87,
+            "groups": 7,
+            "drop_group": [
+              0.0199368,
+              0.0225261
+            ]
+          },
+          "action_minus_own": {
+            "n": 96,
+            "mean": 0.0046758,
+            "median": 0.0019457,
+            "better": 70,
+            "groups": 7,
+            "drop_group": [
+              0.0040164,
+              0.0050136
+            ]
+          },
+          "swap_minus_own": {
+            "n": 96,
+            "mean": 0.0071034,
+            "median": 0.0041192,
+            "better": 85,
+            "groups": 7,
+            "drop_group": [
+              0.0061324,
+              0.0074157
+            ]
+          },
+          "action_minus_intercept": {
+            "n": 96,
+            "mean": 0.0045578,
+            "median": 0.0016871,
+            "better": 72,
+            "groups": 7,
+            "drop_group": [
+              0.0039078,
+              0.0048915
+            ]
+          },
+          "action_minus_slope": {
+            "n": 96,
+            "mean": 9.83e-05,
+            "median": 6.01e-05,
+            "better": 59,
+            "groups": 7,
+            "drop_group": [
+              6.58e-05,
+              0.0001734
+            ]
+          },
+          "intercept_minus_own": {
+            "n": 96,
+            "mean": 0.000118,
+            "median": 0.000113,
+            "better": 61,
+            "groups": 7,
+            "drop_group": [
+              9.08e-05,
+              0.0001781
+            ]
+          },
+          "slope_minus_own": {
+            "n": 96,
+            "mean": 0.0045775,
+            "median": 0.0016967,
+            "better": 72,
+            "groups": 7,
+            "drop_group": [
+              0.0039319,
+              0.004911
+            ]
+          }
+        }
+      }
+    },
+    "timed_qc": {
+      "n": 95,
+      "trials": 13452,
+      "groups": 7,
+      "action": 0.191431,
+      "bias": 0.2503523,
+      "donors_beaten": 0.7305171,
+      "intercept": 0.1859407,
+      "last": 0.2147717,
+      "own": 0.1858215,
+      "own_matched": 0.1858215,
+      "side": 0.2130781,
+      "slope": 0.1913755,
+      "swap": 0.1985545,
+      "paired": {
+        "bias_minus_action": {
+          "n": 95,
+          "mean": 0.0589214,
+          "median": 0.0578657,
+          "better": 93,
+          "groups": 7,
+          "drop_group": [
+            0.0574777,
+            0.0601292
+          ]
+        },
+        "last_minus_action": {
+          "n": 95,
+          "mean": 0.0233407,
+          "median": 0.0223199,
+          "better": 91,
+          "groups": 7,
+          "drop_group": [
+            0.0221668,
+            0.0241154
+          ]
+        },
+        "side_minus_action": {
+          "n": 95,
+          "mean": 0.0216471,
+          "median": 0.0166764,
+          "better": 86,
+          "groups": 7,
+          "drop_group": [
+            0.0201082,
+            0.0227472
+          ]
+        },
+        "action_minus_own": {
+          "n": 95,
+          "mean": 0.0056095,
+          "median": 0.0020294,
+          "better": 64,
+          "groups": 7,
+          "drop_group": [
+            0.0044424,
+            0.0061071
+          ]
+        },
+        "swap_minus_own": {
+          "n": 95,
+          "mean": 0.012733,
+          "median": 0.0089658,
+          "better": 84,
+          "groups": 7,
+          "drop_group": [
+            0.0108607,
+            0.0134457
+          ]
+        },
+        "action_minus_intercept": {
+          "n": 95,
+          "mean": 0.0054903,
+          "median": 0.0016749,
+          "better": 66,
+          "groups": 7,
+          "drop_group": [
+            0.0043397,
+            0.0059734
+          ]
+        },
+        "action_minus_slope": {
+          "n": 95,
+          "mean": 5.54e-05,
+          "median": 6.02e-05,
+          "better": 53,
+          "groups": 7,
+          "drop_group": [
+            -1.43e-05,
+            0.0002644
+          ]
+        },
+        "intercept_minus_own": {
+          "n": 95,
+          "mean": 0.0001192,
+          "median": 0.0001239,
+          "better": 54,
+          "groups": 7,
+          "drop_group": [
+            1.96e-05,
+            0.0002632
+          ]
+        },
+        "slope_minus_own": {
+          "n": 95,
+          "mean": 0.005554,
+          "median": 0.0017527,
+          "better": 66,
+          "groups": 7,
+          "drop_group": [
+            0.0044282,
+            0.0060477
+          ]
+        }
+      }
+    }
+  },
+  "matched": {
+    "training": {
+      "mice": 96,
+      "groups": 7,
+      "sessions": 194,
+      "trials": 156214,
+      "omissions": 227,
+      "zero_responses": 26720
+    },
+    "testing": {
+      "mice": 33,
+      "groups": 6,
+      "sessions": 33,
+      "trials": 27499,
+      "omissions": 69,
+      "zero_responses": 5509
+    },
+    "gap": [
+      1,
+      1.0,
+      4
+    ],
+    "reversal": [
+      {
+        "first": 1,
+        "last": 2,
+        "mice": 33,
+        "trials": 173,
+        "toward_new_side": 0.4663131
+      },
+      {
+        "first": 3,
+        "last": 5,
+        "mice": 33,
+        "trials": 293,
+        "toward_new_side": 0.5453545
+      },
+      {
+        "first": 6,
+        "last": 10,
+        "mice": 33,
+        "trials": 451,
+        "toward_new_side": 0.6035972
+      },
+      {
+        "first": 11,
+        "last": 20,
+        "mice": 33,
+        "trials": 925,
+        "toward_new_side": 0.6639751
+      }
+    ],
+    "priors": {
+      "4": {
+        "n": 33,
+        "trials": 5509,
+        "groups": 6,
+        "action": 0.1913976,
+        "bias": 0.2498765,
+        "donors_beaten": 0.7305724,
+        "intercept": 0.1860302,
+        "last": 0.2112198,
+        "own": 0.1856449,
+        "own_matched": 0.1856449,
+        "side": 0.2183793,
+        "slope": 0.1910778,
+        "swap": 0.2055083,
+        "paired": {
+          "bias_minus_action": {
+            "n": 33,
+            "mean": 0.0584789,
+            "median": 0.0589408,
+            "better": 32,
+            "groups": 6,
+            "drop_group": [
+              0.0540177,
+              0.0599612
+            ]
+          },
+          "last_minus_action": {
+            "n": 33,
+            "mean": 0.0198222,
+            "median": 0.0196854,
+            "better": 31,
+            "groups": 6,
+            "drop_group": [
+              0.0189793,
+              0.0208413
+            ]
+          },
+          "side_minus_action": {
+            "n": 33,
+            "mean": 0.0269817,
+            "median": 0.0201605,
+            "better": 28,
+            "groups": 6,
+            "drop_group": [
+              0.0252203,
+              0.0297332
+            ]
+          },
+          "action_minus_own": {
+            "n": 33,
+            "mean": 0.0057527,
+            "median": 0.001383,
+            "better": 20,
+            "groups": 6,
+            "drop_group": [
+              0.0040367,
+              0.0079757
+            ]
+          },
+          "swap_minus_own": {
+            "n": 33,
+            "mean": 0.0198634,
+            "median": 0.0139375,
+            "better": 29,
+            "groups": 6,
+            "drop_group": [
+              0.0166222,
+              0.021461
+            ]
+          },
+          "action_minus_intercept": {
+            "n": 33,
+            "mean": 0.0053674,
+            "median": 0.0012809,
+            "better": 20,
+            "groups": 6,
+            "drop_group": [
+              0.0035305,
+              0.0074673
+            ]
+          },
+          "action_minus_slope": {
+            "n": 33,
+            "mean": 0.0003198,
+            "median": 0.0001726,
+            "better": 19,
+            "groups": 6,
+            "drop_group": [
+              0.0001486,
+              0.0005322
+            ]
+          },
+          "intercept_minus_own": {
+            "n": 33,
+            "mean": 0.0003853,
+            "median": 0.0002298,
+            "better": 19,
+            "groups": 6,
+            "drop_group": [
+              0.0001053,
+              0.0005084
+            ]
+          },
+          "slope_minus_own": {
+            "n": 33,
+            "mean": 0.0054329,
+            "median": 0.0013892,
+            "better": 20,
+            "groups": 6,
+            "drop_group": [
+              0.003718,
+              0.0077037
+            ]
+          }
+        }
+      },
+      "16": {
+        "n": 33,
+        "trials": 5509,
+        "groups": 6,
+        "action": 0.1913976,
+        "bias": 0.2498765,
+        "donors_beaten": 0.7326936,
+        "intercept": 0.1853095,
+        "last": 0.2112198,
+        "own": 0.1848803,
+        "own_matched": 0.1848803,
+        "side": 0.2183793,
+        "slope": 0.1910529,
+        "swap": 0.2003761,
+        "paired": {
+          "bias_minus_action": {
+            "n": 33,
+            "mean": 0.0584789,
+            "median": 0.0589408,
+            "better": 32,
+            "groups": 6,
+            "drop_group": [
+              0.0540177,
+              0.0599612
+            ]
+          },
+          "last_minus_action": {
+            "n": 33,
+            "mean": 0.0198222,
+            "median": 0.0196854,
+            "better": 31,
+            "groups": 6,
+            "drop_group": [
+              0.0189793,
+              0.0208413
+            ]
+          },
+          "side_minus_action": {
+            "n": 33,
+            "mean": 0.0269817,
+            "median": 0.0201605,
+            "better": 28,
+            "groups": 6,
+            "drop_group": [
+              0.0252203,
+              0.0297332
+            ]
+          },
+          "action_minus_own": {
+            "n": 33,
+            "mean": 0.0065173,
+            "median": 0.0013601,
+            "better": 21,
+            "groups": 6,
+            "drop_group": [
+              0.0050414,
+              0.0079982
+            ]
+          },
+          "swap_minus_own": {
+            "n": 33,
+            "mean": 0.0154958,
+            "median": 0.0100229,
+            "better": 29,
+            "groups": 6,
+            "drop_group": [
+              0.012725,
+              0.0169819
+            ]
+          },
+          "action_minus_intercept": {
+            "n": 33,
+            "mean": 0.0060882,
+            "median": 0.0014832,
+            "better": 21,
+            "groups": 6,
+            "drop_group": [
+              0.0045366,
+              0.0075787
+            ]
+          },
+          "action_minus_slope": {
+            "n": 33,
+            "mean": 0.0003447,
+            "median": 0.0001315,
+            "better": 20,
+            "groups": 6,
+            "drop_group": [
+              0.0002421,
+              0.000469
+            ]
+          },
+          "intercept_minus_own": {
+            "n": 33,
+            "mean": 0.0004292,
+            "median": 0.0003183,
+            "better": 20,
+            "groups": 6,
+            "drop_group": [
+              0.000324,
+              0.0005048
+            ]
+          },
+          "slope_minus_own": {
+            "n": 33,
+            "mean": 0.0061726,
+            "median": 0.0013592,
+            "better": 21,
+            "groups": 6,
+            "drop_group": [
+              0.0046923,
+              0.0077124
+            ]
+          }
+        }
+      },
+      "64": {
+        "n": 33,
+        "trials": 5509,
+        "groups": 6,
+        "action": 0.1913976,
+        "bias": 0.2498765,
+        "donors_beaten": 0.7544781,
+        "intercept": 0.1858516,
+        "last": 0.2112198,
+        "own": 0.1856298,
+        "own_matched": 0.1856298,
+        "side": 0.2183793,
+        "slope": 0.1912007,
+        "swap": 0.1948878,
+        "paired": {
+          "bias_minus_action": {
+            "n": 33,
+            "mean": 0.0584789,
+            "median": 0.0589408,
+            "better": 32,
+            "groups": 6,
+            "drop_group": [
+              0.0540177,
+              0.0599612
+            ]
+          },
+          "last_minus_action": {
+            "n": 33,
+            "mean": 0.0198222,
+            "median": 0.0196854,
+            "better": 31,
+            "groups": 6,
+            "drop_group": [
+              0.0189793,
+              0.0208413
+            ]
+          },
+          "side_minus_action": {
+            "n": 33,
+            "mean": 0.0269817,
+            "median": 0.0201605,
+            "better": 28,
+            "groups": 6,
+            "drop_group": [
+              0.0252203,
+              0.0297332
+            ]
+          },
+          "action_minus_own": {
+            "n": 33,
+            "mean": 0.0057679,
+            "median": 0.0016958,
+            "better": 22,
+            "groups": 6,
+            "drop_group": [
+              0.0048268,
+              0.0066256
+            ]
+          },
+          "swap_minus_own": {
+            "n": 33,
+            "mean": 0.009258,
+            "median": 0.0053904,
+            "better": 29,
+            "groups": 6,
+            "drop_group": [
+              0.0075757,
+              0.0102882
+            ]
+          },
+          "action_minus_intercept": {
+            "n": 33,
+            "mean": 0.005546,
+            "median": 0.0017716,
+            "better": 22,
+            "groups": 6,
+            "drop_group": [
+              0.0045798,
+              0.0064068
+            ]
+          },
+          "action_minus_slope": {
+            "n": 33,
+            "mean": 0.0001969,
+            "median": 0.0001316,
+            "better": 22,
+            "groups": 6,
+            "drop_group": [
+              0.0001401,
+              0.000242
+            ]
+          },
+          "intercept_minus_own": {
+            "n": 33,
+            "mean": 0.0002219,
+            "median": 0.0001737,
+            "better": 22,
+            "groups": 6,
+            "drop_group": [
+              0.000183,
+              0.000247
+            ]
+          },
+          "slope_minus_own": {
+            "n": 33,
+            "mean": 0.0055709,
+            "median": 0.0017984,
+            "better": 22,
+            "groups": 6,
+            "drop_group": [
+              0.0046295,
+              0.0064222
+            ]
+          }
+        }
+      }
+    },
+    "timed_qc": {
+      "n": 33,
+      "trials": 5501,
+      "groups": 6,
+      "action": 0.1915121,
+      "bias": 0.2500203,
+      "donors_beaten": 0.723266,
+      "intercept": 0.1855907,
+      "last": 0.2113547,
+      "own": 0.1851678,
+      "own_matched": 0.1851678,
+      "side": 0.2184371,
+      "slope": 0.191178,
+      "swap": 0.2002585,
+      "paired": {
+        "bias_minus_action": {
+          "n": 33,
+          "mean": 0.0585082,
+          "median": 0.0591284,
+          "better": 32,
+          "groups": 6,
+          "drop_group": [
+            0.0541324,
+            0.0599509
+          ]
+        },
+        "last_minus_action": {
+          "n": 33,
+          "mean": 0.0198426,
+          "median": 0.0199387,
+          "better": 31,
+          "groups": 6,
+          "drop_group": [
+            0.0190011,
+            0.0208963
+          ]
+        },
+        "side_minus_action": {
+          "n": 33,
+          "mean": 0.0269251,
+          "median": 0.02032,
+          "better": 28,
+          "groups": 6,
+          "drop_group": [
+            0.0251526,
+            0.0297279
+          ]
+        },
+        "action_minus_own": {
+          "n": 33,
+          "mean": 0.0063443,
+          "median": 0.0013923,
+          "better": 20,
+          "groups": 6,
+          "drop_group": [
+            0.0048313,
+            0.0077809
+          ]
+        },
+        "swap_minus_own": {
+          "n": 33,
+          "mean": 0.0150907,
+          "median": 0.0100759,
+          "better": 28,
+          "groups": 6,
+          "drop_group": [
+            0.0124563,
+            0.0164875
+          ]
+        },
+        "action_minus_intercept": {
+          "n": 33,
+          "mean": 0.0059214,
+          "median": 0.0015581,
+          "better": 20,
+          "groups": 6,
+          "drop_group": [
+            0.0043307,
+            0.0073692
+          ]
+        },
+        "action_minus_slope": {
+          "n": 33,
+          "mean": 0.0003341,
+          "median": 7.59e-05,
+          "better": 20,
+          "groups": 6,
+          "drop_group": [
+            0.0002213,
+            0.0004566
+          ]
+        },
+        "intercept_minus_own": {
+          "n": 33,
+          "mean": 0.0004229,
+          "median": 0.0003141,
+          "better": 20,
+          "groups": 6,
+          "drop_group": [
+            0.0003131,
+            0.0005006
+          ]
+        },
+        "slope_minus_own": {
+          "n": 33,
+          "mean": 0.0060102,
+          "median": 0.0014281,
+          "better": 20,
+          "groups": 6,
+          "drop_group": [
+            0.0044906,
+            0.007508
+          ]
+        }
+      }
+    }
+  },
+  "later": {
+    "training": {
+      "mice": 96,
+      "groups": 7,
+      "sessions": 194,
+      "trials": 156214,
+      "omissions": 227,
+      "zero_responses": 26720
+    },
+    "testing": {
+      "mice": 33,
+      "groups": 7,
+      "sessions": 33,
+      "trials": 22018,
+      "omissions": 156,
+      "zero_responses": 2573
+    },
+    "gap": [
+      11,
+      33.0,
+      132
+    ],
+    "reversal": [
+      {
+        "first": 1,
+        "last": 2,
+        "mice": 19,
+        "trials": 44,
+        "toward_new_side": 0.4157895
+      },
+      {
+        "first": 3,
+        "last": 5,
+        "mice": 33,
+        "trials": 174,
+        "toward_new_side": 0.5053632
+      },
+      {
+        "first": 6,
+        "last": 10,
+        "mice": 33,
+        "trials": 167,
+        "toward_new_side": 0.6168208
+      },
+      {
+        "first": 11,
+        "last": 20,
+        "mice": 33,
+        "trials": 461,
+        "toward_new_side": 0.6816446
+      }
+    ],
+    "priors": {
+      "4": {
+        "n": 33,
+        "trials": 2573,
+        "groups": 6,
+        "action": 0.185816,
+        "bias": 0.2486546,
+        "donors_beaten": 0.5470707,
+        "intercept": 0.1923821,
+        "last": 0.2095182,
+        "own": 0.1931359,
+        "own_matched": 0.1931359,
+        "side": 0.2055533,
+        "slope": 0.1861913,
+        "swap": 0.1988827,
+        "paired": {
+          "bias_minus_action": {
+            "n": 33,
+            "mean": 0.0628386,
+            "median": 0.0656672,
+            "better": 33,
+            "groups": 6,
+            "drop_group": [
+              0.0550622,
+              0.0656062
+            ]
+          },
+          "last_minus_action": {
+            "n": 33,
+            "mean": 0.0237022,
+            "median": 0.0202488,
+            "better": 27,
+            "groups": 6,
+            "drop_group": [
+              0.0186848,
+              0.0257861
+            ]
+          },
+          "side_minus_action": {
+            "n": 33,
+            "mean": 0.0197373,
+            "median": 0.021296,
+            "better": 30,
+            "groups": 6,
+            "drop_group": [
+              0.0139156,
+              0.0214757
+            ]
+          },
+          "action_minus_own": {
+            "n": 33,
+            "mean": -0.0073199,
+            "median": -0.0049354,
+            "better": 13,
+            "groups": 6,
+            "drop_group": [
+              -0.0149888,
+              -0.0029707
+            ]
+          },
+          "swap_minus_own": {
+            "n": 33,
+            "mean": 0.0057468,
+            "median": 0.0088999,
+            "better": 27,
+            "groups": 6,
+            "drop_group": [
+              -0.0009698,
+              0.0095406
+            ]
+          },
+          "action_minus_intercept": {
+            "n": 33,
+            "mean": -0.0065661,
+            "median": -0.0055312,
+            "better": 11,
+            "groups": 6,
+            "drop_group": [
+              -0.01367,
+              -0.0027386
+            ]
+          },
+          "action_minus_slope": {
+            "n": 33,
+            "mean": -0.0003753,
+            "median": -0.0001346,
+            "better": 14,
+            "groups": 6,
+            "drop_group": [
+              -0.0004918,
+              -0.0002242
+            ]
+          },
+          "intercept_minus_own": {
+            "n": 33,
+            "mean": -0.0007537,
+            "median": -0.0004159,
+            "better": 14,
+            "groups": 6,
+            "drop_group": [
+              -0.0013189,
+              -0.0002322
+            ]
+          },
+          "slope_minus_own": {
+            "n": 33,
+            "mean": -0.0069445,
+            "median": -0.0048939,
+            "better": 11,
+            "groups": 6,
+            "drop_group": [
+              -0.0145783,
+              -0.002479
+            ]
+          }
+        }
+      },
+      "16": {
+        "n": 33,
+        "trials": 2573,
+        "groups": 6,
+        "action": 0.185816,
+        "bias": 0.2486546,
+        "donors_beaten": 0.5461953,
+        "intercept": 0.1891356,
+        "last": 0.2095182,
+        "own": 0.1893519,
+        "own_matched": 0.1893519,
+        "side": 0.2055533,
+        "slope": 0.185914,
+        "swap": 0.1939656,
+        "paired": {
+          "bias_minus_action": {
+            "n": 33,
+            "mean": 0.0628386,
+            "median": 0.0656672,
+            "better": 33,
+            "groups": 6,
+            "drop_group": [
+              0.0550622,
+              0.0656062
+            ]
+          },
+          "last_minus_action": {
+            "n": 33,
+            "mean": 0.0237022,
+            "median": 0.0202488,
+            "better": 27,
+            "groups": 6,
+            "drop_group": [
+              0.0186848,
+              0.0257861
+            ]
+          },
+          "side_minus_action": {
+            "n": 33,
+            "mean": 0.0197373,
+            "median": 0.021296,
+            "better": 30,
+            "groups": 6,
+            "drop_group": [
+              0.0139156,
+              0.0214757
+            ]
+          },
+          "action_minus_own": {
+            "n": 33,
+            "mean": -0.0035359,
+            "median": -0.0024424,
+            "better": 13,
+            "groups": 6,
+            "drop_group": [
+              -0.0091001,
+              -0.0007617
+            ]
+          },
+          "swap_minus_own": {
+            "n": 33,
+            "mean": 0.0046137,
+            "median": 0.0069764,
+            "better": 23,
+            "groups": 6,
+            "drop_group": [
+              -0.0006642,
+              0.0073905
+            ]
+          },
+          "action_minus_intercept": {
+            "n": 33,
+            "mean": -0.0033196,
+            "median": -0.0027835,
+            "better": 12,
+            "groups": 6,
+            "drop_group": [
+              -0.0086647,
+              -0.0006208
+            ]
+          },
+          "action_minus_slope": {
+            "n": 33,
+            "mean": -9.79e-05,
+            "median": -8.01e-05,
+            "better": 15,
+            "groups": 6,
+            "drop_group": [
+              -0.0001993,
+              3.4e-06
+            ]
+          },
+          "intercept_minus_own": {
+            "n": 33,
+            "mean": -0.0002162,
+            "median": -5.24e-05,
+            "better": 16,
+            "groups": 6,
+            "drop_group": [
+              -0.0004353,
+              -9.16e-05
+            ]
+          },
+          "slope_minus_own": {
+            "n": 33,
+            "mean": -0.0034379,
+            "median": -0.00272,
+            "better": 12,
+            "groups": 6,
+            "drop_group": [
+              -0.0089895,
+              -0.0005624
+            ]
+          }
+        }
+      },
+      "64": {
+        "n": 33,
+        "trials": 2573,
+        "groups": 6,
+        "action": 0.185816,
+        "bias": 0.2486546,
+        "donors_beaten": 0.5726599,
+        "intercept": 0.18574,
+        "last": 0.2095182,
+        "own": 0.1857525,
+        "own_matched": 0.1857525,
+        "side": 0.2055533,
+        "slope": 0.1858193,
+        "swap": 0.18881,
+        "paired": {
+          "bias_minus_action": {
+            "n": 33,
+            "mean": 0.0628386,
+            "median": 0.0656672,
+            "better": 33,
+            "groups": 6,
+            "drop_group": [
+              0.0550622,
+              0.0656062
+            ]
+          },
+          "last_minus_action": {
+            "n": 33,
+            "mean": 0.0237022,
+            "median": 0.0202488,
+            "better": 27,
+            "groups": 6,
+            "drop_group": [
+              0.0186848,
+              0.0257861
+            ]
+          },
+          "side_minus_action": {
+            "n": 33,
+            "mean": 0.0197373,
+            "median": 0.021296,
+            "better": 30,
+            "groups": 6,
+            "drop_group": [
+              0.0139156,
+              0.0214757
+            ]
+          },
+          "action_minus_own": {
+            "n": 33,
+            "mean": 6.35e-05,
+            "median": 0.0002745,
+            "better": 17,
+            "groups": 6,
+            "drop_group": [
+              -0.0029433,
+              0.0014313
+            ]
+          },
+          "swap_minus_own": {
+            "n": 33,
+            "mean": 0.0030575,
+            "median": 0.0029301,
+            "better": 23,
+            "groups": 6,
+            "drop_group": [
+              5.07e-05,
+              0.0046094
+            ]
+          },
+          "action_minus_intercept": {
+            "n": 33,
+            "mean": 7.6e-05,
+            "median": 9.98e-05,
+            "better": 17,
+            "groups": 6,
+            "drop_group": [
+              -0.0028872,
+              0.0014623
+            ]
+          },
+          "action_minus_slope": {
+            "n": 33,
+            "mean": -3.2e-06,
+            "median": -1.65e-05,
+            "better": 16,
+            "groups": 6,
+            "drop_group": [
+              -3.58e-05,
+              4.34e-05
+            ]
+          },
+          "intercept_minus_own": {
+            "n": 33,
+            "mean": -1.25e-05,
+            "median": -1.06e-05,
+            "better": 16,
+            "groups": 6,
+            "drop_group": [
+              -5.61e-05,
+              1.82e-05
+            ]
+          },
+          "slope_minus_own": {
+            "n": 33,
+            "mean": 6.67e-05,
+            "median": 9.46e-05,
+            "better": 17,
+            "groups": 6,
+            "drop_group": [
+              -0.0029262,
+              0.0014672
+            ]
+          }
+        }
+      }
+    },
+    "timed_qc": {
+      "n": 33,
+      "trials": 1500,
+      "groups": 6,
+      "action": 0.1842772,
+      "bias": 0.2488462,
+      "donors_beaten": 0.5031481,
+      "intercept": 0.1916139,
+      "last": 0.2101024,
+      "own": 0.1918041,
+      "own_matched": 0.1918041,
+      "side": 0.2069775,
+      "slope": 0.1842723,
+      "swap": 0.1923015,
+      "paired": {
+        "bias_minus_action": {
+          "n": 33,
+          "mean": 0.064569,
+          "median": 0.0693541,
+          "better": 32,
+          "groups": 6,
+          "drop_group": [
+            0.0620535,
+            0.0659751
+          ]
+        },
+        "last_minus_action": {
+          "n": 33,
+          "mean": 0.0258252,
+          "median": 0.0238106,
+          "better": 27,
+          "groups": 6,
+          "drop_group": [
+            0.0240675,
+            0.0275048
+          ]
+        },
+        "side_minus_action": {
+          "n": 33,
+          "mean": 0.0227003,
+          "median": 0.0206044,
+          "better": 29,
+          "groups": 6,
+          "drop_group": [
+            0.0178913,
+            0.0243592
+          ]
+        },
+        "action_minus_own": {
+          "n": 33,
+          "mean": -0.0075269,
+          "median": -0.0015795,
+          "better": 13,
+          "groups": 6,
+          "drop_group": [
+            -0.0154972,
+            -0.004038
+          ]
+        },
+        "swap_minus_own": {
+          "n": 33,
+          "mean": 0.0004974,
+          "median": 0.006438,
+          "better": 20,
+          "groups": 6,
+          "drop_group": [
+            -0.0071918,
+            0.0041864
+          ]
+        },
+        "action_minus_intercept": {
+          "n": 33,
+          "mean": -0.0073367,
+          "median": -0.0021453,
+          "better": 14,
+          "groups": 6,
+          "drop_group": [
+            -0.0152051,
+            -0.0037888
+          ]
+        },
+        "action_minus_slope": {
+          "n": 33,
+          "mean": 4.9e-06,
+          "median": 0.0001911,
+          "better": 18,
+          "groups": 6,
+          "drop_group": [
+            -0.0002495,
+            0.0001279
+          ]
+        },
+        "intercept_minus_own": {
+          "n": 33,
+          "mean": -0.0001902,
+          "median": -0.0002284,
+          "better": 14,
+          "groups": 6,
+          "drop_group": [
+            -0.0003322,
+            7.88e-05
+          ]
+        },
+        "slope_minus_own": {
+          "n": 33,
+          "mean": -0.0075319,
+          "median": -0.0019155,
+          "better": 14,
+          "groups": 6,
+          "drop_group": [
+            -0.0155979,
+            -0.0037885
+          ]
+        }
+      }
+    }
+  },
+  "other": {
+    "training": {
+      "mice": 60,
+      "groups": 12,
+      "sessions": 120,
+      "trials": 76141,
+      "omissions": 336,
+      "zero_responses": 8995
+    },
+    "testing": {
+      "mice": 60,
+      "groups": 12,
+      "sessions": 60,
+      "trials": 39618,
+      "omissions": 133,
+      "zero_responses": 4619
+    },
+    "gap": [
+      1,
+      1.0,
+      8
+    ],
+    "reversal": [
+      {
+        "first": 1,
+        "last": 2,
+        "mice": 48,
+        "trials": 133,
+        "toward_new_side": 0.343006
+      },
+      {
+        "first": 3,
+        "last": 5,
+        "mice": 57,
+        "trials": 304,
+        "toward_new_side": 0.5183766
+      },
+      {
+        "first": 6,
+        "last": 10,
+        "mice": 60,
+        "trials": 326,
+        "toward_new_side": 0.6105447
+      },
+      {
+        "first": 11,
+        "last": 20,
+        "mice": 60,
+        "trials": 757,
+        "toward_new_side": 0.6645075
+      }
+    ],
+    "priors": {
+      "4": {
+        "n": 60,
+        "trials": 4619,
+        "groups": 12,
+        "action": 0.1839452,
+        "bias": 0.2502006,
+        "donors_beaten": 0.65,
+        "intercept": 0.1772757,
+        "last": 0.2103406,
+        "own": 0.1771418,
+        "own_matched": 0.1771061,
+        "side": 0.2176806,
+        "slope": 0.1839761,
+        "swap": 0.1904934,
+        "paired": {
+          "bias_minus_action": {
+            "n": 60,
+            "mean": 0.0662554,
+            "median": 0.0702898,
+            "better": 58,
+            "groups": 12,
+            "drop_group": [
+              0.060811,
+              0.0709356
+            ]
+          },
+          "last_minus_action": {
+            "n": 60,
+            "mean": 0.0263954,
+            "median": 0.0256887,
+            "better": 50,
+            "groups": 12,
+            "drop_group": [
+              0.0234628,
+              0.0285522
+            ]
+          },
+          "side_minus_action": {
+            "n": 60,
+            "mean": 0.0337354,
+            "median": 0.0298876,
+            "better": 54,
+            "groups": 12,
+            "drop_group": [
+              0.0314336,
+              0.0358904
+            ]
+          },
+          "action_minus_own": {
+            "n": 60,
+            "mean": 0.0068034,
+            "median": 0.0027059,
+            "better": 37,
+            "groups": 12,
+            "drop_group": [
+              0.0051624,
+              0.0079905
+            ]
+          },
+          "swap_minus_own": {
+            "n": 59,
+            "mean": 0.0133873,
+            "median": 0.009697,
+            "better": 47,
+            "groups": 11,
+            "drop_group": [
+              0.0108113,
+              0.0148797
+            ]
+          },
+          "action_minus_intercept": {
+            "n": 60,
+            "mean": 0.0066695,
+            "median": 0.0015717,
+            "better": 37,
+            "groups": 12,
+            "drop_group": [
+              0.0052806,
+              0.007714
+            ]
+          },
+          "action_minus_slope": {
+            "n": 60,
+            "mean": -3.09e-05,
+            "median": 7.97e-05,
+            "better": 32,
+            "groups": 12,
+            "drop_group": [
+              -0.0002278,
+              0.0001174
+            ]
+          },
+          "intercept_minus_own": {
+            "n": 60,
+            "mean": 0.0001339,
+            "median": 8.03e-05,
+            "better": 34,
+            "groups": 12,
+            "drop_group": [
+              -0.0001182,
+              0.0003747
+            ]
+          },
+          "slope_minus_own": {
+            "n": 60,
+            "mean": 0.0068343,
+            "median": 0.0016536,
+            "better": 36,
+            "groups": 12,
+            "drop_group": [
+              0.0053902,
+              0.007906
+            ]
+          }
+        }
+      },
+      "16": {
+        "n": 60,
+        "trials": 4619,
+        "groups": 12,
+        "action": 0.1839452,
+        "bias": 0.2502006,
+        "donors_beaten": 0.6279661,
+        "intercept": 0.1774858,
+        "last": 0.2103406,
+        "own": 0.1772868,
+        "own_matched": 0.1773104,
+        "side": 0.2176806,
+        "slope": 0.1838135,
+        "swap": 0.1864602,
+        "paired": {
+          "bias_minus_action": {
+            "n": 60,
+            "mean": 0.0662554,
+            "median": 0.0702898,
+            "better": 58,
+            "groups": 12,
+            "drop_group": [
+              0.060811,
+              0.0709356
+            ]
+          },
+          "last_minus_action": {
+            "n": 60,
+            "mean": 0.0263954,
+            "median": 0.0256887,
+            "better": 50,
+            "groups": 12,
+            "drop_group": [
+              0.0234628,
+              0.0285522
+            ]
+          },
+          "side_minus_action": {
+            "n": 60,
+            "mean": 0.0337354,
+            "median": 0.0298876,
+            "better": 54,
+            "groups": 12,
+            "drop_group": [
+              0.0314336,
+              0.0358904
+            ]
+          },
+          "action_minus_own": {
+            "n": 60,
+            "mean": 0.0066584,
+            "median": 0.0022072,
+            "better": 39,
+            "groups": 12,
+            "drop_group": [
+              0.0054828,
+              0.0074765
+            ]
+          },
+          "swap_minus_own": {
+            "n": 59,
+            "mean": 0.0091498,
+            "median": 0.0056475,
+            "better": 47,
+            "groups": 11,
+            "drop_group": [
+              0.0074486,
+              0.0101272
+            ]
+          },
+          "action_minus_intercept": {
+            "n": 60,
+            "mean": 0.0064594,
+            "median": 0.0015056,
+            "better": 39,
+            "groups": 12,
+            "drop_group": [
+              0.0054089,
+              0.0072224
+            ]
+          },
+          "action_minus_slope": {
+            "n": 60,
+            "mean": 0.0001317,
+            "median": 0.0001194,
+            "better": 35,
+            "groups": 12,
+            "drop_group": [
+              4.2e-05,
+              0.0001849
+            ]
+          },
+          "intercept_minus_own": {
+            "n": 60,
+            "mean": 0.0001991,
+            "median": 0.0001117,
+            "better": 36,
+            "groups": 12,
+            "drop_group": [
+              7.38e-05,
+              0.0002828
+            ]
+          },
+          "slope_minus_own": {
+            "n": 60,
+            "mean": 0.0065267,
+            "median": 0.0015053,
+            "better": 39,
+            "groups": 12,
+            "drop_group": [
+              0.0054407,
+              0.0072938
+            ]
+          }
+        }
+      },
+      "64": {
+        "n": 60,
+        "trials": 4619,
+        "groups": 12,
+        "action": 0.1839452,
+        "bias": 0.2502006,
+        "donors_beaten": 0.6199153,
+        "intercept": 0.1799489,
+        "last": 0.2103406,
+        "own": 0.1798594,
+        "own_matched": 0.1799643,
+        "side": 0.2176806,
+        "slope": 0.1838617,
+        "swap": 0.1841779,
+        "paired": {
+          "bias_minus_action": {
+            "n": 60,
+            "mean": 0.0662554,
+            "median": 0.0702898,
+            "better": 58,
+            "groups": 12,
+            "drop_group": [
+              0.060811,
+              0.0709356
+            ]
+          },
+          "last_minus_action": {
+            "n": 60,
+            "mean": 0.0263954,
+            "median": 0.0256887,
+            "better": 50,
+            "groups": 12,
+            "drop_group": [
+              0.0234628,
+              0.0285522
+            ]
+          },
+          "side_minus_action": {
+            "n": 60,
+            "mean": 0.0337354,
+            "median": 0.0298876,
+            "better": 54,
+            "groups": 12,
+            "drop_group": [
+              0.0314336,
+              0.0358904
+            ]
+          },
+          "action_minus_own": {
+            "n": 60,
+            "mean": 0.0040858,
+            "median": 0.0011245,
+            "better": 42,
+            "groups": 12,
+            "drop_group": [
+              0.0036024,
+              0.0044655
+            ]
+          },
+          "swap_minus_own": {
+            "n": 59,
+            "mean": 0.0042136,
+            "median": 0.0018666,
+            "better": 48,
+            "groups": 11,
+            "drop_group": [
+              0.0035055,
+              0.0046502
+            ]
+          },
+          "action_minus_intercept": {
+            "n": 60,
+            "mean": 0.0039963,
+            "median": 0.0011809,
+            "better": 40,
+            "groups": 12,
+            "drop_group": [
+              0.0035486,
+              0.0043623
+            ]
+          },
+          "action_minus_slope": {
+            "n": 60,
+            "mean": 8.35e-05,
+            "median": 3.19e-05,
+            "better": 36,
+            "groups": 12,
+            "drop_group": [
+              5.67e-05,
+              0.0001065
+            ]
+          },
+          "intercept_minus_own": {
+            "n": 60,
+            "mean": 8.95e-05,
+            "median": 3.86e-05,
+            "better": 35,
+            "groups": 12,
+            "drop_group": [
+              5.38e-05,
+              0.0001093
+            ]
+          },
+          "slope_minus_own": {
+            "n": 60,
+            "mean": 0.0040023,
+            "median": 0.0011856,
+            "better": 40,
+            "groups": 12,
+            "drop_group": [
+              0.0035458,
+              0.0043734
+            ]
+          }
+        }
+      }
+    },
+    "timed_qc": {
+      "n": 60,
+      "trials": 2819,
+      "groups": 12,
+      "action": 0.1812975,
+      "bias": 0.250113,
+      "donors_beaten": 0.5764124,
+      "intercept": 0.176076,
+      "last": 0.2089056,
+      "own": 0.1761235,
+      "own_matched": 0.1760367,
+      "side": 0.2166943,
+      "slope": 0.1813892,
+      "swap": 0.1825743,
+      "paired": {
+        "bias_minus_action": {
+          "n": 60,
+          "mean": 0.0688155,
+          "median": 0.078957,
+          "better": 57,
+          "groups": 12,
+          "drop_group": [
+            0.0639766,
+            0.0740233
+          ]
+        },
+        "last_minus_action": {
+          "n": 60,
+          "mean": 0.0276081,
+          "median": 0.0256591,
+          "better": 54,
+          "groups": 12,
+          "drop_group": [
+            0.0243039,
+            0.030365
+          ]
+        },
+        "side_minus_action": {
+          "n": 60,
+          "mean": 0.0353968,
+          "median": 0.0293286,
+          "better": 51,
+          "groups": 12,
+          "drop_group": [
+            0.032628,
+            0.0376123
+          ]
+        },
+        "action_minus_own": {
+          "n": 60,
+          "mean": 0.005174,
+          "median": 0.0024729,
+          "better": 37,
+          "groups": 12,
+          "drop_group": [
+            0.0040602,
+            0.0060396
+          ]
+        },
+        "swap_minus_own": {
+          "n": 59,
+          "mean": 0.0065376,
+          "median": 0.0024754,
+          "better": 38,
+          "groups": 11,
+          "drop_group": [
+            0.0055576,
+            0.0073695
+          ]
+        },
+        "action_minus_intercept": {
+          "n": 60,
+          "mean": 0.0052215,
+          "median": 0.0017428,
+          "better": 37,
+          "groups": 12,
+          "drop_group": [
+            0.0041169,
+            0.0060387
+          ]
+        },
+        "action_minus_slope": {
+          "n": 60,
+          "mean": -9.17e-05,
+          "median": -1.01e-05,
+          "better": 30,
+          "groups": 12,
+          "drop_group": [
+            -0.0001615,
+            -4.18e-05
+          ]
+        },
+        "intercept_minus_own": {
+          "n": 60,
+          "mean": -4.75e-05,
+          "median": 1.23e-05,
+          "better": 32,
+          "groups": 12,
+          "drop_group": [
+            -0.0001131,
+            6e-06
+          ]
+        },
+        "slope_minus_own": {
+          "n": 60,
+          "mean": 0.0052657,
+          "median": 0.0018257,
+          "better": 37,
+          "groups": 12,
+          "drop_group": [
+            0.0041323,
+            0.0061052
+          ]
+        }
+      }
+    }
+  },
+  "change_in_gain": {
+    "n": 33,
+    "mean": 0.0100532,
+    "median": 0.0050153,
+    "better": 23,
+    "groups": 6,
+    "drop_group": [
+      0.0079883,
+      0.0144909
+    ]
+  }
+}

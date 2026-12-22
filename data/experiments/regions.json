@@ -1,0 +1,434 @@
+{
+  "cortex": 18235,
+  "hippocampus": 18389,
+  "shared": 18235,
+  "matching_row_numbers": 26,
+  "main": {
+    "floor_cpm": 1,
+    "fold": 2,
+    "meets_floor": 13345,
+    "selected": 914,
+    "both_regions": {
+      "n": 914,
+      "snap": {
+        "direction": 707,
+        "magnitude": 291,
+        "equal": 0
+      },
+      "vitrified": {
+        "direction": 898,
+        "magnitude": 661,
+        "equal": 0
+      }
+    },
+    "higher_cortex": {
+      "n": 571,
+      "snap": {
+        "direction": 388,
+        "magnitude": 163,
+        "equal": 0
+      },
+      "vitrified": {
+        "direction": 559,
+        "magnitude": 389,
+        "equal": 0
+      }
+    },
+    "higher_hippocampus": {
+      "n": 343,
+      "snap": {
+        "direction": 319,
+        "magnitude": 128,
+        "equal": 0
+      },
+      "vitrified": {
+        "direction": 339,
+        "magnitude": 272,
+        "equal": 0
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "floor_cpm": 0.5,
+      "fold": 2,
+      "meets_floor": 14027,
+      "selected": 1099,
+      "both_regions": {
+        "n": 1099,
+        "snap": {
+          "direction": 847,
+          "magnitude": 375,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 1071,
+          "magnitude": 776,
+          "equal": 0
+        }
+      },
+      "higher_cortex": {
+        "n": 678,
+        "snap": {
+          "direction": 459,
+          "magnitude": 194,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 663,
+          "magnitude": 461,
+          "equal": 0
+        }
+      },
+      "higher_hippocampus": {
+        "n": 421,
+        "snap": {
+          "direction": 388,
+          "magnitude": 181,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 408,
+          "magnitude": 315,
+          "equal": 0
+        }
+      }
+    },
+    {
+      "floor_cpm": 5,
+      "fold": 2,
+      "meets_floor": 11220,
+      "selected": 526,
+      "both_regions": {
+        "n": 526,
+        "snap": {
+          "direction": 440,
+          "magnitude": 154,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 522,
+          "magnitude": 417,
+          "equal": 0
+        }
+      },
+      "higher_cortex": {
+        "n": 314,
+        "snap": {
+          "direction": 240,
+          "magnitude": 100,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 310,
+          "magnitude": 236,
+          "equal": 0
+        }
+      },
+      "higher_hippocampus": {
+        "n": 212,
+        "snap": {
+          "direction": 200,
+          "magnitude": 54,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 212,
+          "magnitude": 181,
+          "equal": 0
+        }
+      }
+    },
+    {
+      "floor_cpm": 10,
+      "fold": 2,
+      "meets_floor": 9771,
+      "selected": 388,
+      "both_regions": {
+        "n": 388,
+        "snap": {
+          "direction": 342,
+          "magnitude": 108,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 386,
+          "magnitude": 317,
+          "equal": 0
+        }
+      },
+      "higher_cortex": {
+        "n": 216,
+        "snap": {
+          "direction": 179,
+          "magnitude": 72,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 214,
+          "magnitude": 173,
+          "equal": 0
+        }
+      },
+      "higher_hippocampus": {
+        "n": 172,
+        "snap": {
+          "direction": 163,
+          "magnitude": 36,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 172,
+          "magnitude": 144,
+          "equal": 0
+        }
+      }
+    },
+    {
+      "floor_cpm": 1,
+      "fold": 1.5,
+      "meets_floor": 13345,
+      "selected": 2098,
+      "both_regions": {
+        "n": 2098,
+        "snap": {
+          "direction": 1484,
+          "magnitude": 820,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 2034,
+          "magnitude": 1573,
+          "equal": 0
+        }
+      },
+      "higher_cortex": {
+        "n": 1308,
+        "snap": {
+          "direction": 798,
+          "magnitude": 436,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 1266,
+          "magnitude": 957,
+          "equal": 0
+        }
+      },
+      "higher_hippocampus": {
+        "n": 790,
+        "snap": {
+          "direction": 686,
+          "magnitude": 384,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 768,
+          "magnitude": 616,
+          "equal": 0
+        }
+      }
+    },
+    {
+      "floor_cpm": 1,
+      "fold": 4,
+      "meets_floor": 13345,
+      "selected": 179,
+      "both_regions": {
+        "n": 179,
+        "snap": {
+          "direction": 159,
+          "magnitude": 38,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 178,
+          "magnitude": 130,
+          "equal": 0
+        }
+      },
+      "higher_cortex": {
+        "n": 117,
+        "snap": {
+          "direction": 98,
+          "magnitude": 31,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 116,
+          "magnitude": 76,
+          "equal": 0
+        }
+      },
+      "higher_hippocampus": {
+        "n": 62,
+        "snap": {
+          "direction": 61,
+          "magnitude": 7,
+          "equal": 0
+        },
+        "vitrified": {
+          "direction": 62,
+          "magnitude": 54,
+          "equal": 0
+        }
+      }
+    }
+  ],
+  "technical": {
+    "fresh": {
+      "combinations": 9,
+      "minimum_n": 909,
+      "maximum_n": 936,
+      "direction": [
+        0.9933993399339934,
+        1.0
+      ],
+      "magnitude": [
+        0.8457389428263214,
+        0.8771367521367521
+      ]
+    },
+    "snap": {
+      "combinations": 81,
+      "minimum_n": 909,
+      "maximum_n": 936,
+      "direction": [
+        0.7592592592592593,
+        0.7830802603036876
+      ],
+      "magnitude": [
+        0.30143014301430143,
+        0.3383947939262473
+      ]
+    },
+    "vitrified": {
+      "combinations": 81,
+      "minimum_n": 909,
+      "maximum_n": 936,
+      "direction": [
+        0.9761388286334056,
+        0.9868131868131869
+      ],
+      "magnitude": [
+        0.694206008583691,
+        0.7307692307692307
+      ]
+    }
+  },
+  "within_region": {
+    "snap": [
+      {
+        "factor": 1.1,
+        "within": 35,
+        "retained": 291,
+        "intersection": 27,
+        "retained_outside": 264,
+        "retained_both_shifted_same_way": 66
+      },
+      {
+        "factor": 1.25,
+        "within": 151,
+        "retained": 291,
+        "intersection": 96,
+        "retained_outside": 195,
+        "retained_both_shifted_same_way": 18
+      },
+      {
+        "factor": 1.5,
+        "within": 317,
+        "retained": 291,
+        "intersection": 173,
+        "retained_outside": 118,
+        "retained_both_shifted_same_way": 5
+      },
+      {
+        "factor": 2,
+        "within": 577,
+        "retained": 291,
+        "intersection": 249,
+        "retained_outside": 42,
+        "retained_both_shifted_same_way": 0
+      }
+    ],
+    "vitrified": [
+      {
+        "factor": 1.1,
+        "within": 128,
+        "retained": 661,
+        "intersection": 117,
+        "retained_outside": 544,
+        "retained_both_shifted_same_way": 264
+      },
+      {
+        "factor": 1.25,
+        "within": 409,
+        "retained": 661,
+        "intersection": 357,
+        "retained_outside": 304,
+        "retained_both_shifted_same_way": 97
+      },
+      {
+        "factor": 1.5,
+        "within": 666,
+        "retained": 661,
+        "intersection": 552,
+        "retained_outside": 109,
+        "retained_both_shifted_same_way": 30
+      },
+      {
+        "factor": 2,
+        "within": 805,
+        "retained": 661,
+        "intersection": 627,
+        "retained_outside": 34,
+        "retained_both_shifted_same_way": 9
+      }
+    ]
+  },
+  "rescaled_on_shared": {
+    "floor_cpm": 1,
+    "fold": 2,
+    "meets_floor": 13345,
+    "selected": 914,
+    "both_regions": {
+      "n": 914,
+      "snap": {
+        "direction": 707,
+        "magnitude": 291,
+        "equal": 0
+      },
+      "vitrified": {
+        "direction": 898,
+        "magnitude": 661,
+        "equal": 0
+      }
+    },
+    "higher_cortex": {
+      "n": 571,
+      "snap": {
+        "direction": 388,
+        "magnitude": 163,
+        "equal": 0
+      },
+      "vitrified": {
+        "direction": 559,
+        "magnitude": 389,
+        "equal": 0
+      }
+    },
+    "higher_hippocampus": {
+      "n": 343,
+      "snap": {
+        "direction": 319,
+        "magnitude": 128,
+        "equal": 0
+      },
+      "vitrified": {
+        "direction": 339,
+        "magnitude": 272,
+        "equal": 0
+      }
+    }
+  }
+}

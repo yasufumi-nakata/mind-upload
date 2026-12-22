@@ -1,0 +1,223 @@
+{
+  "rows": 19181,
+  "nuclei": 15439,
+  "roots": 15434,
+  "zero_rows": 6,
+  "per_nucleus": {
+    "1": 12181,
+    "2": 2816,
+    "3": 401,
+    "4": 40,
+    "5": 1
+  },
+  "cross_scan_pairs": 3861,
+  "printed": 18361,
+  "additional": 416,
+  "repeated_in_scan": 404,
+  "scans": [
+    {
+      "session": 4,
+      "scan": 7,
+      "printed": 1322,
+      "rows": 1322,
+      "nuclei": 1322,
+      "repeats": 0
+    },
+    {
+      "session": 5,
+      "scan": 3,
+      "printed": null,
+      "rows": 413,
+      "nuclei": 413,
+      "repeats": 0
+    },
+    {
+      "session": 5,
+      "scan": 6,
+      "printed": 1359,
+      "rows": 1359,
+      "nuclei": 1359,
+      "repeats": 0
+    },
+    {
+      "session": 5,
+      "scan": 7,
+      "printed": 1348,
+      "rows": 1348,
+      "nuclei": 1348,
+      "repeats": 0
+    },
+    {
+      "session": 6,
+      "scan": 2,
+      "printed": 1354,
+      "rows": 1354,
+      "nuclei": 1354,
+      "repeats": 0
+    },
+    {
+      "session": 6,
+      "scan": 4,
+      "printed": 1517,
+      "rows": 1517,
+      "nuclei": 1517,
+      "repeats": 0
+    },
+    {
+      "session": 6,
+      "scan": 6,
+      "printed": 1384,
+      "rows": 1384,
+      "nuclei": 1384,
+      "repeats": 0
+    },
+    {
+      "session": 6,
+      "scan": 7,
+      "printed": 1493,
+      "rows": 1493,
+      "nuclei": 1493,
+      "repeats": 0
+    },
+    {
+      "session": 7,
+      "scan": 3,
+      "printed": 1094,
+      "rows": 1094,
+      "nuclei": 1094,
+      "repeats": 0
+    },
+    {
+      "session": 7,
+      "scan": 4,
+      "printed": 1529,
+      "rows": 1529,
+      "nuclei": 1529,
+      "repeats": 0
+    },
+    {
+      "session": 7,
+      "scan": 5,
+      "printed": 892,
+      "rows": 892,
+      "nuclei": 892,
+      "repeats": 0
+    },
+    {
+      "session": 8,
+      "scan": 5,
+      "printed": 1537,
+      "rows": 1626,
+      "nuclei": 1537,
+      "repeats": 89
+    },
+    {
+      "session": 8,
+      "scan": 7,
+      "printed": null,
+      "rows": 3,
+      "nuclei": 3,
+      "repeats": 0
+    },
+    {
+      "session": 9,
+      "scan": 3,
+      "printed": 1558,
+      "rows": 1709,
+      "nuclei": 1558,
+      "repeats": 151
+    },
+    {
+      "session": 9,
+      "scan": 4,
+      "printed": 1231,
+      "rows": 1393,
+      "nuclei": 1231,
+      "repeats": 162
+    },
+    {
+      "session": 9,
+      "scan": 6,
+      "printed": 743,
+      "rows": 745,
+      "nuclei": 743,
+      "repeats": 2
+    }
+  ],
+  "splits": {
+    "unit": {
+      "nuclei_repeated": 3258,
+      "rows_by_blocks": {
+        "1": 12181,
+        "2": 5632,
+        "3": 1203,
+        "4": 160,
+        "5": 5
+      },
+      "conditional": {
+        "50": 0.2013939575621709,
+        "80": 0.3036438141911266,
+        "90": 0.3349465356342214
+      }
+    },
+    "scan": {
+      "nuclei_repeated": 2980,
+      "rows_by_blocks": {
+        "1": 12741,
+        "2": 5348,
+        "3": 1059,
+        "4": 33
+      },
+      "conditional": {
+        "50": 0.1823223502424274,
+        "80": 0.27776320316980346,
+        "90": 0.30731333090037016
+      }
+    },
+    "session": {
+      "nuclei_repeated": 2052,
+      "rows_by_blocks": {
+        "1": 14616,
+        "2": 3857,
+        "3": 700,
+        "4": 8
+      },
+      "conditional": {
+        "50": 0.12827798342109378,
+        "80": 0.1963159376466295,
+        "90": 0.21752213127574163
+      }
+    },
+    "nucleus": {
+      "nuclei_repeated": 0,
+      "rows_by_blocks": {
+        "1": 19181
+      },
+      "conditional": {
+        "50": 0.0,
+        "80": 0.0,
+        "90": 0.0
+      }
+    }
+  },
+  "version_changes": [
+    {
+      "start": 1078,
+      "end": 1412,
+      "rows_changed": 3280,
+      "nuclei_changed": 2589
+    },
+    {
+      "start": 1412,
+      "end": 1507,
+      "rows_changed": 493,
+      "nuclei_changed": 401
+    },
+    {
+      "start": 1078,
+      "end": 1507,
+      "rows_changed": 3577,
+      "nuclei_changed": 2828
+    }
+  ]
+}

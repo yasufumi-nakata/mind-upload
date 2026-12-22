@@ -1,0 +1,146 @@
+{
+  "behavior_paper_data.zip": [
+    "https://ibl.flatironinstitute.org/public/behavior_paper_data.zip",
+    "0a7e7c58d3f229c7b9dd4ebc29877db22223eb19129b471683afe8031a172a32"
+  ],
+  "bwm_trials.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/2023_Q4_IBL_et_al_BWM_2/trials.pqt",
+    "fc2046db616d30a0388f1ad35fdef696781b230cb3e8f17416433241418802ae"
+  ],
+  "bwm_release.csv": [
+    "https://raw.githubusercontent.com/int-brain-lab/paper-brain-wide-map/1eab1554ce50e439f0441aca7224189929794fb9/brainwidemap/fixtures/2023_12_bwm_release.csv",
+    "db9edfc6f5d92a4df81d488bfb1068f43526a13717bb8fc7da2aecdd28876ac4"
+  ],
+  "sessions_01.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/churchlandlab/CSHL045/_ibl_subjectSessions.table.e7c7ebb9-66d7-4427-8503-718469b602b1.pqt",
+    "a6a8316e9801078a484996fa28b307642042b07c64232c54a9925b2a63a0915b"
+  ],
+  "sessions_02.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/churchlandlab/CSHL047/_ibl_subjectSessions.table.373e68d1-e9d9-4eb4-b742-f5e0fc2b5eeb.pqt",
+    "9e4b604320a70500feb4cb5aed51f395c798e75490c68a267a915918c28a467e"
+  ],
+  "sessions_03.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/churchlandlab/CSHL049/_ibl_subjectSessions.table.1106bda6-1ddc-47b9-8ba5-755b55fde220.pqt",
+    "eb511bf008416b40c55d9ccd9b50586da9cdd5914c343f7e792f056a564acdfa"
+  ],
+  "sessions_04.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/churchlandlab/CSHL051/_ibl_subjectSessions.table.acd8c74b-ee07-4d7e-9190-16899e908bd4.pqt",
+    "f65d84441fafa6cafb308f09a16eb4e96bc166eca3cb9cc4dafeaddec36cdc60"
+  ],
+  "sessions_05.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/churchlandlab/CSHL052/_ibl_subjectSessions.table.fd0a29e5-6ae1-47fa-9480-05510a96e2da.pqt",
+    "97e76887178bd25249b1fbf1c1b74c45160b71e0220209f6c3e28eb92a59b17d"
+  ],
+  "sessions_06.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/churchlandlab/CSHL053/_ibl_subjectSessions.table.5739c5d6-5e19-41b4-b44c-3c38d05cf232.pqt",
+    "dd1ee1d9d6654dab1b2978c27fc2ee822a16f122910ddc39bbeb4a553a03a99f"
+  ],
+  "sessions_07.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/churchlandlab/CSHL054/_ibl_subjectSessions.table.4e116cee-08b3-446d-ba02-f14e518100f6.pqt",
+    "006cf3102b23f073aa46b23ae105b454db81de5b392ef9f20d42c0c109f3016e"
+  ],
+  "sessions_08.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/churchlandlab/CSHL055/_ibl_subjectSessions.table.a190c2cb-7154-4b9f-95de-5bf470e8f068.pqt",
+    "96220863b681a30191d5d4dc78f65a506af53b103bfaa3b299aea6b7ad221931"
+  ],
+  "sessions_09.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/churchlandlab/CSHL059/_ibl_subjectSessions.table.069693ff-0dd4-4447-ad63-1414f47eb9c8.pqt",
+    "9e9669d8e940e887b89ea7db8c3f0d1e30330d8934c44cf7115756f3480b7585"
+  ],
+  "sessions_10.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/churchlandlab/CSHL060/_ibl_subjectSessions.table.b872a666-7956-4885-98a9-133d6065d94b.pqt",
+    "1f2942838951ae0507320b0808222884ef03b383450860e8a6369be77ab690a7"
+  ],
+  "sessions_11.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/zadorlab/CSH_ZAD_001/_ibl_subjectSessions.table.da028711-77f6-451a-8484-eddd42d5493f.pqt",
+    "26442efc878050fb27efb3d45a88a73860e585099d8cb8fe899abc2e77981d52"
+  ],
+  "sessions_12.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/zadorlab/CSH_ZAD_011/_ibl_subjectSessions.table.f4e5ba3e-cbc7-44c3-a4da-2b4f864a253e.pqt",
+    "ee9fee810fcb5f8113399da0cdc6aa2e3684c44dfbe7b33a439cfdc3d3ac7fa7"
+  ],
+  "sessions_13.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/zadorlab/CSH_ZAD_022/_ibl_subjectSessions.table.c46923c2-a938-4f77-9704-5042d3d839b6.pqt",
+    "f82945992f924133548b688cd41c8ef8c7b4d17f3eb10f107bd7629e8c3732fc"
+  ],
+  "sessions_14.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/danlab/DY_008/_ibl_subjectSessions.table.63ac0853-dbfd-4b90-82cf-e62edb485765.pqt",
+    "d559076fc4075a27390451318b97c0da6e668c4397dc23beadfbe320592229a0"
+  ],
+  "sessions_15.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/danlab/DY_009/_ibl_subjectSessions.table.2ef63d48-cbaf-43e6-9101-c3f20b5a34fb.pqt",
+    "cf6ed1adf42eb7aa9d771fab4bcb48adb635ee3305484bb5d8899fc7e51ed258"
+  ],
+  "sessions_16.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/danlab/DY_010/_ibl_subjectSessions.table.6bf59c56-1c2d-490f-a63f-df01fd1e9b24.pqt",
+    "0c4d5f0d55b77df2cae1b84c30ba3cc1e21220562bc54cc844381ce9276eed94"
+  ],
+  "sessions_17.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/danlab/DY_011/_ibl_subjectSessions.table.a2ac73a3-6a34-4fc5-b1c0-1d7ee30299ab.pqt",
+    "e29f1799b7f99b01451fcb675cb5fa97722a848830eedfd35a7243b1e3cfe74a"
+  ],
+  "sessions_18.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/danlab/DY_013/_ibl_subjectSessions.table.7ef43ee6-208e-45fe-932a-a4444680c144.pqt",
+    "cf3a4ef008a5289c225ae2b4af65167e75a94df00e203c4dad96329da087ed5f"
+  ],
+  "sessions_19.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/danlab/DY_014/_ibl_subjectSessions.table.0c7f9d5a-b506-446c-a4f4-31c176cd3c4a.pqt",
+    "1f2a81a064b68aa310f6395f7db9e37d8fb99e810ef7c3a76da94cd89b536b26"
+  ],
+  "sessions_20.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/cortexlab/KS014/_ibl_subjectSessions.table.977cea32-8d30-40e7-86c5-daaf03164163.pqt",
+    "e07a75b776b897c026fc2bc4a05a9a58f7701b0ea89671e8d72f09dd7e5f5ef9"
+  ],
+  "sessions_21.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/cortexlab/KS016/_ibl_subjectSessions.table.17092220-061a-4fbd-b7f4-41dc152014bd.pqt",
+    "f9386ee7254828666c4e897e09fea10e77905589b72466bfa34cfb98800da79d"
+  ],
+  "sessions_22.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/cortexlab/KS022/_ibl_subjectSessions.table.cf52a7e4-06e0-4da8-9fd8-f6095836dc74.pqt",
+    "635f36ca16ecec3042c93b654e9ba2a62d62a2a7b5cc66cdcb90981fbc311108"
+  ],
+  "sessions_23.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/cortexlab/KS023/_ibl_subjectSessions.table.822e8412-5b7e-4a31-8344-b759912e6f97.pqt",
+    "4e2490fec7188300a07049433ffc56bc294f07589ee7df82d20e3f164cff4684"
+  ],
+  "sessions_24.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/angelakilab/NYU-11/_ibl_subjectSessions.table.35e9e6e3-8d27-4183-9ab4-210dfe19596e.pqt",
+    "a6c011f1aba61a05a5d3ec34070fd8b0cbbaa4313403a0f882c24f6f8c54aefc"
+  ],
+  "sessions_25.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/angelakilab/NYU-12/_ibl_subjectSessions.table.da2c14fe-71dc-42b5-aa29-d906ae86fbab.pqt",
+    "57deba6103a890cccf76d558cc39dba39bd7414d729829ecc19554ad961e64c4"
+  ],
+  "sessions_26.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/mainenlab/ZM_1897/_ibl_subjectSessions.table.b2dad5c9-cf3b-4854-be37-40c4f5641268.pqt",
+    "1a7cb9c555c068e53ca6ad9993d5180311550d6846e020b8ac65e1d63043dd5d"
+  ],
+  "sessions_27.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/mainenlab/ZM_1898/_ibl_subjectSessions.table.6773281a-2e31-41cd-adfd-2c110640bd0d.pqt",
+    "43d18cdab23d434681215f039f7280a8d1d310b8fbf80824d33b3977fcc36c2d"
+  ],
+  "sessions_28.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/mainenlab/ZM_2240/_ibl_subjectSessions.table.a8e7676a-4f0f-4d12-80c1-957d0e020794.pqt",
+    "2b4c4c410dedbffd49d80fc242bc07eef312f2f189b60f7c9cdd981ab3fe4239"
+  ],
+  "sessions_29.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/mainenlab/ZM_2241/_ibl_subjectSessions.table.b0ad2f48-7a33-478d-9e24-2905761d5a3d.pqt",
+    "c052f693b42f3492d50fd368fb31635834de8b2ca752a14541bf41cf294ac175"
+  ],
+  "sessions_30.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/mainenlab/ZM_2245/_ibl_subjectSessions.table.14faa66b-c99b-4b12-87d9-f319d56b5557.pqt",
+    "b40eb0cdacea0a7054eff71616ec46f8beff457b40b256e0115f5df01d425d0d"
+  ],
+  "sessions_31.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/wittenlab/ibl_witten_13/_ibl_subjectSessions.table.7689cc77-4b49-4424-b53b-80b96158a2b2.pqt",
+    "c3d466e4483922047117ccd987209d730b524d6a8a313209d2637cdc8648a33c"
+  ],
+  "sessions_32.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/wittenlab/ibl_witten_17/_ibl_subjectSessions.table.f08403a5-bfad-4692-a9fc-be914d10376f.pqt",
+    "a6fb9a8254c50e87e47ae68d318c1dc02b9db7eea40bdc8c878e7c96f454364d"
+  ],
+  "sessions_33.pqt": [
+    "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/Subjects/wittenlab/ibl_witten_19/_ibl_subjectSessions.table.cb6c94ce-a0e7-479e-a04f-e359e55205f5.pqt",
+    "c8b36a4a7a6e701e436305f6e8219633b328128e3b2255ee8cd2238ec1ab7e8b"
+  ]
+}

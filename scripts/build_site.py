@@ -184,6 +184,7 @@ def citation_record(ref, lang='en', include_accessed=True):
 
 def publication_type(r, lang):
     labels = {'peer_reviewed': ('査読論文', 'Peer-reviewed article'),
+              'correction': ('訂正記事', 'Correction'),
               'commentary': ('論説', 'Commentary'),
               'peer_reviewed_conference': ('査読会議論文', 'Peer-reviewed conference paper'),
               'preprint': ('プレプリント', 'Preprint'),
@@ -483,6 +484,12 @@ def build_page(key,p,lang):
     if key == 'contribute/index':
         project_assets = f'<link rel="stylesheet" href="/assets/contribute.css?v={ASSET_VERSION}"><script src="/assets/contribute.js?v={ASSET_VERSION}" defer></script>'
     breadcrumb = project_heading = ''
+    if key.startswith('experiments/'):
+        project_assets = f'<link rel="stylesheet" href="/assets/experiments.css?v={ASSET_VERSION}"><script src="/assets/experiments.js?v={ASSET_VERSION}" defer></script>'
+        badge = '全脳エミュレーションの実験ノート' if lang == 'ja' else 'Whole-brain emulation research notes'
+        if key != 'experiments/index':
+            label = '12課題の実験ノート' if lang == 'ja' else 'All research notes'
+            breadcrumb = f'<div class="ex-trail"><a href="{prefix}experiments/">← {label}</a></div>'
     if is_project:
         badge = '研究開発プロジェクト' if lang == 'ja' else 'Research & development projects'
     if p.get('project'):

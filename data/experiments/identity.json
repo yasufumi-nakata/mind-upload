@@ -1,0 +1,158 @@
+{
+  "public_783": {
+    "neurons": 139255,
+    "keys": 110660,
+    "shared_keys": 23749,
+    "largest_key": 6,
+    "cells_sharing": 52344,
+    "unchanged_value": 1132
+  },
+  "model_630": {
+    "neurons": 127400,
+    "keys": 103030,
+    "shared_keys": 20536,
+    "largest_key": 7,
+    "cells_sharing": 44906,
+    "unchanged_value": 1071,
+    "by_threshold": [
+      {
+        "minimum": 1,
+        "pairs": 14687178,
+        "contacts": 52793639,
+        "genuine": 4467797822,
+        "additional": 760726985,
+        "joined": 5228524807,
+        "fraction_added": 0.14549552944293795,
+        "affected_relays": 44571
+      },
+      {
+        "minimum": 3,
+        "pairs": 4770900,
+        "contacts": 40266209,
+        "genuine": 679436020,
+        "additional": 79875335,
+        "joined": 759311355,
+        "fraction_added": 0.10519444293046296,
+        "affected_relays": 42750
+      },
+      {
+        "minimum": 5,
+        "pairs": 2614028,
+        "contacts": 32981602,
+        "genuine": 276450822,
+        "additional": 23845456,
+        "joined": 300296278,
+        "fraction_added": 0.07940643207039683,
+        "affected_relays": 40647
+      },
+      {
+        "minimum": 10,
+        "pairs": 1027858,
+        "contacts": 22799902,
+        "genuine": 70136735,
+        "additional": 3651174,
+        "joined": 73787909,
+        "fraction_added": 0.049482009308598245,
+        "affected_relays": 31795
+      },
+      {
+        "minimum": 20,
+        "pairs": 352268,
+        "contacts": 13872844,
+        "genuine": 14990115,
+        "additional": 424927,
+        "joined": 15415042,
+        "fraction_added": 0.027565737414143924,
+        "affected_relays": 13387
+      }
+    ],
+    "example_at_five": {
+      "ids": [
+        "720575940604813233",
+        "720575940603391712",
+        "720575940603391778",
+        "720575940612775720"
+      ],
+      "rounded_relay": "720575940603391744",
+      "contacts": [
+        6,
+        5
+      ]
+    }
+  },
+  "model_783": {
+    "neurons": 138639,
+    "keys": 110261,
+    "shared_keys": 23587,
+    "largest_key": 6,
+    "cells_sharing": 51965,
+    "unchanged_value": 1126,
+    "by_threshold": [
+      {
+        "minimum": 1,
+        "pairs": 15091983,
+        "contacts": 54492922,
+        "genuine": 4623800693,
+        "additional": 817036629,
+        "joined": 5440837322,
+        "fraction_added": 0.15016744310591978,
+        "affected_relays": 51264
+      },
+      {
+        "minimum": 3,
+        "pairs": 4916231,
+        "contacts": 41637434,
+        "genuine": 703481933,
+        "additional": 85614035,
+        "joined": 789095968,
+        "fraction_added": 0.1084963533865123,
+        "affected_relays": 47432
+      },
+      {
+        "minimum": 5,
+        "pairs": 2700513,
+        "contacts": 34153566,
+        "genuine": 285584422,
+        "additional": 25460849,
+        "joined": 311045271,
+        "fraction_added": 0.08185576626239723,
+        "affected_relays": 44576
+      },
+      {
+        "minimum": 10,
+        "pairs": 1066822,
+        "contacts": 23664861,
+        "genuine": 72119692,
+        "additional": 3963915,
+        "joined": 76083607,
+        "fraction_added": 0.052099462108835086,
+        "affected_relays": 34838
+      },
+      {
+        "minimum": 20,
+        "pairs": 366864,
+        "contacts": 14410844,
+        "genuine": 15364891,
+        "additional": 472354,
+        "joined": 15837245,
+        "fraction_added": 0.029825515738374952,
+        "affected_relays": 15033
+      }
+    ],
+    "example_at_five": {
+      "ids": [
+        "720575940604813233",
+        "720575940603391712",
+        "720575940603391778",
+        "720575940612775720"
+      ],
+      "rounded_relay": "720575940603391744",
+      "contacts": [
+        6,
+        5
+      ]
+    }
+  },
+  "model_id_intersection": 106220,
+  "outside_model_783": 616
+}

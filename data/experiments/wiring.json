@@ -1,0 +1,468 @@
+{
+  "audit": {
+    "figure_labels": 168,
+    "whole_figure": {
+      "matched_matrix_slots": {
+        "AWCL": "AWCOF",
+        "AWCR": "AWCON",
+        "IL2V4": "IL2VR"
+      },
+      "numeric": 22353,
+      "blank": 5703,
+      "detected": 1124,
+      "blank_detected": 1,
+      "alpha_above_095": 822
+    },
+    "matched_atlas_labels": 165,
+    "checked_opacities": 21584,
+    "detected": 1089,
+    "alpha_above_095": 797
+  },
+  "matrices": [
+    {
+      "dataset": "Dataset7",
+      "rows": 7467,
+      "edges": 2202,
+      "site_ids": 3562,
+      "rows_per_id": {
+        "1": 520,
+        "2": 2324,
+        "3": 598,
+        "4": 99,
+        "5": 17,
+        "6": 4
+      },
+      "partners_per_id": {
+        "1": 529,
+        "2": 2342,
+        "3": 593,
+        "4": 87,
+        "5": 10,
+        "6": 1
+      },
+      "sum_squares": 17351,
+      "unique_id_partner": 7396,
+      "partner_sum_squares": 16912
+    },
+    {
+      "dataset": "Dataset8",
+      "rows": 7970,
+      "edges": 2186,
+      "site_ids": 3674,
+      "rows_per_id": {
+        "1": 466,
+        "2": 2323,
+        "3": 722,
+        "4": 127,
+        "5": 32,
+        "6": 4
+      },
+      "partners_per_id": {
+        "1": 470,
+        "2": 2363,
+        "3": 699,
+        "4": 121,
+        "5": 19,
+        "6": 2
+      },
+      "sum_squares": 19232,
+      "unique_id_partner": 7884,
+      "partner_sum_squares": 18696
+    }
+  ],
+  "relays": 180,
+  "endpoints": 136,
+  "all": {
+    "pairs": 14547,
+    "detected": 820,
+    "equivalent": 8179,
+    "overlap": 245
+  },
+  "direct": {
+    "both": {
+      "pairs": 728,
+      "detected": 62,
+      "equivalent": 413,
+      "overlap": 18
+    },
+    "one": {
+      "pairs": 610,
+      "detected": 53,
+      "equivalent": 299,
+      "overlap": 12
+    },
+    "neither": {
+      "pairs": 13209,
+      "detected": 705,
+      "equivalent": 7467,
+      "overlap": 215
+    }
+  },
+  "thresholds": [
+    {
+      "minimum": 1,
+      "either": {
+        "pairs": 1338,
+        "detected": 115,
+        "equivalent": 712,
+        "overlap": 30
+      },
+      "both": {
+        "pairs": 728,
+        "detected": 62,
+        "equivalent": 413,
+        "overlap": 18
+      }
+    },
+    {
+      "minimum": 2,
+      "either": {
+        "pairs": 759,
+        "detected": 67,
+        "equivalent": 415,
+        "overlap": 18
+      },
+      "both": {
+        "pairs": 484,
+        "detected": 35,
+        "equivalent": 283,
+        "overlap": 9
+      }
+    },
+    {
+      "minimum": 3,
+      "either": {
+        "pairs": 531,
+        "detected": 42,
+        "equivalent": 301,
+        "overlap": 12
+      },
+      "both": {
+        "pairs": 372,
+        "detected": 24,
+        "equivalent": 219,
+        "overlap": 8
+      }
+    },
+    {
+      "minimum": 4,
+      "either": {
+        "pairs": 421,
+        "detected": 27,
+        "equivalent": 246,
+        "overlap": 9
+      },
+      "both": {
+        "pairs": 295,
+        "detected": 21,
+        "equivalent": 171,
+        "overlap": 8
+      }
+    },
+    {
+      "minimum": 5,
+      "either": {
+        "pairs": 353,
+        "detected": 25,
+        "equivalent": 206,
+        "overlap": 8
+      },
+      "both": {
+        "pairs": 249,
+        "detected": 18,
+        "equivalent": 144,
+        "overlap": 8
+      }
+    },
+    {
+      "minimum": 6,
+      "either": {
+        "pairs": 297,
+        "detected": 21,
+        "equivalent": 176,
+        "overlap": 8
+      },
+      "both": {
+        "pairs": 195,
+        "detected": 15,
+        "equivalent": 109,
+        "overlap": 6
+      }
+    },
+    {
+      "minimum": 7,
+      "either": {
+        "pairs": 251,
+        "detected": 17,
+        "equivalent": 143,
+        "overlap": 7
+      },
+      "both": {
+        "pairs": 151,
+        "detected": 11,
+        "equivalent": 91,
+        "overlap": 6
+      }
+    },
+    {
+      "minimum": 8,
+      "either": {
+        "pairs": 193,
+        "detected": 13,
+        "equivalent": 114,
+        "overlap": 6
+      },
+      "both": {
+        "pairs": 119,
+        "detected": 11,
+        "equivalent": 72,
+        "overlap": 6
+      }
+    },
+    {
+      "minimum": 9,
+      "either": {
+        "pairs": 160,
+        "detected": 12,
+        "equivalent": 94,
+        "overlap": 6
+      },
+      "both": {
+        "pairs": 93,
+        "detected": 10,
+        "equivalent": 52,
+        "overlap": 5
+      }
+    },
+    {
+      "minimum": 10,
+      "either": {
+        "pairs": 136,
+        "detected": 12,
+        "equivalent": 81,
+        "overlap": 6
+      },
+      "both": {
+        "pairs": 80,
+        "detected": 10,
+        "equivalent": 41,
+        "overlap": 5
+      }
+    },
+    {
+      "minimum": 11,
+      "either": {
+        "pairs": 112,
+        "detected": 11,
+        "equivalent": 65,
+        "overlap": 6
+      },
+      "both": {
+        "pairs": 63,
+        "detected": 9,
+        "equivalent": 32,
+        "overlap": 4
+      }
+    },
+    {
+      "minimum": 12,
+      "either": {
+        "pairs": 93,
+        "detected": 11,
+        "equivalent": 52,
+        "overlap": 6
+      },
+      "both": {
+        "pairs": 52,
+        "detected": 8,
+        "equivalent": 26,
+        "overlap": 3
+      }
+    }
+  ],
+  "paths": {
+    "direct": {
+      "pairs": 1338,
+      "detected": 115,
+      "equivalent": 712,
+      "overlap": 30
+    },
+    "same_relay": {
+      "pairs": 2423,
+      "detected": 138,
+      "equivalent": 1290,
+      "overlap": 36
+    },
+    "different_relays": {
+      "pairs": 607,
+      "detected": 44,
+      "equivalent": 328,
+      "overlap": 11
+    },
+    "one_map": {
+      "pairs": 2311,
+      "detected": 123,
+      "equivalent": 1309,
+      "overlap": 41
+    },
+    "mixed_only": {
+      "pairs": 434,
+      "detected": 19,
+      "equivalent": 242,
+      "overlap": 7
+    },
+    "beyond_two": {
+      "pairs": 7434,
+      "detected": 381,
+      "equivalent": 4298,
+      "overlap": 120
+    }
+  },
+  "example": {
+    "source": "RMDR",
+    "relay": "RIMR",
+    "target": "AVAR",
+    "legs": [
+      {
+        "first": 1,
+        "second": 0
+      },
+      {
+        "first": 0,
+        "second": 1
+      }
+    ],
+    "observations": 12,
+    "q": 0.00512751
+  },
+  "minimum_observations": {
+    "1": {
+      "both": {
+        "pairs": 728,
+        "detected": 62,
+        "equivalent": 413,
+        "overlap": 18
+      },
+      "one": {
+        "pairs": 610,
+        "detected": 53,
+        "equivalent": 299,
+        "overlap": 12
+      },
+      "neither": {
+        "pairs": 13209,
+        "detected": 705,
+        "equivalent": 7467,
+        "overlap": 215
+      }
+    },
+    "3": {
+      "both": {
+        "pairs": 485,
+        "detected": 50,
+        "equivalent": 368,
+        "overlap": 18
+      },
+      "one": {
+        "pairs": 394,
+        "detected": 42,
+        "equivalent": 277,
+        "overlap": 12
+      },
+      "neither": {
+        "pairs": 8491,
+        "detected": 548,
+        "equivalent": 6680,
+        "overlap": 215
+      }
+    },
+    "5": {
+      "both": {
+        "pairs": 298,
+        "detected": 41,
+        "equivalent": 252,
+        "overlap": 18
+      },
+      "one": {
+        "pairs": 217,
+        "detected": 33,
+        "equivalent": 171,
+        "overlap": 12
+      },
+      "neither": {
+        "pairs": 5333,
+        "detected": 421,
+        "equivalent": 4691,
+        "overlap": 210
+      }
+    },
+    "10": {
+      "both": {
+        "pairs": 94,
+        "detected": 17,
+        "equivalent": 87,
+        "overlap": 13
+      },
+      "one": {
+        "pairs": 87,
+        "detected": 23,
+        "equivalent": 72,
+        "overlap": 10
+      },
+      "neither": {
+        "pairs": 1957,
+        "detected": 262,
+        "equivalent": 1822,
+        "overlap": 170
+      }
+    }
+  },
+  "total_synapses": {
+    "2": {
+      "both": {
+        "pairs": 113,
+        "detected": 10,
+        "equivalent": 64,
+        "overlap": 5
+      },
+      "one": {
+        "pairs": 103,
+        "detected": 9,
+        "equivalent": 44,
+        "overlap": 2
+      }
+    },
+    "3": {
+      "both": {
+        "pairs": 88,
+        "detected": 12,
+        "equivalent": 47,
+        "overlap": 4
+      },
+      "one": {
+        "pairs": 30,
+        "detected": 4,
+        "equivalent": 16,
+        "overlap": 2
+      }
+    },
+    "4": {
+      "both": {
+        "pairs": 59,
+        "detected": 7,
+        "equivalent": 32,
+        "overlap": 0
+      },
+      "one": {
+        "pairs": 7,
+        "detected": 2,
+        "equivalent": 3,
+        "overlap": 1
+      }
+    }
+  },
+  "leave_one_endpoint_out_pp": [
+    -0.7842,
+    0.431
+  ]
+}

@@ -1,0 +1,96 @@
+/* In-page figures, source tables and adjustable comparisons in the research notes. */
+.ex-trail{margin:0 0 16px}
+.ex-trail a{color:var(--hero-body);font-size:.92rem;text-underline-offset:.25em}
+.ex-trail a:hover{color:var(--hero-accent)}
+.ex-table{max-width:100%;overflow-x:auto;margin:1.5em 0;overscroll-behavior-x:contain}
+@media screen{
+  .ex-table{container-type:inline-size}
+  .ex-table caption{position:sticky;left:0;width:min(100%,100cqi);overflow-wrap:anywhere}
+  .ex-table.ex-wide caption::after{display:block;font-size:.8rem;font-weight:500;color:var(--muted);margin-top:5px;content:"↔ Scroll sideways for all columns"}
+  :lang(ja) .ex-table.ex-wide caption::after{content:"↔ 表を横に動かすと続きが読めます"}
+}
+.ex-table table{min-width:34rem;font-variant-numeric:tabular-nums}
+.ex-table.ex-compact table{min-width:0}
+.ex-table thead th{text-transform:none;letter-spacing:.02em}
+.ex-table :is(td,th){min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.ex-table tbody tr:hover{background:var(--bg-subtle)}
+.ex-table:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ex-compare:not([hidden]),.ex-run,.ex-figure{margin:1.5rem 0;padding:clamp(16px,3vw,26px);border:1px solid var(--line-strong);border-radius:18px;background:var(--surface)}
+.ex-compare:not([hidden]){background:var(--accent-subtle);border-color:var(--accent-line)}
+.ex-compare label{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;color:var(--ink);font-weight:650}
+.ex-compare select{display:block;max-width:100%;min-width:0;min-height:44px;padding:6px 12px;color:var(--ink);background:var(--surface);border:1px solid var(--control-border);border-radius:8px;font:inherit}
+.ex-compare dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:16px;margin:18px 0 0}
+.ex-compare dl>div{padding-top:10px;border-top:1px solid var(--accent-line)}
+.ex-compare dt{font-size:.86rem;line-height:1.55}
+.ex-compare dd{margin:4px 0 0;color:var(--ink);font:700 1.08rem/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.ex-figure figcaption{margin-top:1.2em;color:var(--ink-body);font-size:.91rem}
+.ex-more{margin:1.25em 0;border:1px solid var(--line-strong);border-radius:12px;padding:0 1em;min-width:0}
+.ex-more summary{cursor:pointer;color:var(--accent);padding:14px 0;font-weight:650}
+.ex-more[open]{padding-bottom:.3em}
+.ex-run>ul{display:flex;flex-wrap:wrap;gap:10px 22px;padding:0;list-style:none;margin:0 0 1em}
+.ex-run>ul>li{padding:0;margin:0}
+.ex-run>p:last-child{margin-bottom:0}
+.ex-path{display:grid;grid-template-columns:4em 1fr 3fr 1fr 3fr 1fr;align-items:center;text-align:center;gap:6px 8px;font-size:.91rem;padding:.65em 0}
+.ex-path b{display:block;font-size:.9rem;padding:6px;border-radius:8px;background:var(--surface-2)}
+.ex-path span{font-size:.82rem;line-height:1.4;overflow-wrap:break-word}
+.ex-path .edge{border-bottom:3px solid var(--accent);color:var(--accent);font-weight:650}
+.ex-path .absent{border-bottom:2px dashed var(--control-border)}
+.ex-path+.ex-path{border-top:1px solid var(--line)}
+.ex-path:last-of-type b{background:var(--accent-subtle)}
+@media(max-width:620px){
+  .ex-table.ex-compact table{font-size:.83rem}
+  .ex-table.ex-compact table :is(th,td){padding-right:7px;min-width:0}
+  .ex-path{grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:6px}
+  .ex-path strong{grid-column:1/-1;text-align:left}
+  .ex-path b{padding:5px 0;font-size:clamp(.65rem,2.6vw,.9rem)}
+  .ex-path span{font-size:.75rem}
+}
+@media print{
+  @page{margin:14mm 13mm 16mm}
+  .ex-trail,.ex-compare:not([hidden]){display:none}
+  .ex-table{overflow:visible}
+  .ex-table table{min-width:0;font-size:8.6pt}
+  .ex-table tr,.ex-figure,.ex-run,.ex-more summary{break-inside:avoid}
+  .ex-table :is(th,td){padding:5px 8px 5px 0}
+  .ex-more{padding:0;border:0}
+  .ex-more::details-content{display:block;content-visibility:visible}
+  .ex-run{padding:8px 12px}
+  .ex-figure,.ex-run,.ex-path b{background:none}
+}
+.ex-clock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 0;text-align:center;font-size:.85rem;margin:5px 4% 0}
+.ex-clock>div{display:flex;justify-content:space-between;grid-column:1/-1;color:var(--muted);font-variant-numeric:tabular-nums}
+.ex-clock>div>span{width:0;display:flex;justify-content:center}
+.ex-clock :is(b,strong){padding:9px 1px;line-height:1.35;border-radius:4px;border:1px solid var(--line-strong);overflow-wrap:anywhere}
+.ex-clock b{color:var(--ink);background:var(--surface-2)}
+.ex-clock b:nth-of-type(2){grid-column:2/4;background:var(--accent-subtle);border-color:var(--accent)}
+.ex-clock b:nth-of-type(3){grid-column:4/6;border-style:dashed;border-color:var(--muted)}
+.ex-clock strong{grid-column:3;color:var(--accent);border:2px solid currentColor}
+.ex-clock strong+strong{grid-column:5}
+
+.ex-trend{display:block;width:min(100%,35rem);margin:auto;color:var(--ink);overflow:visible}
+.ex-trend text{font:15px var(--sans);font-variant-numeric:tabular-nums;fill:currentColor}
+.ex-trend .axis{stroke:var(--line-strong);stroke-width:1}
+.ex-trend polyline{fill:none;stroke:currentColor;stroke-width:3}
+.ex-trend polyline.saved{stroke:var(--accent)}
+.ex-trend rect.reset{fill:currentColor}
+.ex-trend circle.saved{fill:var(--accent)}
+
+.ex-figure ol.ex-flow{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0}
+.ex-figure .ex-flow>li{margin:0;padding:14px 10px;background:var(--surface-2);border-left:3px solid var(--line-strong);display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.ex-figure .ex-flow>li:nth-child(2){background:var(--accent-subtle);border-color:var(--accent)}
+.ex-flow li>span{font-size:.86rem;color:var(--ink-body)}
+.ex-flow li>b{font-variant-numeric:tabular-nums;line-height:1.4;color:var(--ink)}
+.ex-figure ol.ex-flow>li::before{display:none}
+@media(max-width:680px){
+  .ex-figure ol.ex-flow{grid-template-columns:minmax(0,1fr);gap:8px}
+  .ex-figure .ex-flow>li{padding:10px 14px;gap:4px}
+}
+@media print{.ex-figure .ex-flow>li{background:none}}
+
+.ex-notes{display:grid;gap:0;margin-top:1.5em}
+.ex-notes article{border-top:1px solid var(--line-strong);padding:1.25rem 0}
+.ex-notes article h3{margin:0;font-size:1.1rem;line-height:1.55}
+.ex-notes article p{font-size:.96rem;margin:.6em 0 0}
+.ex-notes article h3 a{text-decoration-thickness:1px;text-underline-offset:.24em}
+.ex-notes article h3 a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media print{.ex-notes article{break-inside:avoid}}

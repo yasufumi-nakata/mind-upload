@@ -1,0 +1,491 @@
+{
+  "mouse": {
+    "iterations": {
+      "total": 30,
+      "recordable": 10,
+      "non_recordable": 7,
+      "other": 13,
+      "of_all": 0.3333333333333333,
+      "among_last_two_categories": 0.5882352941176471
+    },
+    "LTP": {
+      "CA1_slice": {
+        "reference": [
+          157.68,
+          7.14,
+          8,
+          7
+        ],
+        "preserved": [
+          138.06,
+          6.9,
+          7,
+          7
+        ],
+        "delta_points": -19.62
+      },
+      "DG_slice": {
+        "reference": [
+          125.04,
+          5.03,
+          10,
+          9
+        ],
+        "preserved": [
+          147.96,
+          7.2,
+          5,
+          3
+        ],
+        "delta_points": 22.92
+      },
+      "DG_in_situ": {
+        "reference": [
+          125.04,
+          5.03,
+          10,
+          9
+        ],
+        "preserved": [
+          125.39,
+          6.1,
+          9,
+          4
+        ],
+        "delta_points": 0.35
+      }
+    },
+    "slice_weighting": [
+      {
+        "CA1_weight": 0,
+        "signed": 22.92,
+        "absolute": 22.92
+      },
+      {
+        "CA1_weight": 0.25,
+        "signed": 12.285,
+        "absolute": 22.095
+      },
+      {
+        "CA1_weight": 0.5,
+        "signed": 1.65,
+        "absolute": 21.27
+      },
+      {
+        "CA1_weight": 0.5387870239774329,
+        "signed": 0.0,
+        "absolute": 21.14200282
+      },
+      {
+        "CA1_weight": 0.75,
+        "signed": -8.985,
+        "absolute": 20.445
+      },
+      {
+        "CA1_weight": 1,
+        "signed": -19.62,
+        "absolute": 19.62
+      }
+    ],
+    "properties": {
+      "CA1_control": {
+        "table_n": 24,
+        "resting_mV": -74.66,
+        "capacitance_pF": 82.13,
+        "spike_half_width_ms": 0.94
+      },
+      "CA1_slice": {
+        "table_n": 13,
+        "resting_mV": -74.82,
+        "capacitance_pF": 75.84,
+        "spike_half_width_ms": 0.83
+      },
+      "DG_control": {
+        "table_n": 32,
+        "resting_mV": -85.97,
+        "capacitance_pF": 75.65,
+        "spike_half_width_ms": 0.82
+      },
+      "DG_slice": {
+        "table_n": 16,
+        "resting_mV": -83.17,
+        "capacitance_pF": 58.18,
+        "spike_half_width_ms": 0.64
+      },
+      "DG_in_situ": {
+        "table_n": 11,
+        "resting_mV": -82.15,
+        "capacitance_pF": 64.75,
+        "spike_half_width_ms": 0.73
+      }
+    }
+  },
+  "dog": {
+    "all": {
+      "1": {
+        "cryopreserved": {
+          "specimens": 6,
+          "images": 83,
+          "equal": 57,
+          "agree_below_or_at": 13,
+          "split": 13,
+          "agree_above": 57,
+          "fraction_by_specimen": 0.17272727272727273,
+          "grade_mean": 2.096054292929293,
+          "grade_median": 2.1166666666666667
+        },
+        "control": {
+          "specimens": 6,
+          "images": 83,
+          "equal": 68,
+          "agree_below_or_at": 9,
+          "split": 7,
+          "agree_above": 67,
+          "fraction_by_specimen": 0.08823529411764706,
+          "grade_mean": 2.535190136660725,
+          "grade_median": 2.6333333333333333
+        },
+        "gap": 0.08449197860962566,
+        "subsets": 36,
+        "range_after_deletion": [
+          -0.025882352941176467,
+          0.20727272727272728
+        ]
+      },
+      "2": {
+        "cryopreserved": {
+          "specimens": 6,
+          "images": 83,
+          "equal": 57,
+          "agree_below_or_at": 49,
+          "split": 15,
+          "agree_above": 19,
+          "fraction_by_specimen": 0.5868055555555556,
+          "grade_mean": 2.096054292929293,
+          "grade_median": 2.1166666666666667
+        },
+        "control": {
+          "specimens": 6,
+          "images": 83,
+          "equal": 68,
+          "agree_below_or_at": 28,
+          "split": 8,
+          "agree_above": 47,
+          "fraction_by_specimen": 0.3137254901960784,
+          "grade_mean": 2.535190136660725,
+          "grade_median": 2.6333333333333333
+        },
+        "gap": 0.27308006535947715,
+        "subsets": 36,
+        "range_after_deletion": [
+          0.14587789661319073,
+          0.4859848484848485
+        ]
+      },
+      "3": {
+        "cryopreserved": {
+          "specimens": 6,
+          "images": 83,
+          "equal": 57,
+          "agree_below_or_at": 81,
+          "split": 0,
+          "agree_above": 2,
+          "fraction_by_specimen": 0.9744318181818182,
+          "grade_mean": 2.096054292929293,
+          "grade_median": 2.1166666666666667
+        },
+        "control": {
+          "specimens": 6,
+          "images": 83,
+          "equal": 68,
+          "agree_below_or_at": 81,
+          "split": 1,
+          "agree_above": 1,
+          "fraction_by_specimen": 0.9737373737373738,
+          "grade_mean": 2.535190136660725,
+          "grade_median": 2.6333333333333333
+        },
+        "gap": 0.000694444444444442,
+        "subsets": 36,
+        "range_after_deletion": [
+          -0.017348484848484835,
+          0.01901515151515154
+        ]
+      },
+      "4": {
+        "cryopreserved": {
+          "specimens": 6,
+          "images": 83,
+          "equal": 57,
+          "agree_below_or_at": 83,
+          "split": 0,
+          "agree_above": 0,
+          "fraction_by_specimen": 1.0,
+          "grade_mean": 2.096054292929293,
+          "grade_median": 2.1166666666666667
+        },
+        "control": {
+          "specimens": 6,
+          "images": 83,
+          "equal": 68,
+          "agree_below_or_at": 83,
+          "split": 0,
+          "agree_above": 0,
+          "fraction_by_specimen": 1.0,
+          "grade_mean": 2.535190136660725,
+          "grade_median": 2.6333333333333333
+        },
+        "gap": 0.0,
+        "subsets": 36,
+        "range_after_deletion": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "grey": {
+      "1": {
+        "cryopreserved": {
+          "specimens": 3,
+          "images": 37,
+          "equal": 25,
+          "agree_below_or_at": 13,
+          "split": 9,
+          "agree_above": 15,
+          "fraction_by_specimen": 0.34545454545454546,
+          "grade_mean": 1.8747474747474748,
+          "grade_median": 1.5333333333333334
+        },
+        "control": {
+          "specimens": 3,
+          "images": 38,
+          "equal": 30,
+          "agree_below_or_at": 9,
+          "split": 6,
+          "agree_above": 23,
+          "fraction_by_specimen": 0.17647058823529413,
+          "grade_mean": 2.3259358288770056,
+          "grade_median": 2.55
+        },
+        "gap": 0.16898395721925133,
+        "subsets": 9,
+        "range_after_deletion": [
+          -0.06470588235294117,
+          0.5181818181818182
+        ]
+      },
+      "2": {
+        "cryopreserved": {
+          "specimens": 3,
+          "images": 37,
+          "equal": 25,
+          "agree_below_or_at": 24,
+          "split": 5,
+          "agree_above": 8,
+          "fraction_by_specimen": 0.6222222222222222,
+          "grade_mean": 1.8747474747474748,
+          "grade_median": 1.5333333333333334
+        },
+        "control": {
+          "specimens": 3,
+          "images": 38,
+          "equal": 30,
+          "agree_below_or_at": 19,
+          "split": 2,
+          "agree_above": 17,
+          "fraction_by_specimen": 0.42745098039215684,
+          "grade_mean": 2.3259358288770056,
+          "grade_median": 2.55
+        },
+        "gap": 0.1947712418300654,
+        "subsets": 9,
+        "range_after_deletion": [
+          -0.16238859180035659,
+          0.687878787878788
+        ]
+      },
+      "3": {
+        "cryopreserved": {
+          "specimens": 3,
+          "images": 37,
+          "equal": 25,
+          "agree_below_or_at": 36,
+          "split": 0,
+          "agree_above": 1,
+          "fraction_by_specimen": 0.9696969696969697,
+          "grade_mean": 1.8747474747474748,
+          "grade_median": 1.5333333333333334
+        },
+        "control": {
+          "specimens": 3,
+          "images": 38,
+          "equal": 30,
+          "agree_below_or_at": 37,
+          "split": 1,
+          "agree_above": 0,
+          "fraction_by_specimen": 0.9696969696969697,
+          "grade_mean": 2.3259358288770056,
+          "grade_median": 2.55
+        },
+        "gap": 0.0,
+        "subsets": 9,
+        "range_after_deletion": [
+          -0.045454545454545414,
+          0.045454545454545414
+        ]
+      },
+      "4": {
+        "cryopreserved": {
+          "specimens": 3,
+          "images": 37,
+          "equal": 25,
+          "agree_below_or_at": 37,
+          "split": 0,
+          "agree_above": 0,
+          "fraction_by_specimen": 1.0,
+          "grade_mean": 1.8747474747474748,
+          "grade_median": 1.5333333333333334
+        },
+        "control": {
+          "specimens": 3,
+          "images": 38,
+          "equal": 30,
+          "agree_below_or_at": 38,
+          "split": 0,
+          "agree_above": 0,
+          "fraction_by_specimen": 1.0,
+          "grade_mean": 2.3259358288770056,
+          "grade_median": 2.55
+        },
+        "gap": 0.0,
+        "subsets": 9,
+        "range_after_deletion": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "white": {
+      "1": {
+        "cryopreserved": {
+          "specimens": 3,
+          "images": 46,
+          "equal": 32,
+          "agree_below_or_at": 0,
+          "split": 4,
+          "agree_above": 42,
+          "fraction_by_specimen": 0.0,
+          "grade_mean": 2.317361111111111,
+          "grade_median": 2.1333333333333333
+        },
+        "control": {
+          "specimens": 3,
+          "images": 45,
+          "equal": 38,
+          "agree_below_or_at": 0,
+          "split": 1,
+          "agree_above": 44,
+          "fraction_by_specimen": 0.0,
+          "grade_mean": 2.7444444444444445,
+          "grade_median": 2.6333333333333333
+        },
+        "gap": 0.0,
+        "subsets": 9,
+        "range_after_deletion": [
+          0.0,
+          0.0
+        ]
+      },
+      "2": {
+        "cryopreserved": {
+          "specimens": 3,
+          "images": 46,
+          "equal": 32,
+          "agree_below_or_at": 25,
+          "split": 10,
+          "agree_above": 11,
+          "fraction_by_specimen": 0.5513888888888889,
+          "grade_mean": 2.317361111111111,
+          "grade_median": 2.1333333333333333
+        },
+        "control": {
+          "specimens": 3,
+          "images": 45,
+          "equal": 38,
+          "agree_below_or_at": 9,
+          "split": 6,
+          "agree_above": 30,
+          "fraction_by_specimen": 0.2,
+          "grade_mean": 2.7444444444444445,
+          "grade_median": 2.6333333333333333
+        },
+        "gap": 0.3513888888888889,
+        "subsets": 9,
+        "range_after_deletion": [
+          0.19374999999999998,
+          0.6
+        ]
+      },
+      "3": {
+        "cryopreserved": {
+          "specimens": 3,
+          "images": 46,
+          "equal": 32,
+          "agree_below_or_at": 45,
+          "split": 0,
+          "agree_above": 1,
+          "fraction_by_specimen": 0.9791666666666666,
+          "grade_mean": 2.317361111111111,
+          "grade_median": 2.1333333333333333
+        },
+        "control": {
+          "specimens": 3,
+          "images": 45,
+          "equal": 38,
+          "agree_below_or_at": 44,
+          "split": 0,
+          "agree_above": 1,
+          "fraction_by_specimen": 0.9777777777777777,
+          "grade_mean": 2.7444444444444445,
+          "grade_median": 2.6333333333333333
+        },
+        "gap": 0.001388888888888884,
+        "subsets": 9,
+        "range_after_deletion": [
+          -0.03125,
+          0.033333333333333326
+        ]
+      },
+      "4": {
+        "cryopreserved": {
+          "specimens": 3,
+          "images": 46,
+          "equal": 32,
+          "agree_below_or_at": 46,
+          "split": 0,
+          "agree_above": 0,
+          "fraction_by_specimen": 1.0,
+          "grade_mean": 2.317361111111111,
+          "grade_median": 2.1333333333333333
+        },
+        "control": {
+          "specimens": 3,
+          "images": 45,
+          "equal": 38,
+          "agree_below_or_at": 45,
+          "split": 0,
+          "agree_above": 0,
+          "fraction_by_specimen": 1.0,
+          "grade_mean": 2.7444444444444445,
+          "grade_median": 2.6333333333333333
+        },
+        "gap": 0.0,
+        "subsets": 9,
+        "range_after_deletion": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

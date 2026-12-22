@@ -1,0 +1,650 @@
+{
+  "m4_7_metadata.csv": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/metadata.csv",
+    "6d08cadaea144df8f7a10bf652ad8d8cf890e8dae7a93e875fed8738bf73afa4"
+  ],
+  "m4_7_units-video0-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video0/repeat0.npy",
+    "46f3ae9e7e13dd3428b42b2f59faa9b2bb8dfe2ecb3df68276c290d500e3381c"
+  ],
+  "m4_7_units-video0-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video0/repeat1.npy",
+    "42a7e9e39f94db7dbf33d702591e640350dd13f15803debd514f8e87a07a6e4b"
+  ],
+  "m4_7_units-video0-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video0/repeat2.npy",
+    "8ebd43e410ec64b6ef204c1d5d462720bbdcb7b24614ad7cd5849cf03c991911"
+  ],
+  "m4_7_units-video0-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video0/repeat3.npy",
+    "d4c60fbf11ada18e63011383e1aba2a98949062c94d8681d0e2599ef29920135"
+  ],
+  "m4_7_units-video0-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video0/repeat4.npy",
+    "d8e653358b51a55cfdbbdad41ef391774482007031e4b7c3c7fd4e8e19b2a922"
+  ],
+  "m4_7_units-video0-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video0/repeat5.npy",
+    "3f615c0ffbe4a15e456b5d78981984895ee603742227ed517d0815980e331c7c"
+  ],
+  "m4_7_units-video0-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video0/repeat6.npy",
+    "00aeafa96284c5c040497979b224f17081343ce8eada563ab00b85a3189023a5"
+  ],
+  "m4_7_units-video1-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video1/repeat0.npy",
+    "ea0b5e37a3c2957e80e6125d9548ecd3080c360a3d6df31622b5681b8440ddee"
+  ],
+  "m4_7_units-video1-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video1/repeat1.npy",
+    "90b36735ddc34681ea61299b544ec77bb1687634ab78b8bb01e351dd88e5f988"
+  ],
+  "m4_7_units-video1-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video1/repeat2.npy",
+    "32fd34b0eee72774a4868e2681690a9ba8f615e66fa9a6ff9a9f52cdbf52f620"
+  ],
+  "m4_7_units-video1-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video1/repeat3.npy",
+    "399c407ca382be0a0747dc884868300dd6781063ec83b57060dd84ede3563fd3"
+  ],
+  "m4_7_units-video1-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video1/repeat4.npy",
+    "aa197d22420e9c3023bd3e5b53ebb2f722f6208aee075bb017af866d2b1ef465"
+  ],
+  "m4_7_units-video1-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video1/repeat5.npy",
+    "0b5981c1f4c1eb3657bcbb2f11d3d884c1091de12e55229dde3000ebc7d58e00"
+  ],
+  "m4_7_units-video1-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video1/repeat6.npy",
+    "0c99075499ac8e0609eda79d1c890fbf187f4a55099ef3f787b451ea902a9f5d"
+  ],
+  "m4_7_units-video1-repeat7.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video1/repeat7.npy",
+    "4e1ee2d3d62cb496387b8a21efe05f5c0eaf9ad0162bf6e5e262147c06134296"
+  ],
+  "m4_7_units-video2-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video2/repeat0.npy",
+    "41ac3027ccbab9a065f3ecfc980fb65a81e28debbeb17ffb8c763d52b96eb231"
+  ],
+  "m4_7_units-video2-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video2/repeat1.npy",
+    "c83fb58da7405685b0506607ae164337cb43ee89e3db3f6a9fde80cd03d0f726"
+  ],
+  "m4_7_units-video2-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video2/repeat2.npy",
+    "46c17fd9cb02b97c5bf2a7dd309dad563c6ca8a1fe189c9877ba2c5042badbc3"
+  ],
+  "m4_7_units-video2-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video2/repeat3.npy",
+    "59cc581404241cee199e0077674d941ca481090c3ebc964fe89c16f60b1c8a20"
+  ],
+  "m4_7_units-video2-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video2/repeat4.npy",
+    "7c135a53401e867b6cc034663b4483ae46fee2749bb072320a9991ae20f7ee7f"
+  ],
+  "m4_7_units-video2-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video2/repeat5.npy",
+    "52d8c4b401ac2e50d7f43967791af9e954140e518012e6b012b697164ad98452"
+  ],
+  "m4_7_units-video3-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video3/repeat0.npy",
+    "05db8d5e2a24a5cda52da07d8cd4f5e57c2f806fe9e33b86734f16877b556dae"
+  ],
+  "m4_7_units-video3-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video3/repeat1.npy",
+    "dc7effebd4f9cdddd7303990dac4e3b4d6dfced1badc7d4745ef35b76460c12f"
+  ],
+  "m4_7_units-video3-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video3/repeat2.npy",
+    "996db2a399c3ab568f6ac18819d96c6faeb21b1c2e4208c01f4e0f0318578d9a"
+  ],
+  "m4_7_units-video3-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video3/repeat3.npy",
+    "ace65fa84ff173b8a8c46b9a4f4883402ac6702e76d5b9280b593402cd673fc5"
+  ],
+  "m4_7_units-video3-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video3/repeat4.npy",
+    "46c4e57bbb146e3fc0dce4380b43a4135bae763181d1f6afec177a3ae593a04d"
+  ],
+  "m4_7_units-video3-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video3/repeat5.npy",
+    "62b870bd40b2e46132658def9992bda63a747ef1b44f4b0c666539d436a3ea6a"
+  ],
+  "m4_7_units-video3-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video3/repeat6.npy",
+    "bc9c9ffc5e58cbc15c9eb29fc2d45bbcf7c3ca13b5f3d631a732060aa188479e"
+  ],
+  "m4_7_units-video4-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video4/repeat0.npy",
+    "4e7ae68bfd9f562c96d21d593a35de72f8f63afa5fd73b056082987f663b11e4"
+  ],
+  "m4_7_units-video4-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video4/repeat1.npy",
+    "6f6bf55c53a9c99f2e71db8cafa56f65f43154c4d4ea2b08abf3b0017e8ac5bc"
+  ],
+  "m4_7_units-video4-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video4/repeat2.npy",
+    "8a633f411e8cc88049d4cf4924f8baad401e7c254786d18948bb605e20b1ba2b"
+  ],
+  "m4_7_units-video4-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video4/repeat3.npy",
+    "f040bc744404b086e1ed53104dbede38e7504070c5b300078f79ca206d4585d4"
+  ],
+  "m4_7_units-video4-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video4/repeat4.npy",
+    "645b993a5e96a7df9c97a660141efa0764f0779cdd0c15cf671a3cba5180478d"
+  ],
+  "m4_7_units-video4-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video4/repeat5.npy",
+    "7cd01e0fdbcd7b4746355dff40d2f2bf2afc71761245e58c4012c3fa82567d16"
+  ],
+  "m4_7_units-video4-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video4/repeat6.npy",
+    "aed1f606d9f0180a99caf08b39072cd17ac016b8b400b5f347be767ca38d0722"
+  ],
+  "m4_7_units-video4-repeat7.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video4/repeat7.npy",
+    "d1fdcd81458e5d854dcef3aeba904fecf6baa67c43cc63ff877cbf9492487be2"
+  ],
+  "m4_7_units-video5-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video5/repeat0.npy",
+    "9a0079196f6dae2fc99c16e2c79ad1f500f857ba69d2a1c698cc5312509093c7"
+  ],
+  "m4_7_units-video5-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video5/repeat1.npy",
+    "4cba16880bf1347a096c553046c7b6e306080029bc9e338b92f6917e657e11b2"
+  ],
+  "m4_7_units-video5-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video5/repeat2.npy",
+    "cb69e6ae63e40a884db17a1d1b84c334776295eba4da683312150bc6c5b8a5ba"
+  ],
+  "m4_7_units-video5-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video5/repeat3.npy",
+    "9dc3dcc3b58bfb5a0c539b726b31ab14f47e824f84c6ca328baaccb21dabcbfa"
+  ],
+  "m4_7_units-video5-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video5/repeat4.npy",
+    "db4a450752482a838e7596d621ddcda80ce690e0c7429c3c58a69275d9a85a5f"
+  ],
+  "m4_7_units-video5-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video5/repeat5.npy",
+    "ec6911bb46fa0a8c2f429b34181ef774f719dcb9beda92ee57300a225ac95c69"
+  ],
+  "m4_7_units-video5-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_4_7/units/video5/repeat6.npy",
+    "2af984f39ed91270ef66c9ae648db35feb6dbe50d73f4d581f469794dcac5434"
+  ],
+  "m7_5_metadata.csv": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/metadata.csv",
+    "4a8f6e47efa7789f486e5e96823db4eba567df15dbe5834bf18b15990016def2"
+  ],
+  "m7_5_units-video0-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video0/repeat0.npy",
+    "28b6d8664a011ebc09bf168a393ed503e6147a719f1ae212d07e58fcc0552b51"
+  ],
+  "m7_5_units-video0-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video0/repeat1.npy",
+    "675eb57af49ff76cf5adb86b21f3f6a6251a31c49de8270a0d2f44cf8ff43d75"
+  ],
+  "m7_5_units-video0-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video0/repeat2.npy",
+    "2a6c87762a73875e8e7ec993a47212150fb69f387413a9b2856cfefe390d86b4"
+  ],
+  "m7_5_units-video0-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video0/repeat3.npy",
+    "39e645e6ed1d8ff293da34b921eb0a6d4eed6acd3bd1db4ffdbfa14845612e96"
+  ],
+  "m7_5_units-video0-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video0/repeat4.npy",
+    "6f8bc5a166989935e63bad0c2dc558c67ef7c9a4189691f8958cd326eb54d33b"
+  ],
+  "m7_5_units-video0-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video0/repeat5.npy",
+    "ce7d3a5cbc926c126bb82df00d082a73a83dd94d19f6f13e6ffe744e3ec10091"
+  ],
+  "m7_5_units-video0-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video0/repeat6.npy",
+    "b406bd8762db0183d3cb2b61afd01db234e770c0f499726ab2be7d4f521e9d17"
+  ],
+  "m7_5_units-video0-repeat7.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video0/repeat7.npy",
+    "325938eeeb8077e0a41c2318914573732f940f16c91ae90aca2e7009433915ae"
+  ],
+  "m7_5_units-video0-repeat8.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video0/repeat8.npy",
+    "d0dcc875425a4e6565485aac1c655e53fe2c32ef88a9f02fe4c59511abad5d1d"
+  ],
+  "m7_5_units-video1-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video1/repeat0.npy",
+    "1d1665008cb2fe9879cb7e6e6e0d660e827a16172a27475bca6763a7ef08692f"
+  ],
+  "m7_5_units-video1-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video1/repeat1.npy",
+    "ca72f69eabfecbafd3a60f79555370b73249c96bdd15173a5de670998dd83f08"
+  ],
+  "m7_5_units-video1-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video1/repeat2.npy",
+    "6482c4d826140041ce261d5d0752d364cbfb86622bdcd7a63aa2195e155ac96c"
+  ],
+  "m7_5_units-video1-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video1/repeat3.npy",
+    "e082005805102abc368eec2a2c273a0d9e5bcfd3418e852053aa528572cc6918"
+  ],
+  "m7_5_units-video1-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video1/repeat4.npy",
+    "5e5d5e581986d9b0163ddc7dfdb0832cfd70cef9f6f173af2d5c41ccb8a904be"
+  ],
+  "m7_5_units-video1-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video1/repeat5.npy",
+    "7b3ce793d3ef5857465220a9a17ff235200de9e968c94c11aaa9a2d5a06cc829"
+  ],
+  "m7_5_units-video1-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video1/repeat6.npy",
+    "25744feca31b1a672bc4c41f48b1c8ea55fa1e8d0fe9bfa1a1227f79a2bb9d33"
+  ],
+  "m7_5_units-video2-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video2/repeat0.npy",
+    "b01196876bbd87637983937815abaeeb73d50bdb91a09b2e2c55d6b62c5a74b3"
+  ],
+  "m7_5_units-video2-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video2/repeat1.npy",
+    "e6cfbc74267aea822229ad8eeeb1a769be3898272b8e86750b519eb7c801376b"
+  ],
+  "m7_5_units-video2-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video2/repeat2.npy",
+    "cc1d3c055d6123c31a8df1b3d9023f41e7e371fa3fb9336659fa6ade3a1e5912"
+  ],
+  "m7_5_units-video2-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video2/repeat3.npy",
+    "83b1d4d8e1304165f120ec8d31031fb3c1cfd2b67a46dec0ae911f0052bf2c97"
+  ],
+  "m7_5_units-video2-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video2/repeat4.npy",
+    "b6d911ff74b95f703489cd1e0c8b1c1cd5a5e39ea30ade509ba8eed07a070077"
+  ],
+  "m7_5_units-video2-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video2/repeat5.npy",
+    "783905a11409d1e57b446de3665128db5b6a49defe160c5e05e54e9b25f8b7d0"
+  ],
+  "m7_5_units-video2-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video2/repeat6.npy",
+    "ca9595db977e794697c631f066b15db6a4b0da85bed2d06071f422ec6d99c9a1"
+  ],
+  "m7_5_units-video2-repeat7.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video2/repeat7.npy",
+    "53effcfaac42c6dc34401541fc2ebf49a032cf7cf98a04ffd5d6b2579a20a366"
+  ],
+  "m7_5_units-video2-repeat8.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video2/repeat8.npy",
+    "f2bf69dbc4c5c3991a559658852854419585d5469c01a4a421d74ecccc27b0a6"
+  ],
+  "m7_5_units-video2-repeat9.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video2/repeat9.npy",
+    "95ab30349cbe9c8afdda3b6751a488db8f9060d1b31a271e23435748b3af1fdb"
+  ],
+  "m7_5_units-video3-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video3/repeat0.npy",
+    "e40f138694f606b3f641eda399ca41459f4917d2ce08850b4ab5ffe8e4a9cf0b"
+  ],
+  "m7_5_units-video3-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video3/repeat1.npy",
+    "c0e3b456a0a49c0e87704f29e88e1338e8d52b29928c175dae3bd7ec3be9b4c8"
+  ],
+  "m7_5_units-video3-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video3/repeat2.npy",
+    "990e623bcb31591c0dc8d6f6f4ada4ace885a823e427dd673b9638d6050835fc"
+  ],
+  "m7_5_units-video3-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video3/repeat3.npy",
+    "395901b64b8222e88b7161806830d7e1338e4c132f30f11c8f43a9445f3e6064"
+  ],
+  "m7_5_units-video3-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video3/repeat4.npy",
+    "daed123ee81db4a7959aa997f8728fcf6bcfe5634c10b5e41a4b6701a09a2faf"
+  ],
+  "m7_5_units-video3-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video3/repeat5.npy",
+    "237ca82d81cc00a2d6a3e5c5fa110540c3b0513fd194bde3a785f673b965dd37"
+  ],
+  "m7_5_units-video3-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video3/repeat6.npy",
+    "03a4265a55fc15f0ba6adaaf7fc04f4a2870be31b3c9122785a13ff0ab0ab4c2"
+  ],
+  "m7_5_units-video3-repeat7.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video3/repeat7.npy",
+    "50d13f1a8ea1802005cd85d52b4cb75608db03842e6a247fbf85a456f5fb421c"
+  ],
+  "m7_5_units-video3-repeat8.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video3/repeat8.npy",
+    "2204c1a28f71b5205c38eac3030f90fb207a28c78daa5d80ba4f6d72e8a3163e"
+  ],
+  "m7_5_units-video4-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video4/repeat0.npy",
+    "22b168d48d4f90dc370959a19d7b6257cbdbf2c1a1f16ac90a762ea50bd52ae4"
+  ],
+  "m7_5_units-video4-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video4/repeat1.npy",
+    "ce073e041056baf663bc06943f9d25e9ea07d278339501e47fec9af3031e735a"
+  ],
+  "m7_5_units-video4-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video4/repeat2.npy",
+    "af641de881a7a59cadd049f8f94e7a7a5103cf4ae9ffec67a08d228a80011c6b"
+  ],
+  "m7_5_units-video4-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video4/repeat3.npy",
+    "42ff14aae9c47a614e1354c87ae1e4b5f7b360a66816ff6f0a21dd3930498f07"
+  ],
+  "m7_5_units-video4-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video4/repeat4.npy",
+    "2c858b2848aa0f3d4ff8df2e1c9c9fec3198f5c44e056c7f0ddeb8d6f794aeff"
+  ],
+  "m7_5_units-video4-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video4/repeat5.npy",
+    "62543495633db62f3ee409ac263aa241eda2988bb7199206390faa6e16bad9f5"
+  ],
+  "m7_5_units-video4-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video4/repeat6.npy",
+    "5099ea754d8ed0951f180001224991e100c651a08eabd5b318baf905e2498ac0"
+  ],
+  "m7_5_units-video4-repeat7.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video4/repeat7.npy",
+    "2cdda32d57ba7e806acbaf607fb8b9ed3f58af367d10b57e2cca027e6afbd8c4"
+  ],
+  "m7_5_units-video5-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video5/repeat0.npy",
+    "02c7ceba18aa08c4562c04de33a10b6f14ca8b4d17da32339dae05ef5bc6e33c"
+  ],
+  "m7_5_units-video5-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video5/repeat1.npy",
+    "a7ebe5d11e779c119ec23f17759afd26a3920004bd81e3351a980fb4b5ec4a3a"
+  ],
+  "m7_5_units-video5-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video5/repeat2.npy",
+    "a261d4c9410304efe80d648c0305b813c7d9ea42ffe298b531dd91c9f564f62c"
+  ],
+  "m7_5_units-video5-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video5/repeat3.npy",
+    "cbfdf1c7849971ba14407ca42c08d68b4c2b3886298aee6769ae25a9ffdab5ee"
+  ],
+  "m7_5_units-video5-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video5/repeat4.npy",
+    "502b7f8328cd1f9aec9ee395012ba89c6fad6e6f586b0e80fb111d2e5f8767b0"
+  ],
+  "m7_5_units-video5-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video5/repeat5.npy",
+    "c68e57a93286b10c1c51cc44c783544cf31bd4ae164706e0240149c705ab5f4e"
+  ],
+  "m7_5_units-video5-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video5/repeat6.npy",
+    "dd19b68bda9197a1ef42c58ea6c184890422170855ed46a2d15233be451ef3e6"
+  ],
+  "m7_5_units-video5-repeat7.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video5/repeat7.npy",
+    "ee0d65bd402cf4577dc079073208e5abfbeec36d4fa6fef55bd1854610c31b91"
+  ],
+  "m7_5_units-video5-repeat8.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video5/repeat8.npy",
+    "aec4dc32e910d5b48cef99990d3c08f8e59b5da01fd55deb7733035abf008818"
+  ],
+  "m7_5_units-video5-repeat9.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_7_5/units/video5/repeat9.npy",
+    "eb2c431d3d99b16174ca9c36885233087c655101341c5f79be0b709a571f48b7"
+  ],
+  "m8_5_metadata.csv": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/metadata.csv",
+    "62afd43ca04eda7d206fb78daf4db30f8d376066c9472eb4d4ecf66f8f991f12"
+  ],
+  "m8_5_units-video0-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video0/repeat0.npy",
+    "c4af878a4a00e844e91e32a6b0419d32ceae56e51d7cd60194bd0af9cd0180a9"
+  ],
+  "m8_5_units-video0-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video0/repeat1.npy",
+    "34853219b532e6e26358e786bd30ab8cec4aec265e96b44b26dab5d2a6a2566b"
+  ],
+  "m8_5_units-video0-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video0/repeat2.npy",
+    "eb2037fe7ef6d8352909ad1127757762712a45d46faf9c8d000675a46b52d2f0"
+  ],
+  "m8_5_units-video0-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video0/repeat3.npy",
+    "b696c02705214d4d9f5e0cc3f81ddba4bdd29d7d8a005916a98c668b9e18f19a"
+  ],
+  "m8_5_units-video0-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video0/repeat4.npy",
+    "37ecfa6372e3b4da8c561b3169d5e5c7c09fe2f4f55fa578e39b88dde2fc220f"
+  ],
+  "m8_5_units-video0-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video0/repeat5.npy",
+    "ad73da5b16a52f448afb01e4a1bd6833ca4da816dc2ffedacefd7e13afda446e"
+  ],
+  "m8_5_units-video0-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video0/repeat6.npy",
+    "67d5c9bae144e6ce4b24f6ebc64506a641d52345e4797eaf6d4659cb6e5fb363"
+  ],
+  "m8_5_units-video0-repeat7.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video0/repeat7.npy",
+    "e1a3efe79ed9f7f34bb923336e7d913b1fd7e0fa4316813323b6174749610d5d"
+  ],
+  "m8_5_units-video0-repeat8.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video0/repeat8.npy",
+    "9b409d97b4f74129b2b35c39e46b973b59652be3278ff28785128cc9609a806d"
+  ],
+  "m8_5_units-video0-repeat9.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video0/repeat9.npy",
+    "351035bdc02d5acc746a50028cb0ab3cbf18a28f9e9702a2637711e6699cfa80"
+  ],
+  "m8_5_units-video1-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video1/repeat0.npy",
+    "b880b0f4fcff139a1c1a04469a2eaa7010e4214844b597e5e88e4628ce928a5d"
+  ],
+  "m8_5_units-video1-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video1/repeat1.npy",
+    "5de1cbfb309c66cdb1fdc7956c4590c9c72f4ad783ef5093c648184814c6d39b"
+  ],
+  "m8_5_units-video1-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video1/repeat2.npy",
+    "af3db18203da161402736c51bc022ab9842acd24f26d5d3a7104ea7ed759e006"
+  ],
+  "m8_5_units-video1-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video1/repeat3.npy",
+    "f45fcc6f85033464a0ee68db3bb7391b5445fa3975653d927a95bb315f6ad61e"
+  ],
+  "m8_5_units-video1-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video1/repeat4.npy",
+    "2ede813ce7d8724ae27aa316a5d6d73b425134fcc70b319bb2d320891af93b59"
+  ],
+  "m8_5_units-video1-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video1/repeat5.npy",
+    "be4ba5eeb6aa75777130fc0ab225eda2531b22993dcead8d139b5b314b5a73a4"
+  ],
+  "m8_5_units-video1-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video1/repeat6.npy",
+    "b56be30c6c7abf7356351ecfa314bbddcf08bd9032c03f96b05c59dfe72519d0"
+  ],
+  "m8_5_units-video1-repeat7.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video1/repeat7.npy",
+    "d04a29bb3f9cca2f7eb47469497ef79981972524d08cd36d21ee4877f27db53b"
+  ],
+  "m8_5_units-video1-repeat8.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video1/repeat8.npy",
+    "0bbdb387af3220f784e6046d053ce21d48b5828f819391513c691e64a105f5b4"
+  ],
+  "m8_5_units-video1-repeat9.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video1/repeat9.npy",
+    "acb9aa9a77e33580491b387a249bd9cd34136764fa5969354508c1a93edeb3b3"
+  ],
+  "m8_5_units-video2-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video2/repeat0.npy",
+    "c556d141c278e39c148e9ef4558126fb4403b718e9f9dba301b226f18a2b0eb0"
+  ],
+  "m8_5_units-video2-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video2/repeat1.npy",
+    "d555e9e6cd715094209a90ebf5b34634ca031482cb857d68a5b6f058a97f5ae8"
+  ],
+  "m8_5_units-video2-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video2/repeat2.npy",
+    "a72543e95384d11866e70b4ef796ffff219094a0a7739d48a51f4d400e613dd9"
+  ],
+  "m8_5_units-video2-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video2/repeat3.npy",
+    "ca1bdc1a0fd557c073fc7de731219f1f1accf3a139193303ad5eb8537e88843a"
+  ],
+  "m8_5_units-video2-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video2/repeat4.npy",
+    "b13cc215aaca229ff4f866bbd2e723c9e9dcf9250f568b27514d4cc8eef22267"
+  ],
+  "m8_5_units-video2-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video2/repeat5.npy",
+    "e74ea2a2028fb9f17a975588008f0bb01df5c4e654c3eea4a6269942e7f46b25"
+  ],
+  "m8_5_units-video2-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video2/repeat6.npy",
+    "288a8d9e8107f41412fd68df9e7e33f54b02f737b26ab55dfc756a578fb23bc7"
+  ],
+  "m8_5_units-video2-repeat7.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video2/repeat7.npy",
+    "59237d51aeae39d282ab296f0c8a0b06a92519a721a15264b1893e709f20e1aa"
+  ],
+  "m8_5_units-video2-repeat8.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video2/repeat8.npy",
+    "b408cdd4fb7369ad1726559346ae8a81fa65aeabca619e1e7c7fd3bf3f0b06f0"
+  ],
+  "m8_5_units-video2-repeat9.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video2/repeat9.npy",
+    "caacd7c1579c3bc8f7a298e03f544e9ae512ee989abc5003d80b13521a85c5f2"
+  ],
+  "m8_5_units-video3-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video3/repeat0.npy",
+    "69cad7b0abfabe158ba873eb31c0a3a1cf265097520391668975be84063b7831"
+  ],
+  "m8_5_units-video3-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video3/repeat1.npy",
+    "665e1110c0d09affe8b8a9cae8bac66dc86cc3e391e922a7b5f7233045d32197"
+  ],
+  "m8_5_units-video3-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video3/repeat2.npy",
+    "fe37472ab1635e38efc25c2f6dc13eab53fb43dc47ee706f5052ad9739993657"
+  ],
+  "m8_5_units-video3-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video3/repeat3.npy",
+    "b77c20f25a0b94901da51515688f827d285dffb8db36f21240fb2cc374621c94"
+  ],
+  "m8_5_units-video3-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video3/repeat4.npy",
+    "6625d2e8ad9e448e812c0706fa8e39a50a8f464f57406fffdcca16983ce31406"
+  ],
+  "m8_5_units-video3-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video3/repeat5.npy",
+    "982d92b0b93f4e614733881a8eb64723d64242009152dfa3ba78bb88eea2f36d"
+  ],
+  "m8_5_units-video3-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video3/repeat6.npy",
+    "661b42cbb113e33978241a188e62f29142fa1a6474c5acb445099fb187b9abb7"
+  ],
+  "m8_5_units-video3-repeat7.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video3/repeat7.npy",
+    "5c0880c0c508731eb81ff32690b729b1d6f4daa8f58b889695cc2fd3c1a51305"
+  ],
+  "m8_5_units-video3-repeat8.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video3/repeat8.npy",
+    "572a4787c90ec8e3fd06505147083058c846739965bdaa164cab57c3b650c04b"
+  ],
+  "m8_5_units-video3-repeat9.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video3/repeat9.npy",
+    "bdc5184ce32675e48b779bbbba30c02ba03766b55d1280aa83c24003745bc5ea"
+  ],
+  "m8_5_units-video4-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video4/repeat0.npy",
+    "1dbeff72f29b286726aa3738b9f960683e24d28d292ad8ba435d94fdccbf40d0"
+  ],
+  "m8_5_units-video4-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video4/repeat1.npy",
+    "8bb389ed1761e80885e0e6e063cff6d370d2268b1880ed0243ac6293d8c9f2e8"
+  ],
+  "m8_5_units-video4-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video4/repeat2.npy",
+    "6e59a880171cb12d13a3dc7916a45e81f8ffec44b9a9c54658b2dc18342850e8"
+  ],
+  "m8_5_units-video4-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video4/repeat3.npy",
+    "583c89ee51c9c088717d43bfca5325c65ec9c5738458ca153f325dfe3263039b"
+  ],
+  "m8_5_units-video4-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video4/repeat4.npy",
+    "998ee3b0eb58980dd6c27b2a4d6308358f3612a73d22cc3e21c302d7ae2a8c69"
+  ],
+  "m8_5_units-video4-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video4/repeat5.npy",
+    "c255b97d57572aa962a801aaf4ce78b42f58bc8a08fc1d7ec3c8a0dc13cce0f3"
+  ],
+  "m8_5_units-video4-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video4/repeat6.npy",
+    "7c57bc8690b3b198ae382cd8ec2da61edeb959e67878c13f026f1afda5fcfcdc"
+  ],
+  "m8_5_units-video4-repeat7.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video4/repeat7.npy",
+    "f4e259a3fd64fdc2b73463e88d88e358a48c7b085b7f6bc04a0299544b8aa967"
+  ],
+  "m8_5_units-video4-repeat8.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video4/repeat8.npy",
+    "9a74deba0efe66d1b69bbb0013064113d17e8e4c4e313ae3a5395313218f0447"
+  ],
+  "m8_5_units-video4-repeat9.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video4/repeat9.npy",
+    "a4d302c0d07bb047a2915694ba15b7cffc8b58bc654b5665a106d51bae3e7655"
+  ],
+  "m8_5_units-video5-repeat0.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video5/repeat0.npy",
+    "461ff662c315e0178735d0c71fea0c6de084b19a7bf99e390e393681e9a44d53"
+  ],
+  "m8_5_units-video5-repeat1.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video5/repeat1.npy",
+    "5d5e4dae7129cd66fb1dca3b1907262a01b6be2bd4d01b5309b60aed9d935910"
+  ],
+  "m8_5_units-video5-repeat2.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video5/repeat2.npy",
+    "4d51ed2323aa17110ecee41f66f8be9a311182d4bb989abe579b4c701011cc65"
+  ],
+  "m8_5_units-video5-repeat3.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video5/repeat3.npy",
+    "6c6fb862ee46bdfafb946f669a0857af6f001123361608e34100eceee793ae8b"
+  ],
+  "m8_5_units-video5-repeat4.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video5/repeat4.npy",
+    "42610315d97d542a06c86940f045ffac84cb18941cbdb21c93818e2cb3480339"
+  ],
+  "m8_5_units-video5-repeat5.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video5/repeat5.npy",
+    "d46cf2696ebd7a85e651c01289aae5b7d2743ed2cd5a1346a29f256f47f843ef"
+  ],
+  "m8_5_units-video5-repeat6.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video5/repeat6.npy",
+    "8fd76ab3927e6bd0852f759c87f4cc0bea99746eb3ca4cf582e32dd9172a5e1a"
+  ],
+  "m8_5_units-video5-repeat7.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video5/repeat7.npy",
+    "eb438de9987422565d3ce75c1855264613221d0567bf2a0c3c35d45c9340dc89"
+  ],
+  "m8_5_units-video5-repeat8.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video5/repeat8.npy",
+    "b089326f96fada2ad7226426c2821693852c2f823e478515d7f0b35bf6c171c1"
+  ],
+  "m8_5_units-video5-repeat9.npy": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/train_digital_twin/microns_scans/evaluation_data/17797_8_5/units/video5/repeat9.npy",
+    "4e25381d2bef5e17b90f6adacf3980a602aaceaced41dabf598204cb741626cd"
+  ],
+  "model-weights-v1.zip": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/foundation_model/foundational_model_weights_and_metadata_v1.zip",
+    "c378e8fbf1e7a9e44f07d5d85fba972b946d73adc096fbf58c69cc524052e1e1"
+  ],
+  "twin-performance-meta.csv": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/digital_twin_properties/v2/performance/metadata.csv",
+    "008813c9d7d78c423649c261329b49c2041685fad587ed0277126d46117aa88a"
+  ],
+  "twin-performance.csv": [
+    "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/digital_twin_properties/v2/performance/units.csv",
+    "51bfbb8ed727ea45221493a84ff862c222582e6011fbd022e05cfa8e6eb65f30"
+  ]
+}

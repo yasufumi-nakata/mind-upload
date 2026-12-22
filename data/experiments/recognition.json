@@ -1,0 +1,146 @@
+{
+  "scans": {
+    "4_7": {
+      "records": 1269,
+      "nuclei": 1269,
+      "multiple": 0
+    },
+    "7_5": {
+      "records": 876,
+      "nuclei": 876,
+      "multiple": 0
+    },
+    "8_5": {
+      "records": 1581,
+      "nuclei": 1496,
+      "multiple": 85
+    }
+  },
+  "in_all": 132,
+  "unique": 2880,
+  "pairs": {
+    "4_7-7_5": {
+      "queries": 200,
+      "candidates": 1269,
+      "single_queries": 200,
+      "with_neighbors": 200,
+      "median_neighbors": 35.0,
+      "methods": {
+        "location": {
+          "top1": 3,
+          "top5": 9,
+          "median_rank": 200.5,
+          "ties_for_true": 0,
+          "unique_picks": 179,
+          "among_singles": 3,
+          "local_top1": 14,
+          "local_under5pct": 23
+        },
+        "response": {
+          "top1": 31,
+          "top5": 64,
+          "median_rank": 18.5,
+          "ties_for_true": 0,
+          "unique_picks": 157,
+          "among_singles": 31,
+          "local_top1": 99,
+          "local_under5pct": 120
+        },
+        "feature": {
+          "top1": 154,
+          "top5": 176,
+          "median_rank": 1.0,
+          "ties_for_true": 0,
+          "unique_picks": 190,
+          "among_singles": 154,
+          "local_top1": 178,
+          "local_under5pct": 182
+        }
+      },
+      "same_choice": 28,
+      "same_choice_correct": 27
+    },
+    "4_7-8_5": {
+      "queries": 426,
+      "candidates": 1269,
+      "single_queries": 384,
+      "with_neighbors": 426,
+      "median_neighbors": 36.0,
+      "methods": {
+        "location": {
+          "top1": 3,
+          "top5": 16,
+          "median_rank": 119.0,
+          "ties_for_true": 0,
+          "unique_picks": 292,
+          "among_singles": 3,
+          "local_top1": 22,
+          "local_under5pct": 48
+        },
+        "response": {
+          "top1": 115,
+          "top5": 183,
+          "median_rank": 9.0,
+          "ties_for_true": 0,
+          "unique_picks": 308,
+          "among_singles": 101,
+          "local_top1": 230,
+          "local_under5pct": 293
+        },
+        "feature": {
+          "top1": 344,
+          "top5": 391,
+          "median_rank": 1.0,
+          "ties_for_true": 0,
+          "unique_picks": 397,
+          "among_singles": 310,
+          "local_top1": 386,
+          "local_under5pct": 407
+        }
+      },
+      "same_choice": 106,
+      "same_choice_correct": 106
+    },
+    "7_5-8_5": {
+      "queries": 267,
+      "candidates": 876,
+      "single_queries": 229,
+      "with_neighbors": 267,
+      "median_neighbors": 39.0,
+      "methods": {
+        "location": {
+          "top1": 1,
+          "top5": 12,
+          "median_rank": 151.0,
+          "ties_for_true": 0,
+          "unique_picks": 193,
+          "among_singles": 1,
+          "local_top1": 12,
+          "local_under5pct": 26
+        },
+        "response": {
+          "top1": 48,
+          "top5": 97,
+          "median_rank": 18.0,
+          "ties_for_true": 0,
+          "unique_picks": 195,
+          "among_singles": 40,
+          "local_top1": 115,
+          "local_under5pct": 158
+        },
+        "feature": {
+          "top1": 229,
+          "top5": 249,
+          "median_rank": 1.0,
+          "ties_for_true": 0,
+          "unique_picks": 252,
+          "among_singles": 196,
+          "local_top1": 242,
+          "local_under5pct": 254
+        }
+      },
+      "same_choice": 49,
+      "same_choice_correct": 48
+    }
+  }
+}

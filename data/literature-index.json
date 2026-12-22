@@ -1,21 +1,21 @@
 {
-  "edition": "2026-12-21",
+  "edition": "2026-12-23",
   "scope": "Reviewed public sources only; discovery candidates are excluded.",
   "counts": {
-    "total": 83,
-    "literature": 72,
+    "total": 108,
+    "literature": 97,
     "official_or_historical_web": 11,
     "by_category": {
       "organizations": 11,
-      "シミュレーション・計算基盤": 11,
-      "保存・生体状態": 2,
+      "シミュレーション・計算基盤": 14,
+      "保存・生体状態": 6,
       "同定・検証": 1,
-      "同定・検証・逆問題": 21,
-      "構造・コネクトミクス": 12,
+      "同定・検証・逆問題": 27,
+      "構造・コネクトミクス": 19,
       "理論・基礎": 4,
       "神経プロテーゼ・BCI": 8,
-      "計測・顕微鏡": 3,
-      "記憶・可塑性": 10
+      "計測・顕微鏡": 5,
+      "記憶・可塑性": 13
     }
   },
   "records": [
@@ -278,14 +278,14 @@
         "The MICrONS Consortium"
       ],
       "year": "2025",
-      "accessed": "2026-11-04",
+      "accessed": "2026-12-22",
       "doi": "10.1038/s41586-025-08790-w",
       "url": "https://doi.org/10.1038/s41586-025-08790-w",
       "category": "構造・コネクトミクス",
       "publication_status": "peer_reviewed",
       "review_scope": {
-        "ja": "保存PDF全34頁。保存版に含まれる本文・方法・結果・考察・付録が確認対象です。別ファイルの補足資料は含みません。",
-        "en": "All 34 pages of the saved PDF, including the text and any methods, results, discussion and appendices it contains. Separate supplementary files are outside this scope."
+        "ja": "保存PDF全34頁の本文・方法・結果・考察と収録付録を確認しました。今回は位置合わせの手順を再読し、拡張データ図4・5の図像と説明を確認しました。手作業の表は版1078・1412・1507を、自動の表は版1078・1507を照合しました。撮像間の組と分割後の重複確率は本サイトの計算です。",
+        "en": "Reviewed all 34 pages of the saved PDF including methods and appendices within it. Revisited registration methods and inspected Extended Data Figures 4 and 5 and captions. Cross-checked the manual table in 1078, 1412 and 1507 and automated tables in 1078 and 1507. Across-scan pair counts and split overlap probabilities are site calculations."
       },
       "mentions": [
         {
@@ -407,6 +407,118 @@
         {
           "lang": "en",
           "url": "/history.html#timeline"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/pairing.html#count"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/pairing.html#count"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/pairing.html#versions"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/pairing.html#versions"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/alignment.html#intersection"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/alignment.html#intersection"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/readout.html#measure"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/readout.html#measure"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/recognition.html#cue"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/recognition.html#cue"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/rejection.html#absent"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/rejection.html#absent"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/catalogue.html#pool"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/catalogue.html#pool"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/fusion.html#unit"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/fusion.html#unit"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/fusion.html#review"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/fusion.html#review"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/movies.html#design"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/movies.html#design"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/targets.html#release"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/targets.html#release"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/partners.html#records"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/partners.html#records"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/sampling.html#curve"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/sampling.html#curve"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/across.html#exchange"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/across.html#exchange"
         }
       ]
     },
@@ -577,6 +689,14 @@
         {
           "lang": "en",
           "url": "/history.html#dashboard"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/retention.html#partners"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/retention.html#partners"
         }
       ]
     },
@@ -911,14 +1031,14 @@
         "Scott Kristin"
       ],
       "year": "2024",
-      "accessed": "2026-11-04",
+      "accessed": "2026-12-22",
       "doi": "10.1038/s41586-024-07763-9",
       "url": "https://doi.org/10.1038/s41586-024-07763-9",
       "category": "同定・検証・逆問題",
       "publication_status": "peer_reviewed",
       "review_scope": {
-        "ja": "保存PDF全23頁。保存版に含まれる本文・方法・結果・考察・付録が確認対象です。別ファイルの補足資料は含みません。",
-        "en": "All 23 pages of the saved PDF, including the text and any methods, results, discussion and appendices it contains. Separate supplementary files are outside this scope."
+        "ja": "保存PDF全23頁の本文・方法・結果・考察・付録を確認しました。別途、公開リポジトリ91bdd1e7dcの説明、モデル、解析関数、使用例、図1の計算箇所を読み、v630・v783の細胞表・接続表と使用例の発火記録5件を調べました。",
+        "en": "Read the 23-page PDF including text, methods, results, discussion and appendices. Also checked the README, model, analysis functions, example and Figure 1 calculations at commit 91bdd1e7dc. Inspected the v630 and v783 neuron and connection files and five example spike records."
       },
       "mentions": [
         {
@@ -1016,6 +1136,94 @@
         {
           "lang": "en",
           "url": "/history.html#score-ledger"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/flydata.html#match"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/flydata.html#match"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/identity.html#one"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/identity.html#one"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/identity.html#protect"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/identity.html#protect"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/traffic.html#map"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/traffic.html#map"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/replay.html#given"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/replay.html#given"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/replay.html#readout"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/replay.html#readout"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/dropout.html#setup"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/dropout.html#setup"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/transfer.html#inputs"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/transfer.html#inputs"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/transfer.html#detectors"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/transfer.html#detectors"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/calibration.html#fit"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/calibration.html#fit"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/restart.html#state"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/restart.html#state"
         }
       ]
     },
@@ -2121,6 +2329,22 @@
         {
           "lang": "en",
           "url": "/history.html#timeline"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/flydata.html#match"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/flydata.html#match"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/redetection.html#check"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/redetection.html#check"
         }
       ]
     },
@@ -2153,14 +2377,14 @@
         "Tolias Andreas S"
       ],
       "year": "2025",
-      "accessed": "2026-11-04",
+      "accessed": "2026-12-22",
       "doi": "10.1038/s41586-025-08829-y",
       "url": "https://doi.org/10.1038/s41586-025-08829-y",
       "category": "同定・検証・逆問題",
       "publication_status": "peer_reviewed",
       "review_scope": {
-        "ja": "保存PDF全24頁。2025年論文で、保存版にmodified publication 2026の表示があります。別冊資料・改訂履歴は未確認です。",
-        "en": "All 24 pages of the saved 2025 paper, which displays “modified publication 2026”. Separate supplements and the revision history were not reviewed."
+        "ja": "保存PDF全24頁を確認しました。今回は応答の推定と評価の方法、12頁の式、拡張データ図6の図像と説明を再読しました。配布された3撮像156回の応答と列番号、13撮像の読み出し重み、モデルの書き出し・評価コードの該当箇所を照合しました。番号の検索と映像を分けた転用試験は本サイトの解析です。",
+        "en": "Reviewed all 24 pages of the saved PDF. Revisited estimation and evaluation methods, the equation on PDF page 12 and Extended Data Fig. 6 with its caption. Checked the released column mapping and responses for 156 presentations in three scans, readout weights for 13 scans, and relevant export and evaluation code. Retrieval and cross-movie transfer tests are site analyses."
       },
       "mentions": [
         {
@@ -2170,6 +2394,94 @@
         {
           "lang": "en",
           "url": "/progress.html#models"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/readout.html#measure"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/readout.html#measure"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/readout.html#numbers"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/readout.html#numbers"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/recognition.html#cue"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/recognition.html#cue"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/recognition.html#local"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/recognition.html#local"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/rejection.html#absent"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/rejection.html#absent"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/catalogue.html#pool"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/catalogue.html#pool"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/fusion.html#unit"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/fusion.html#unit"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/movies.html#design"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/movies.html#design"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/partners.html#records"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/partners.html#records"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/sampling.html#curve"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/sampling.html#curve"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/across.html#exchange"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/across.html#exchange"
         }
       ]
     },
@@ -3964,14 +4276,14 @@
         "Leifer Andrew M"
       ],
       "year": "2023",
-      "accessed": "2026-11-30",
+      "accessed": "2026-12-21",
       "doi": "10.1038/s41586-023-06683-4",
       "url": "https://doi.org/10.1038/s41586-023-06683-4",
       "category": "同定・検証・逆問題",
       "publication_status": "peer_reviewed",
       "review_scope": {
-        "ja": "先の本文XML確認に加え、2026年11月30日に図2aの説明、方法、付属のSource Data Fig. 2内の振幅・検定値の2行列を照合し、自己応答を除くペアを再集計しました。他の補足・生の試行画像は再解析の対象外です。",
-        "en": "In addition to the earlier full-text XML review, on 30 November 2026 we checked the Figure 2a caption and methods and recounted off-diagonal pairs in the two Figure 2a matrices in Source Data Fig. 2. Other supplements and raw trial images were outside this reanalysis."
+        "ja": "本文と方法、図2a・3の図像と説明を読みました。図2aの振幅と濃さを著者の描画コードと公開行列の検定値に照合しました。OSFの野生型113記録を点検し、110記録を主解析、末尾の空欄を補正した全記録を感度分析に使いました。再解析は加工済みの蛍光信号から始めます。",
+        "en": "Read the text and methods and inspected Figures 2a and 3 with captions. Checked Figure 2a amplitudes and opacity against the plotting code and public test matrices. Checked 113 wild-type OSF recordings, using 110 for the main comparison and all after trimming trailing blank labels for sensitivity. Reanalysis starts with processed fluorescence."
       },
       "mentions": [
         {
@@ -4005,6 +4317,46 @@
         {
           "lang": "en",
           "url": "/projects/unsolved/#evidence-example"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/wiring.html#pairing"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/wiring.html#pairing"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/wiring.html#prediction"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/wiring.html#prediction"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/wiring.html#opacity"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/wiring.html#opacity"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/repeats.html#benchmark"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/repeats.html#benchmark"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/repeats.html#selection"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/repeats.html#selection"
         }
       ]
     },
@@ -4403,25 +4755,25 @@
       "id": "GERMAN2026_VITRIFICATION",
       "title": "Functional recovery of the adult murine hippocampus after cryopreservation by vitrification",
       "authors": [
-        "German, Alexander",
-        "Akdaş, Enes Yağız",
-        "Flügel-Koch, Cassandra",
-        "Erterek, Ezgi",
-        "Frischknecht, Renato",
-        "Fejtova, Anna",
-        "Winkler, Jürgen",
-        "Alzheimer, Christian",
-        "Zheng, Fang"
+        "Alexander German",
+        "Jan Yağız Buchholz",
+        "Cassandra Flügel-Koch",
+        "Ezgi Erterek",
+        "Renato Frischknecht",
+        "Anna Fejtova",
+        "Jürgen Winkler",
+        "Christian Alzheimer",
+        "Fang Zheng"
       ],
       "year": "2026",
-      "accessed": "2026-11-09",
+      "accessed": "2026-12-22",
       "doi": "10.1073/pnas.2516848123",
       "url": "https://doi.org/10.1073/pnas.2516848123",
       "category": "保存・生体状態",
       "publication_status": "peer_reviewed",
       "review_scope": {
-        "ja": "PNASのHTML本文、海馬の電気生理とin situ保存の結果、考察、本文内の方法を確認しました。今回の追補に必要な本文を確認しました。関連する図説明を読みました。図像の目視、別添補足、元データ、コードの実行・追試は確認範囲に含みません。",
-        "en": "PNAS full-text HTML: hippocampal electrophysiology and in situ results, discussion and in-article methods. Scoped full-text review for this update. Figure captions were read where relevant; figure pixels, separate supplements, raw data and executable code were not independently inspected or reproduced."
+        "ja": "公開PDFの本文と方法、図2・4の図像と説明、別添の統計節と表S5・S7を確認しました。測定可能性の分母と経路別の要約値から再計算しました。著者表記はPubMedとCrossrefに合わせています。",
+        "en": "Read the public PDF and methods, inspected Figures 2 and 4 with captions, and checked the statistical section and Tables S5 and S7 of the supplement. Recalculated contrasts from published denominators and pathway summaries. Author names follow PubMed and Crossref."
       },
       "mentions": [
         {
@@ -4455,6 +4807,30 @@
         {
           "lang": "en",
           "url": "/history.html#dashboard"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/preservation.html#pathways"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/preservation.html#pathways"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/preservation.html#denominator"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/preservation.html#denominator"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/preservation.html#timescales"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/preservation.html#timescales"
         }
       ]
     },
@@ -5019,6 +5395,1496 @@
         {
           "lang": "en",
           "url": "/validation.html#odor-test"
+        }
+      ]
+    },
+    {
+      "id": "XU2013_ANNOTATION",
+      "title": "Computer Assisted Assembly of Connectomes from Electron Micrographs: Application to Caenorhabditis elegans",
+      "authors": [
+        "Meng Xu",
+        "Travis A. Jarrell",
+        "Yi Wang",
+        "Steven J. Cook",
+        "David H. Hall",
+        "Scott W. Emmons"
+      ],
+      "year": "2013",
+      "accessed": "2026-12-21",
+      "doi": "10.1371/journal.pone.0054050",
+      "url": "https://doi.org/10.1371/journal.pone.0054050",
+      "category": "構造・コネクトミクス",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "本文と方法、図3の図像と説明を読み、雄の後部で行った119件の二重判定と、神経細胞PVXの3回の再構成を区別しました。比較範囲は論文内の図と集計です。",
+        "en": "Read the text and methods and inspected Figure 3 with its caption. Distinguished 119 duplicate assessments in the male posterior from three reconstructions of PVX. The comparison uses the figure and summaries in the paper."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/wiring.html#proofreading"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/wiring.html#proofreading"
+        }
+      ]
+    },
+    {
+      "id": "WITVLIET2021_DEVELOPMENT",
+      "title": "Connectomes across development reveal principles of brain maturation",
+      "authors": [
+        "Daniel Witvliet",
+        "Ben Mulcahy",
+        "James K. Mitchell",
+        "Yaron Meirovitch",
+        "Daniel R. Berger",
+        "Yuelong Wu",
+        "Yufang Liu",
+        "Wan Xian Koh",
+        "Rajeev Parvathala",
+        "Douglas Holmyard",
+        "Richard L. Schalek",
+        "Nir Shavit",
+        "Andrew D. Chisholm",
+        "Jeff W. Lichtman",
+        "Aravinthan D. T. Samuel",
+        "Mei Zhen"
+      ],
+      "year": "2021",
+      "accessed": "2026-12-21",
+      "doi": "10.1038/s41586-021-03778-8",
+      "url": "https://doi.org/10.1038/s41586-021-03778-8",
+      "category": "構造・コネクトミクス",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "著者原稿の本文・方法と誌面の拡張データ図6・9の図像と説明を確認しました。著者公開の化学シナプス一覧と接続数の行列を成体2個体で突き合わせ、共有する接続を図9aと照合しました。再集計は著者の注釈から始めます。",
+        "en": "Read the author manuscript including methods and inspected published Extended Data Figures 6 and 9 with captions. Cross-checked the public chemical synapse list and count matrices in two young adults and matched shared edges to Extended Data Figure 9a. The analysis starts from published annotations."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/wiring.html#pairing"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/wiring.html#pairing"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/wiring.html#relay"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/wiring.html#relay"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/wiring.html#proofreading"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/wiring.html#proofreading"
+        }
+      ]
+    },
+    {
+      "id": "CREAMER2025_PROPAGATION",
+      "title": "Bridging the gap between the connectome and whole-brain activity in C. elegans",
+      "authors": [
+        "Matthew S. Creamer",
+        "Andrew M. Leifer",
+        "Jonathan W. Pillow"
+      ],
+      "year": "2025",
+      "accessed": "2026-12-21",
+      "doi": "10.1101/2024.09.22.614271",
+      "url": "https://www.biorxiv.org/content/10.1101/2024.09.22.614271v3",
+      "category": "同定・検証・逆問題",
+      "publication_status": "preprint",
+      "review_scope": {
+        "ja": "bioRxivの第3版（2025年9月26日）を使用しました。本文と方法、同じPDFの図1と図S5の図像と説明を読みました。Randiらの記録を使う学習群・評価群と、相関の正規化を確認しました。比較対象は論文のモデルの報告値です。",
+        "en": "Read bioRxiv v3 (26 September 2025) including methods and inspected Figures 1 and S5 with captions in the same PDF. Checked the training and test split of Randi recordings and the correlation normalization. The model comparison uses published estimates."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/wiring.html#prediction"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/wiring.html#prediction"
+        }
+      ]
+    },
+    {
+      "id": "HUANG2021_SPIKES",
+      "title": "Relationship between simultaneously recorded spiking activity and fluorescence signal in GCaMP6 transgenic mice",
+      "authors": [
+        "Lawrence Huang",
+        "Peter Ledochowitsch",
+        "Ulf Knoblich",
+        "Jérôme Lecoq",
+        "Gabe J Murphy",
+        "R Clay Reid",
+        "Saskia EJ de Vries",
+        "Christof Koch",
+        "Hongkui Zeng",
+        "Michael A Buice",
+        "Jack Waters",
+        "Lu Li"
+      ],
+      "year": "2021",
+      "accessed": "2026-12-21",
+      "doi": "10.7554/elife.51675",
+      "url": "https://doi.org/10.7554/elife.51675",
+      "category": "計測・顕微鏡",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "本文と方法、表1、図1・4の図像と説明を読みました。48細胞の採用条件、電気記録との対応、画像を間引いた条件、検出器の調整に使える情報を区別しました。サイトの再計算は次の研究で整理された時系列を使います。",
+        "en": "Read the text, methods and Table 1 and inspected Figures 1 and 4 with captions. Checked selection of 48 neurons, alignment to electrical measurements, image downsampling and information used to tune detection. The site calculations use time series curated in a subsequent study."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/recording.html#samples"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/recording.html#samples"
+        }
+      ]
+    },
+    {
+      "id": "RUPPRECHT2021_CASCADE",
+      "title": "A database and deep learning toolbox for noise-optimized, generalized spike inference from calcium imaging",
+      "authors": [
+        "Peter Rupprecht",
+        "Stefano Carta",
+        "Adrian Hoffmann",
+        "Mayumi Echizen",
+        "Antonin Blot",
+        "Alex C. Kwan",
+        "Yang Dan",
+        "Sonja B. Hofer",
+        "Kazuo Kitamura",
+        "Fritjof Helmchen",
+        "Rainer W. Friedrich"
+      ],
+      "year": "2021",
+      "accessed": "2026-12-21",
+      "doi": "10.1038/s41593-021-00895-5",
+      "url": "https://doi.org/10.1038/s41593-021-00895-5",
+      "category": "同定・検証・逆問題",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "著者原稿の本文と方法、表1のDS10〜13、図2と別添図S12の図像と説明を確認しました。公開データの発火時刻と蛍光信号を読み、DS10〜13の80記録を再集計しました。別版との比較は両方の時系列の時刻が一致する77組です。推定器は本サイトの比較用に作りました。",
+        "en": "Read the author manuscript and methods, checked DS10–13 in Table 1 and inspected Figure 2 and supplementary Figure S12 with captions. Reanalyzed published spike times and fluorescence for 80 DS10–13 recordings. Compared archive variants in 77 pairs with identical clocks and spike times. The readout is specific to this site."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/recording.html#deadline"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/recording.html#deadline"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/recording.html#samples"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/recording.html#samples"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/recording.html#loop"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/recording.html#loop"
+        }
+      ]
+    },
+    {
+      "id": "IBL2021_CHOICE",
+      "title": "Standardized and reproducible measurement of decision-making in mice",
+      "authors": [
+        "The International Brain Laboratory",
+        "Valeria Aguillon-Rodriguez",
+        "Dora Angelaki",
+        "Hannah Bayer",
+        "Niccolo Bonacchi",
+        "Matteo Carandini",
+        "Fanny Cazettes",
+        "Gaelle Chapuis",
+        "Anne K Churchland",
+        "Yang Dan",
+        "Eric Dewitt",
+        "Mayo Faulkner",
+        "Hamish Forrest",
+        "Laura Haetzel",
+        "Michael Häusser",
+        "Sonja B Hofer",
+        "Fei Hu",
+        "Anup Khanal",
+        "Christopher Krasniak",
+        "Ines Laranjeira",
+        "Zachary F Mainen",
+        "Guido Meijer",
+        "Nathaniel J Miska",
+        "Thomas D Mrsic-Flogel",
+        "Masayoshi Murakami",
+        "Jean-Paul Noel",
+        "Alejandro Pan-Vazquez",
+        "Cyrille Rossant",
+        "Joshua Sanders",
+        "Karolina Socha",
+        "Rebecca Terry",
+        "Anne E Urai",
+        "Hernando Vergara",
+        "Miles Wells",
+        "Christian J Wilson",
+        "Ilana B Witten",
+        "Lauren E Wool",
+        "Anthony M Zador"
+      ],
+      "year": "2021",
+      "accessed": "2026-12-21",
+      "doi": "10.7554/elife.63711",
+      "url": "https://doi.org/10.7554/elife.63711",
+      "category": "同定・検証・逆問題",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "訂正後の本文と方法、図4・5の図像と説明を確認しました。図4の公開表と描画コードを読み、98匹の生の選択割合と曲線から求めた差を区別しました。日付で分ける再集計には3日分がそろう96匹を使いました。",
+        "en": "Read the corrected text and methods, checked Figures 4 and 5 with captions, the Figure 4 trial table and plotting code. Distinguished empirical proportions from fitted shifts for 98 mice. Used 96 with three dates for the site’s day split."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/choices.html#switch"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/choices.html#switch"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/choices.html#distance"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/choices.html#distance"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/choices.html#protocol"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/choices.html#protocol"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/horizon.html#forecast"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/horizon.html#forecast"
+        }
+      ]
+    },
+    {
+      "id": "IBL2022_CORRECTION",
+      "title": "Correction: Standardized and reproducible measurement of decision-making in mice",
+      "authors": [
+        "International Brain Laboratory",
+        "Valeria Aguillon",
+        "Dora E Angelaki",
+        "Hannah Bayer",
+        "Niccolo Bonacchi",
+        "Matteo Carandini",
+        "Fanny Cazettes",
+        "Gaelle Chapuis",
+        "Anne K Churchland",
+        "Yang Dan",
+        "Eric Dewitt",
+        "Mayo Faulkner",
+        "Hamish Forrest",
+        "Laura Haetzel",
+        "Michael Häusser",
+        "Sonja B Hofer",
+        "Fei Hu",
+        "Anup Khanal",
+        "Christopher Krasniak",
+        "Ines Laranjeira",
+        "Zachary F Mainen",
+        "Guido Meijer",
+        "Nathaniel Miska",
+        "Thomas D Mrsic-Flogel",
+        "Masayoshi Murakami",
+        "Jean-Paul Noel",
+        "Alejandro Pan-Vazquez",
+        "Cyrille Rossant",
+        "Joshua Sanders",
+        "Karolina Socha",
+        "Rebecca Terry",
+        "Anne E Urai",
+        "Hernando Vergara",
+        "Miles Wells",
+        "Christian Wilson",
+        "Ilana B Witten",
+        "Lauren Wool",
+        "Anthony M Zador"
+      ],
+      "year": "2022",
+      "accessed": "2026-12-21",
+      "doi": "10.7554/elife.84310",
+      "url": "https://doi.org/10.7554/elife.84310",
+      "category": "同定・検証・逆問題",
+      "publication_status": "correction",
+      "review_scope": {
+        "ja": "訂正記事の全文を公開XMLで読みました。結果と方法の2か所で試行前の静止時間を400〜700ミリ秒とする訂正を、原著の現行本文と照合しました。",
+        "en": "Read the entire correction in public XML. Matched the 400–700 ms quiescent period in both Results and Methods to the current article."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/choices.html#protocol"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/choices.html#protocol"
+        }
+      ]
+    },
+    {
+      "id": "FINDLING2025_PRIOR",
+      "title": "Brain-wide representations of prior information in mouse decision-making",
+      "authors": [
+        "Charles Findling",
+        "Félix Hubert",
+        "International Brain Laboratory",
+        "Luigi Acerbi",
+        "Brandon Benson",
+        "Julius Benson",
+        "Daniel Birman",
+        "Niccolò Bonacchi",
+        "E. Kelly Buchanan",
+        "Sebastian Bruijns",
+        "Matteo Carandini",
+        "Joana A. Catarino",
+        "Gaelle A. Chapuis",
+        "Anne K. Churchland",
+        "Yang Dan",
+        "Felicia Davatolhagh",
+        "Eric E. J. DeWitt",
+        "Tatiana A. Engel",
+        "Michele Fabbri",
+        "Mayo A. Faulkner",
+        "Ila Rani Fiete",
+        "Laura Freitas-Silva",
+        "Berk Gerçek",
+        "Kenneth D. Harris",
+        "Michael Häusser",
+        "Sonja B. Hofer",
+        "Fei Hu",
+        "Julia M. Huntenburg",
+        "Anup Khanal",
+        "Chris Krasniak",
+        "Christopher Langdon",
+        "Christopher A. Langfield",
+        "Peter E. Latham",
+        "Petrina Y. P. Lau",
+        "Zach Mainen",
+        "Guido T. Meijer",
+        "Nathaniel J. Miska",
+        "Thomas D. Mrsic-Flogel",
+        "Jean-Paul Noel",
+        "Kai Nylund",
+        "Alejandro Pan-Vazquez",
+        "Liam Paninski",
+        "Jonathan Pillow",
+        "Cyrille Rossant",
+        "Noam Roth",
+        "Rylan Schaeffer",
+        "Michael Schartner",
+        "Yanliang Shi",
+        "Karolina Z. Socha",
+        "Nicholas A. Steinmetz",
+        "Karel Svoboda",
+        "Charline Tessereau",
+        "Anne E. Urai",
+        "Miles J. Wells",
+        "Steven Jon West",
+        "Matthew R. Whiteway",
+        "Olivier Winter",
+        "Ilana B. Witten",
+        "Anthony Zador",
+        "Yizi Zhang",
+        "Peter Dayan",
+        "Alexandre Pouget"
+      ],
+      "year": "2025",
+      "accessed": "2026-12-21",
+      "doi": "10.1038/s41586-025-09226-1",
+      "url": "https://doi.org/10.1038/s41586-025-09226-1",
+      "category": "記憶・可塑性",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "本文と方法、図1・4、拡張データ図1・13の図像と説明、別添の1.1.2・1.1.3節を確認しました。セッション単位のモデル比較、履歴の減衰、切り替え後の正答率を区別しました。サイトでは行動表に別のモデルを当てはめました。",
+        "en": "Read the text and methods, inspected Figures 1 and 4 and Extended Data Figures 1 and 13 with captions and checked Supplementary Information §§1.1.2–1.1.3. Distinguished session-level model comparison, decay of history and recovery of accuracy after a reversal. The site fits a different model to the behaviour table."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/choices.html#switch"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/choices.html#switch"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/choices.html#protocol"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/choices.html#protocol"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/horizon.html#method"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/horizon.html#method"
+        }
+      ]
+    },
+    {
+      "id": "IBL2025_BWM",
+      "title": "A brain-wide map of neural activity during complex behaviour",
+      "authors": [
+        "International Brain Laboratory",
+        "Dora Angelaki",
+        "Brandon Benson",
+        "Julius Benson",
+        "Daniel Birman",
+        "Niccolò Bonacchi",
+        "Kcénia Bougrova",
+        "Sebastian A. Bruijns",
+        "Matteo Carandini",
+        "Joana A. Catarino",
+        "Gaelle A. Chapuis",
+        "Anne K. Churchland",
+        "Yang Dan",
+        "Felicia Davatolhagh",
+        "Peter Dayan",
+        "Eric EJ DeWitt",
+        "Tatiana A. Engel",
+        "Michele Fabbri",
+        "Mayo Faulkner",
+        "Ila Rani Fiete",
+        "Charles Findling",
+        "Laura Freitas-Silva",
+        "Berk Gerçek",
+        "Kenneth D. Harris",
+        "Michael Häusser",
+        "Sonja B. Hofer",
+        "Fei Hu",
+        "Félix Hubert",
+        "Julia M. Huntenburg",
+        "Anup Khanal",
+        "Christopher S. Krasniak",
+        "Christopher Langdon",
+        "Christopher Langfield",
+        "Petrina Y. P. Lau",
+        "Zachary F. Mainen",
+        "Guido T. Meijer",
+        "Nathaniel J. Miska",
+        "Thomas D. Mrsic-Flogel",
+        "Jean-Paul Noel",
+        "Kai Nylund",
+        "Alejandro Pan-Vazquez",
+        "Liam Paninski",
+        "Alexandre Pouget",
+        "Cyrille Rossant",
+        "Noam Roth",
+        "Rylan Schaeffer",
+        "Michael Schartner",
+        "Yanliang Shi",
+        "Karolina Z. Socha",
+        "Nicholas A. Steinmetz",
+        "Karel Svoboda",
+        "Anne E. Urai",
+        "Miles J. Wells",
+        "Steven J. West",
+        "Matthew R. Whiteway",
+        "Olivier Winter",
+        "Ilana B. Witten"
+      ],
+      "year": "2025",
+      "accessed": "2026-12-21",
+      "doi": "10.1038/s41586-025-09235-0",
+      "url": "https://doi.org/10.1038/s41586-025-09235-0",
+      "category": "計測・顕微鏡",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "本文と方法、図1の図像と説明、別添表1を確認しました。公開版の行動表と記録一覧から699挿入・459セッション・139匹を照合しました。33匹は個体別のセッション表でも照合しました。再解析は行動の予測を扱います。",
+        "en": "Read the text and methods and inspected Figure 1 with its caption and Supplementary Table 1. Checked 699 insertions, 459 sessions and 139 mice against released behavioural trials and the session manifest. Checked individual session tables for 33 mice. Site reanalysis concerns behavioural prediction."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/choices.html#switch"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/choices.html#switch"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/choices.html#distance"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/choices.html#distance"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/choices.html#protocol"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/choices.html#protocol"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/horizon.html#body"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/horizon.html#body"
+        }
+      ]
+    },
+    {
+      "id": "GARROOD2026_EM",
+      "title": "Cryopreservation of aldehyde-fixed whole brains",
+      "authors": [
+        "Macy Garrood",
+        "Alicia Keberle",
+        "Andria Slaughter",
+        "Allison Sowa",
+        "Emma L. Thorn",
+        "Claudia De Sanctis",
+        "Kurt Farrell",
+        "John F. Crary",
+        "Andrew T. McKenzie"
+      ],
+      "year": "2026",
+      "accessed": "2026-12-22",
+      "doi": "10.1371/journal.pone.0344932",
+      "url": "https://doi.org/10.1371/journal.pone.0344932",
+      "category": "保存・生体状態",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "本文と方法、図1・4の画像と説明と別添S4を確認しました。公開された採点表と著者のRコードの集計法を読み、改訂条件の画像166枚を独自のコードで再集計しました。対象はイヌ1頭の12標本です。ヒト3人のCT測定と区別しました。",
+        "en": "Read the text and methods, inspected Figures 1 and 4 with captions and supplement S4. Used the published ratings and checked the aggregation in the R code. Recomputed scores independently for 166 images of 12 specimens from one dog in the refined arm. Distinguished these from CT measurements in three human brains."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/preservation.html#images"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/preservation.html#images"
+        }
+      ]
+    },
+    {
+      "id": "TAMADA2020_SPINES",
+      "title": "Ultrastructural comparison of dendritic spine morphology preserved with cryo and chemical fixation",
+      "authors": [
+        "Hiromi Tamada",
+        "Jerome Blanc",
+        "Natalya Korogod",
+        "Carl CH Petersen",
+        "Graham W Knott"
+      ],
+      "year": "2020",
+      "accessed": "2026-12-22",
+      "doi": "10.7554/elife.56384",
+      "url": "https://doi.org/10.7554/elife.56384",
+      "category": "構造・コネクトミクス",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "本文・方法と図2・5の図像と説明を確認しました。図2の長さと断面積から266個の頸部抵抗を計算し、図5の公開値と1個ずつ照合しました。本サイトの並べ替えと電圧固定の例は追加の仮定に基づきます。",
+        "en": "Read the text and methods and inspected Figures 2 and 5 with captions. Computed 266 neck resistances from Figure 2 lengths and areas, matching them individually against Figure 5 source data. The permutations and voltage-clamp example add site assumptions."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/spines.html#shape"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/spines.html#shape"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/spines.html#paired"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/spines.html#paired"
+        }
+      ]
+    },
+    {
+      "id": "KOROGOD2015_FIXATION",
+      "title": "Ultrastructural analysis of adult mouse neocortex comparing aldehyde perfusion with cryo fixation",
+      "authors": [
+        "Natalya Korogod",
+        "Carl CH Petersen",
+        "Graham W Knott"
+      ],
+      "year": "2015",
+      "accessed": "2026-12-22",
+      "doi": "10.7554/elife.05793",
+      "url": "https://doi.org/10.7554/elife.05793",
+      "category": "保存・生体状態",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "本文・方法と図1・2・5の図像と説明を確認しました。対応する三つのデータ表から皮質の寸法と区画、シナプス密度と近傍膜までの距離、距離帯ごとの小胞密度を再集計しました。集計行と明細の違いを本文で示しました。",
+        "en": "Read the text and methods and inspected Figures 1, 2 and 5 with captions. Recalculated cortical dimensions and compartments, synaptic density, gaps to the nearest membrane and vesicle densities by distance bin from their three source workbooks. The note distinguishes row means from summary cells."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/spacing.html#bulk"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/spacing.html#bulk"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/spacing.html#neighbours"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/spacing.html#neighbours"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/spacing.html#vesicles"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/spacing.html#vesicles"
+        }
+      ]
+    },
+    {
+      "id": "IDZIAK2023_PAIRED",
+      "title": "The Impact of Chemical Fixation on the Microanatomy of Mouse Organotypic Hippocampal Slices",
+      "authors": [
+        "Agata Idziak",
+        "V. V. G. Krishna Inavalli",
+        "Stéphane Bancelin",
+        "Misa Arizono",
+        "U. Valentin Nägerl"
+      ],
+      "year": "2023",
+      "accessed": "2026-12-22",
+      "doi": "10.1523/eneuro.0104-23.2023",
+      "url": "https://doi.org/10.1523/eneuro.0104-23.2023",
+      "category": "保存・生体状態",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "本文と方法、表1、図2・4の図像と説明を確認しました。培養海馬切片で同じ標本の固定前後を比較する条件と、頸部で測る位置による違いを読み取りました。値は著者の報告です。",
+        "en": "Read the text, methods and Table 1 and inspected Figures 2 and 4 with captions. Checked within-sample comparisons before and after fixation of organotypic hippocampal slices and the location of neck measurements. Values follow the authors’ report."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/spines.html#paired"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/spines.html#paired"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/spacing.html#test"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/spacing.html#test"
+        }
+      ]
+    },
+    {
+      "id": "WILCZOK2026_RNA",
+      "title": "Selective under-representation of transcripts encoding membrane-integrated architectures following neural tissue vitrification",
+      "authors": [
+        "Dominika Wilczok",
+        "Qian Long",
+        "Zhuoan Huang",
+        "Joseph Kangas",
+        "Yewei Liu",
+        "Minyan Wang",
+        "Ferdinand Kappes"
+      ],
+      "year": "2026",
+      "accessed": "2026-12-22",
+      "doi": "10.1016/j.bbrep.2026.102782",
+      "url": "https://doi.org/10.1016/j.bbrep.2026.102782",
+      "category": "保存・生体状態",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "本文と方法、図3・7の図像と説明、別添の品質管理図S1〜S6の概観と説明を確認しました。GSE325022の2表の18列を遺伝子記号で対応付け、脳領域間の相対量を集計しました。3匹の組織を混ぜた後の反復測定です。",
+        "en": "Read the text and methods and inspected Figures 3 and 7 with captions. Reviewed the overview and captions of supplementary quality plots S1–S6. Matched genes by symbol across 18 columns of two GSE325022 count tables to compare regional contrasts. Measurements were repeated after pooling tissue from three mice."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/regions.html#contrast"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/regions.html#contrast"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/regions.html#technical"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/regions.html#technical"
+        }
+      ]
+    },
+    {
+      "id": "LIN2025_RETENTION",
+      "title": "Artificial hibernation uncovers distinct synaptic engram architecture for memory retention",
+      "authors": [
+        "YJ Lin",
+        "A Takahashi-Nakazato",
+        "K Tsutsumi",
+        "T Takahashi",
+        "D Mercier",
+        "H Ashitomi",
+        "MC Chiang",
+        "M Haberl",
+        "M Uytiepo",
+        "A Maximov",
+        "Y Makino",
+        "T Nemoto",
+        "R Enoki",
+        "A Hirano",
+        "K Soga",
+        "S Looprasertkul",
+        "N Ohno",
+        "Y Kubota",
+        "T Sakurai",
+        "KZ Tanaka"
+      ],
+      "year": "2025",
+      "accessed": "2026-12-22",
+      "doi": "10.64898/2025.12.09.692927",
+      "url": "https://www.biorxiv.org/content/10.64898/2025.12.09.692927v1",
+      "category": "記憶・可塑性",
+      "publication_status": "preprint",
+      "review_scope": {
+        "ja": "bioRxiv第1版（2025年12月11日）の本文と図1〜5の図像・説明を確認しました。別添の方法では場所細胞の対応、樹状突起棘の追跡、光学像と電子顕微鏡像の照合、統計を読みました。計算にはこの版の図5Mの割合と標本数を使いました。",
+        "en": "Read the main text of bioRxiv v1 (11 December 2025) and viewed Figures 1–5 with their captions. Reviewed supplementary methods for cell matching, spine tracking, correlative microscopy and statistics. Calculations use percentages and sample sizes from panel 5M of this version."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/retention.html#sites"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/retention.html#sites"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/retention.html#partners"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/retention.html#partners"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/retention.html#weights"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/retention.html#weights"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/retention.html#recall"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/retention.html#recall"
+        }
+      ]
+    },
+    {
+      "id": "ZAKI2025_LINKING",
+      "title": "Offline ensemble co-reactivation links memories across days",
+      "authors": [
+        "Yosif Zaki",
+        "Zachary T. Pennington",
+        "Denisse Morales-Rodriguez",
+        "Madeline E. Bacon",
+        "BumJin Ko",
+        "Taylor R. Francisco",
+        "Alexa R. LaBanca",
+        "Patlapa Sompolpong",
+        "Zhe Dong",
+        "Sophia Lamsifer",
+        "Hung-Tu Chen",
+        "Simón Carrillo Segura",
+        "Zoé Christenson Wick",
+        "Alcino J. Silva",
+        "Kanaka Rajan",
+        "Matthijs van der Meer",
+        "André Fenton",
+        "Tristan Shuman",
+        "Denise J. Cai"
+      ],
+      "year": "2025",
+      "accessed": "2026-12-22",
+      "doi": "10.1038/s41586-024-08168-4",
+      "url": "https://doi.org/10.1038/s41586-024-08168-4",
+      "category": "記憶・可塑性",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "2024年オンライン、2025年巻号。本文と方法、図1・4〜6と拡張データ図9A〜Cの図像・説明を確認しました。著者公開の図1e〜g・4e・5c・拡張データ図9b・cのCSVを照合しました。解析の入力は図の集計値です。",
+        "en": "Online in 2024, in the 2025 volume. Read the main text and methods. Inspected Figures 1 and 4–6 and Extended Data Figure 9A–C with captions. Matched figure-level CSVs for 1e–g, 4e, 5c and Extended Data 9b,c from the authors’ repository."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/linking.html#observations"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/linking.html#observations"
+        }
+      ]
+    },
+    {
+      "id": "RHODES2020_REALTIME",
+      "title": "Real-time cortical simulation on neuromorphic hardware",
+      "authors": [
+        "Oliver Rhodes",
+        "Luca Peres",
+        "Andrew G. D. Rowley",
+        "Andrew Gait",
+        "Luis A. Plana",
+        "Christian Brenninkmeijer",
+        "Steve B. Furber"
+      ],
+      "year": "2020",
+      "accessed": "2026-12-22",
+      "doi": "10.1098/rsta.2019.0160",
+      "url": "https://doi.org/10.1098/rsta.2019.0160",
+      "category": "シミュレーション・計算基盤",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "2019年オンライン、2020年巻号。本文と方法、図8・9の図像と説明、表1と脚注を確認しました。表の電力量とイベント数から、装置全体と待機時からの差を換算しました。",
+        "en": "Online in 2019, in the 2020 volume. Read the text and methods and inspected Figures 8 and 9 with captions and Table 1 with its footnote. Recalculated total and above-idle energy per event from the displayed values."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/power.html#deadline"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/power.html#deadline"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/power.html#energy"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/power.html#energy"
+        }
+      ]
+    },
+    {
+      "id": "KURTH2022_SUBREAL",
+      "title": "Sub-realtime simulation of a neuronal network of natural density",
+      "authors": [
+        "Anno C Kurth",
+        "Johanna Senk",
+        "Dennis Terhorst",
+        "Justin Finnerty",
+        "Markus Diesmann"
+      ],
+      "year": "2022",
+      "accessed": "2026-12-22",
+      "doi": "10.1088/2634-4386/ac55fc",
+      "url": "https://doi.org/10.1088/2634-4386/ac55fc",
+      "category": "シミュレーション・計算基盤",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "本文と方法、図1の図像と説明、表1・2を確認しました。表1の4回分の所要時間を使い、準備の時間を仮定して完了時刻を比較しました。Zenodo 5637375の図1用データから、1台での時間193条件と100秒のログ・電力記録3組を再集計しました。著者の作図コードと読み合わせました。",
+        "en": "Read the text and methods and inspected Figure 1 with caption and Tables 1 and 2. Used the four-run elapsed times from Table 1 to compare completion under assumed setup times. Checked the plotting code and reanalyzed 193 single-node timing records and three sets of 100 s logs and power readings for Figure 1 from Zenodo 5637375."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/power.html#branches"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/power.html#branches"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/runtime.html#ten"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/runtime.html#ten"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/runtime.html#long"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/runtime.html#long"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/runtime.html#meter"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/runtime.html#meter"
+        }
+      ]
+    },
+    {
+      "id": "LIN2024_NETWORK",
+      "title": "Network statistics of the whole-brain connectome of Drosophila",
+      "authors": [
+        "Albert Lin",
+        "Runzhe Yang",
+        "Sven Dorkenwald",
+        "Arie Matsliah",
+        "Amy R. Sterling",
+        "Philipp Schlegel",
+        "Szi-chieh Yu",
+        "Claire E. McKellar",
+        "Marta Costa",
+        "Katharina Eichler",
+        "Alexander Shakeel Bates",
+        "Nils Eckstein",
+        "Jan Funke",
+        "Gregory S. X. E. Jefferis",
+        "Mala Murthy"
+      ],
+      "year": "2024",
+      "accessed": "2026-12-22",
+      "doi": "10.1038/s41586-024-07968-y",
+      "url": "https://doi.org/10.1038/s41586-024-07968-y",
+      "category": "構造・コネクトミクス",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "本文・方法と図1・5、拡張データ図1の図像・説明、拡張データ表2を確認しました。原著の主な解析はv630です。v783はZenodo 10676866の校正済み細胞番号と領域別接続表を集計しました。",
+        "en": "Read the text and methods. Inspected Figures 1 and 5 and Extended Data Figure 1 with captions, plus Extended Data Table 2. The main analyses used v630. For v783 we aggregated proofread IDs and connections by neuropil from Zenodo 10676866."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/flydata.html#match"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/flydata.html#match"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/flydata.html#versions"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/flydata.html#versions"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/identity.html#precision"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/identity.html#precision"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/traffic.html#map"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/traffic.html#map"
+        }
+      ]
+    },
+    {
+      "id": "FERNANDEZ2019_SPARSE",
+      "title": "Communication Sparsity in Distributed Spiking Neural Network Simulations to Improve Scalability",
+      "authors": [
+        "Carlos Fernandez-Musoles",
+        "Daniel Coca",
+        "Paul Richmond"
+      ],
+      "year": "2019",
+      "accessed": "2026-12-22",
+      "doi": "10.3389/fninf.2019.00019",
+      "url": "https://doi.org/10.3389/fninf.2019.00019",
+      "category": "シミュレーション・計算基盤",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "本文・方法、図3・4・7・10の図像と説明を確認しました。発火元ごとに必要な宛先を数える考え方を参照し、本サイトで別の配線と配置に適用しました。",
+        "en": "Read the text and methods and inspected Figures 3, 4, 7 and 10 with captions. We adapted the per-source destination count to another wiring diagram and different allocation rules."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/traffic.html#unit"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/traffic.html#unit"
+        }
+      ]
+    },
+    {
+      "id": "YU2025_SYN",
+      "title": "New Synapse Detection in the Whole-Brain Connectome of Drosophila",
+      "authors": [
+        "Szi-Chieh Yu",
+        "J. Alexander Bae",
+        "Arie Matsliah",
+        "Sven Dorkenwald",
+        "Jay Gager",
+        "James Hebditch",
+        "Ben Silverman",
+        "Kyle Patrick Willie",
+        "Ryan Willie",
+        "Austin T Burke",
+        "Thomas Macrina",
+        "Sebastian Seung",
+        "Mala Murthy"
+      ],
+      "year": "2025",
+      "accessed": "2026-12-22",
+      "doi": "10.1101/2025.07.11.664377",
+      "url": "https://www.biorxiv.org/content/10.1101/2025.07.11.664377v1",
+      "category": "構造・コネクトミクス",
+      "publication_status": "preprint",
+      "review_scope": {
+        "ja": "bioRxiv第1版（2025年7月17日）の本文、方法、図1〜3・5の図像と説明を確認しました。図5と10頁本文の数値を12頁の行定義と照合しました。Codexのv783で細胞表と2検出法の接続表各2件を集計しました。",
+        "en": "Read the text and methods of bioRxiv v1 (17 July 2025). Viewed Figures 1–3 and 5 with captions. Checked the counts in Figure 5 and the text on page 10 against the row definition on page 12. Aggregated the cell list and two tables per detector from Codex v783."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/redetection.html#check"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/redetection.html#check"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/redetection.html#units"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/redetection.html#units"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/transfer.html#detectors"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/transfer.html#detectors"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/calibration.html#fit"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/calibration.html#fit"
+        }
+      ]
+    },
+    {
+      "id": "DORKENWALD2022_FLYWIRE",
+      "title": "FlyWire: online community for whole-brain connectomics",
+      "authors": [
+        "Sven Dorkenwald",
+        "Claire E. McKellar",
+        "Thomas Macrina",
+        "Nico Kemnitz",
+        "Kisuk Lee",
+        "Ran Lu",
+        "Jingpeng Wu",
+        "Sergiy Popovych",
+        "Eric Mitchell",
+        "Barak Nehoran",
+        "Zhen Jia",
+        "J. Alexander Bae",
+        "Shang Mu",
+        "Dodam Ih",
+        "Manuel Castro",
+        "Oluwaseun Ogedengbe",
+        "Akhilesh Halageri",
+        "Kai Kuehner",
+        "Amy R. Sterling",
+        "Zoe Ashwood",
+        "Jonathan Zung",
+        "Derrick Brittain",
+        "Forrest Collman",
+        "Casey Schneider-Mizell",
+        "Chris Jordan",
+        "William Silversmith",
+        "Christa Baker",
+        "David Deutsch",
+        "Lucas Encarnacion-Rivera",
+        "Sandeep Kumar",
+        "Austin Burke",
+        "Doug Bland",
+        "Jay Gager",
+        "James Hebditch",
+        "Selden Koolman",
+        "Merlin Moore",
+        "Sarah Morejohn",
+        "Ben Silverman",
+        "Kyle Willie",
+        "Ryan Willie",
+        "Szi-chieh Yu",
+        "Mala Murthy",
+        "H. Sebastian Seung"
+      ],
+      "year": "2022",
+      "accessed": "2026-12-22",
+      "doi": "10.1038/s41592-021-01330-0",
+      "url": "https://doi.org/10.1038/s41592-021-01330-0",
+      "category": "構造・コネクトミクス",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "PMCの著者原稿で本文・方法、図3・5と拡張データ図6の図像・説明を確認しました。著者の図用ノート2件を読み、同じ版の分割処理時間、細胞ごとの編集量、体積と接点の対応を再集計しました。",
+        "en": "Read the text and methods of the PMC author manuscript and inspected Figures 3 and 5 and Extended Data Figure 6 with captions. Read both figure notebooks and reanalysed the split timings, edit sizes and per-cell voxel and synapse counts in the same release."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/proofreading.html#measure"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/proofreading.html#measure"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/proofreading.html#edits"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/proofreading.html#edits"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/proofreading.html#fast"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/proofreading.html#fast"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/edittime.html#parts"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/edittime.html#parts"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/edittime.html#size"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/edittime.html#size"
+        }
+      ]
+    },
+    {
+      "id": "MARKOV2021_FEEDBACK",
+      "title": "A cerebellar internal model calibrates a feedback controller involved in sensorimotor control",
+      "authors": [
+        "Daniil A. Markov",
+        "Luigi Petrucco",
+        "Andreas M. Kist",
+        "Ruben Portugues"
+      ],
+      "year": "2021",
+      "accessed": "2026-12-22",
+      "doi": "10.1038/s41467-021-26988-0",
+      "url": "https://doi.org/10.1038/s41467-021-26988-0",
+      "category": "同定・検証・逆問題",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "本文・方法、図2・4・5と別添補足図1の図像・説明を確認しました。図2・4・5の元表を再集計しました。Zenodoの係数と実装1.1の該当部を照合し、100匹に対応する制御器の出力を再計算しました。モデルを途中で再開する試験、個体間の入れ替え、集団をまたぐ予測は本サイトの解析です。",
+        "en": "Read the text and methods and inspected Figures 2, 4 and 5 and separate Supplementary Figure 1 with captions. Reanalysed the respective main figure tables. Checked fitted parameters and relevant code in Zenodo v1.1 and recomputed outputs from 100 controllers. Restarts, swaps and cross-cohort forecasts are site analyses."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/feedback.html#clock"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/feedback.html#clock"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/feedback.html#fish"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/feedback.html#fish"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/matching.html#swap"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/matching.html#swap"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/matching.html#next"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/matching.html#next"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/bouts.html#split"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/bouts.html#split"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/adaptation.html#history"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/adaptation.html#history"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/adaptation.html#difference"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/adaptation.html#difference"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/future.html#design"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/future.html#design"
+        }
+      ]
+    },
+    {
+      "id": "DING2025_WIRING",
+      "title": "Functional connectomics reveals general wiring rule in mouse visual cortex",
+      "authors": [
+        "Zhuokun Ding",
+        "Paul G. Fahey",
+        "Stelios Papadopoulos",
+        "Eric Y. Wang",
+        "Brendan Celii",
+        "Christos Papadopoulos",
+        "Andersen Chang",
+        "Alexander B. Kunin",
+        "Dat Tran",
+        "Jiakun Fu",
+        "Zhiwei Ding",
+        "Saumil Patel",
+        "Lydia Ntanavara",
+        "Rachel Froebe",
+        "Kayla Ponder",
+        "Taliah Muhammad",
+        "J. Alexander Bae",
+        "Agnes L. Bodor",
+        "Derrick Brittain",
+        "JoAnn Buchanan",
+        "Daniel J. Bumbarger",
+        "Manuel A. Castro",
+        "Erick Cobos",
+        "Sven Dorkenwald",
+        "Leila Elabbady",
+        "Akhilesh Halageri",
+        "Zhen Jia",
+        "Chris Jordan",
+        "Dan Kapner",
+        "Nico Kemnitz",
+        "Sam Kinn",
+        "Kisuk Lee",
+        "Kai Li",
+        "Ran Lu",
+        "Thomas Macrina",
+        "Gayathri Mahalingam",
+        "Eric Mitchell",
+        "Shanka Subhra Mondal",
+        "Shang Mu",
+        "Barak Nehoran",
+        "Sergiy Popovych",
+        "Casey M. Schneider-Mizell",
+        "William Silversmith",
+        "Marc Takeno",
+        "Russel Torres",
+        "Nicholas L. Turner",
+        "William Wong",
+        "Jingpeng Wu",
+        "Wenjing Yin",
+        "Szi-chieh Yu",
+        "Dimitri Yatsenko",
+        "Emmanouil Froudarakis",
+        "Fabian Sinz",
+        "Krešimir Josić",
+        "Robert Rosenbaum",
+        "H. Sebastian Seung",
+        "Forrest Collman",
+        "Nuno Maçarico da Costa",
+        "R. Clay Reid",
+        "Edgar Y. Walker",
+        "Xaq Pitkow",
+        "Jacob Reimer",
+        "Andreas S. Tolias"
+      ],
+      "year": "2025",
+      "accessed": "2026-12-22",
+      "doi": "10.1038/s41586-025-08840-3",
+      "url": "https://doi.org/10.1038/s41586-025-08840-3",
+      "category": "構造・コネクトミクス",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "保存した論文の本文・方法を読み、図2・3・5と拡張データ図3の図像と説明を確認しました。別添の表1・2・21・22、対応する説明、図5cの著者コードを照合しました。版1507の領域・校正・接続情報との対応、実測応答の補完は本サイトの解析です。",
+        "en": "Read the article and methods. Examined Figs. 2, 3 and 5 and Extended Data Fig. 3 with their captions. Checked Supplementary Tables 1, 2, 21 and 22, their descriptions and the author code for Fig. 5c. Mapping to v1507 regions, proofreading and synapse data and imputing recorded responses are site analyses."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/progress.html#visual-cortex-wiring"
+        },
+        {
+          "lang": "en",
+          "url": "/progress.html#visual-cortex-wiring"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/targets.html#steps"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/targets.html#steps"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/targets.html#ensemble"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/targets.html#ensemble"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/partners.html#records"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/partners.html#records"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/sampling.html#curve"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/sampling.html#curve"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/across.html#exchange"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/across.html#exchange"
+        }
+      ]
+    },
+    {
+      "id": "COSSELL2015_STRENGTH",
+      "title": "Functional organization of excitatory synaptic strength in primary visual cortex",
+      "authors": [
+        "Lee Cossell",
+        "Maria Florencia Iacaruso",
+        "Dylan R. Muir",
+        "Rachael Houlton",
+        "Elie N. Sader",
+        "Ho Ko",
+        "Sonja B. Hofer",
+        "Thomas D. Mrsic-Flogel"
+      ],
+      "year": "2015",
+      "accessed": "2026-12-23",
+      "doi": "10.1038/nature14182",
+      "url": "https://doi.org/10.1038/nature14182",
+      "category": "同定・検証・逆問題",
+      "publication_status": "peer_reviewed",
+      "review_scope": {
+        "ja": "PMC著者版（PMC4843963）の本文・方法と図1の説明で、細胞の再同定、記録法、結合の分母と電位差の測定を確認しました。図像・元記録は再解析していません。",
+        "en": "Checked the PMC author manuscript (PMC4843963), including methods, results and the Fig. 1 caption, for cell matching, paired recordings, the connection denominator and potential amplitudes. Figure images and original recordings were not reanalysed."
+      },
+      "mentions": [
+        {
+          "lang": "ja",
+          "url": "/ja/progress.html#visual-cortex-wiring"
+        },
+        {
+          "lang": "en",
+          "url": "/progress.html#visual-cortex-wiring"
         }
       ]
     }

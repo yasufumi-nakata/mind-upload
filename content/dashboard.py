@@ -9,6 +9,7 @@ from pathlib import Path
 import runpy
 _plan = runpy.run_path(str(Path(__file__).with_name("research_plan.py")))
 TASK_IDS = _plan["TASK_IDS"]
+_notes = runpy.run_path(str(Path(__file__).with_name("experiments") / "routes.py"))
 STAGES = _plan["STAGES"]
 
 DOMAINS = [{'key': 'structure',
@@ -201,7 +202,8 @@ def status_grid(lang, detail=False):
         if detail:
             parts.append('<details><summary>'+('残る主要課題 2件' if n==0 else 'Two major remaining tasks')+'</summary><ol class="remaining-tasks">')
             for task_id,t in zip(TASK_IDS[d['key']],d['tasks']):
-                parts.append(f'<li id="{task_id}"><span class="task-id">{task_id}</span> {t[n]}</li>')
+                note = ' ' + _notes['note_link'](task_id, lang) if task_id in _notes['NOTES'] else ''
+                parts.append(f'<li id="{task_id}"><span class="task-id">{task_id}</span> {t[n]}{note}</li>')
             parts.append('</ol></details>')
         parts.append('<p class="status-next"><b>'+('次の一歩' if n==0 else 'Next step')+'</b> '+d['next'][n]+'</p></article>')
     parts.append('</div>')

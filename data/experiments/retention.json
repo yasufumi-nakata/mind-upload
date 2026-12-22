@@ -1,0 +1,161 @@
+{
+  "source": "10.64898/2025.12.09.692927 v1 Fig. 5M",
+  "fields": [
+    "spines_on_multi_synaptic_boutons",
+    "spines",
+    "mice"
+  ],
+  "clustered": [
+    4,
+    12,
+    2
+  ],
+  "random": [
+    2,
+    60,
+    3
+  ],
+  "fisher_spines": 0.005917821699061031,
+  "equal_mouse_sensitivity": [
+    {
+      "max_sample_ratio": 1,
+      "clustered": {
+        "lo_pct": 33.333333333333336,
+        "hi_pct": 33.333333333333336,
+        "example_lo": [
+          "0/6",
+          "4/6"
+        ],
+        "example_hi": [
+          "4/6",
+          "0/6"
+        ],
+        "feasible_allocations": 5
+      },
+      "random": {
+        "lo_pct": 3.3333333333333335,
+        "hi_pct": 3.3333333333333335,
+        "example_lo": [
+          "0/20",
+          "0/20",
+          "2/20"
+        ],
+        "example_hi": [
+          "2/20",
+          "0/20",
+          "0/20"
+        ],
+        "feasible_allocations": 6
+      },
+      "difference_pp": [
+        30.000000000000004,
+        30.000000000000004
+      ]
+    },
+    {
+      "max_sample_ratio": 2,
+      "clustered": {
+        "lo_pct": 25.0,
+        "hi_pct": 50.0,
+        "example_lo": [
+          "0/4",
+          "4/8"
+        ],
+        "example_hi": [
+          "4/4",
+          "0/8"
+        ],
+        "feasible_allocations": 25
+      },
+      "random": {
+        "lo_pct": 2.2222222222222223,
+        "hi_pct": 5.555555555555555,
+        "example_lo": [
+          "0/15",
+          "0/15",
+          "2/30"
+        ],
+        "example_hi": [
+          "2/12",
+          "0/24",
+          "0/24"
+        ],
+        "feasible_allocations": 1140
+      },
+      "difference_pp": [
+        19.444444444444443,
+        47.77777777777778
+      ]
+    },
+    {
+      "max_sample_ratio": 4,
+      "clustered": {
+        "lo_pct": 22.22222222222222,
+        "hi_pct": 55.55555555555556,
+        "example_lo": [
+          "0/3",
+          "4/9"
+        ],
+        "example_hi": [
+          "3/3",
+          "1/9"
+        ],
+        "feasible_allocations": 33
+      },
+      "random": {
+        "lo_pct": 1.6666666666666667,
+        "hi_pct": 9.523809523809524,
+        "example_lo": [
+          "0/10",
+          "0/10",
+          "2/40"
+        ],
+        "example_hi": [
+          "2/7",
+          "0/28",
+          "0/25"
+        ],
+        "feasible_allocations": 3678
+      },
+      "difference_pp": [
+        12.698412698412698,
+        53.88888888888889
+      ]
+    },
+    {
+      "max_sample_ratio": null,
+      "clustered": {
+        "lo_pct": 18.181818181818183,
+        "hi_pct": 63.63636363636363,
+        "example_lo": [
+          "0/1",
+          "4/11"
+        ],
+        "example_hi": [
+          "3/11",
+          "1/1"
+        ],
+        "feasible_allocations": 43
+      },
+      "random": {
+        "lo_pct": 1.1494252873563218,
+        "hi_pct": 66.66666666666667,
+        "example_lo": [
+          "0/1",
+          "0/1",
+          "2/58"
+        ],
+        "example_hi": [
+          "1/1",
+          "1/1",
+          "0/58"
+        ],
+        "feasible_allocations": 10092
+      },
+      "difference_pp": [
+        -48.484848484848484,
+        62.48693834900731
+      ]
+    }
+  ]
+}

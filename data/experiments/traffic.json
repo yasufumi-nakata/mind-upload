@@ -1,0 +1,394 @@
+{
+  "neurons": 139255,
+  "assignment": {
+    "by_outputs": 138000,
+    "by_inputs": 635,
+    "other": 620
+  },
+  "results": [
+    {
+      "minimum": 1,
+      "groups": 2,
+      "directed_pairs": 15091983,
+      "active_senders": 138005,
+      "cells": {
+        "crossing_edges": 5125633,
+        "recipients": 131449,
+        "peak_incoming": 7662490,
+        "peak_work": 7732117,
+        "peak_over_mean": 1.015297,
+        "max_cells": 69628,
+        "max_recipients": 66543,
+        "random_same_sizes": {
+          "crossing_edges": 7546045.688298,
+          "recipients": 136407.228215
+        }
+      },
+      "work": {
+        "crossing_edges": 5041638,
+        "recipients": 132243,
+        "peak_incoming": 7546996,
+        "peak_work": 7615632,
+        "peak_over_mean": 1.000002,
+        "max_cells": 70645,
+        "max_recipients": 67484,
+        "random_same_sizes": {
+          "crossing_edges": 7544434.202222,
+          "recipients": 136405.802107
+        }
+      }
+    },
+    {
+      "minimum": 1,
+      "groups": 4,
+      "directed_pairs": 15091983,
+      "active_senders": 138005,
+      "cells": {
+        "crossing_edges": 6471952,
+        "recipients": 318132,
+        "peak_incoming": 4560235,
+        "peak_work": 4595049,
+        "peak_over_mean": 1.206743,
+        "max_cells": 34814,
+        "max_recipients": 86530,
+        "random_same_sizes": {
+          "crossing_edges": 11319068.532448,
+          "recipients": 400307.166735
+        }
+      },
+      "work": {
+        "crossing_edges": 6409479,
+        "recipients": 311479,
+        "peak_incoming": 3782237,
+        "peak_work": 3807878,
+        "peak_over_mean": 1.000018,
+        "max_cells": 45004,
+        "max_recipients": 92436,
+        "random_same_sizes": {
+          "crossing_edges": 11168216.092232,
+          "recipients": 399707.391426
+        }
+      }
+    },
+    {
+      "minimum": 1,
+      "groups": 8,
+      "directed_pairs": 15091983,
+      "active_senders": 138005,
+      "cells": {
+        "crossing_edges": 8377610,
+        "recipients": 572174,
+        "peak_incoming": 3088240,
+        "peak_work": 3105647,
+        "peak_over_mean": 1.631199,
+        "max_cells": 17407,
+        "max_recipients": 88242,
+        "random_same_sizes": {
+          "crossing_edges": 13205579.954522,
+          "recipients": 906873.518386
+        }
+      },
+      "work": {
+        "crossing_edges": 8182564,
+        "recipients": 564195,
+        "peak_incoming": 1892471,
+        "peak_work": 1904074,
+        "peak_over_mean": 1.000089,
+        "max_cells": 23415,
+        "max_recipients": 92361,
+        "random_same_sizes": {
+          "crossing_edges": 13067725.592586,
+          "recipients": 903423.396243
+        }
+      }
+    },
+    {
+      "minimum": 1,
+      "groups": 16,
+      "directed_pairs": 15091983,
+      "active_senders": 138005,
+      "cells": {
+        "crossing_edges": 9917227,
+        "recipients": 931088,
+        "peak_incoming": 1581773,
+        "peak_work": 1590477,
+        "peak_over_mean": 1.670753,
+        "max_cells": 8704,
+        "max_recipients": 85392,
+        "random_same_sizes": {
+          "crossing_edges": 14148835.663225,
+          "recipients": 1852257.523921
+        }
+      },
+      "work": {
+        "crossing_edges": 9801993,
+        "recipients": 923187,
+        "peak_incoming": 947168,
+        "peak_work": 952109,
+        "peak_over_mean": 1.000165,
+        "max_cells": 16047,
+        "max_recipients": 83807,
+        "random_same_sizes": {
+          "crossing_edges": 14030250.827387,
+          "recipients": 1827790.599797
+        }
+      }
+    },
+    {
+      "minimum": 1,
+      "groups": 32,
+      "directed_pairs": 15091983,
+      "active_senders": 138005,
+      "cells": {
+        "crossing_edges": 11087396,
+        "recipients": 1418674,
+        "peak_incoming": 1021238,
+        "peak_work": 1025589,
+        "peak_over_mean": 2.154707,
+        "max_cells": 4352,
+        "max_recipients": 79370,
+        "random_same_sizes": {
+          "crossing_edges": 14620463.516798,
+          "recipients": 3448735.109449
+        }
+      },
+      "work": {
+        "crossing_edges": 11130210,
+        "recipients": 1420983,
+        "peak_incoming": 474079,
+        "peak_work": 476168,
+        "peak_over_mean": 1.000403,
+        "max_cells": 8680,
+        "max_recipients": 80906,
+        "random_same_sizes": {
+          "crossing_edges": 14551127.218729,
+          "recipients": 3342465.39049
+        }
+      }
+    },
+    {
+      "minimum": 1,
+      "groups": 64,
+      "directed_pairs": 15091983,
+      "active_senders": 138005,
+      "cells": {
+        "crossing_edges": 12341000,
+        "recipients": 2208009,
+        "peak_incoming": 521315,
+        "peak_work": 523490,
+        "peak_over_mean": 2.199648,
+        "max_cells": 2176,
+        "max_recipients": 69758,
+        "random_same_sizes": {
+          "crossing_edges": 14856277.443584,
+          "recipients": 5680570.000685
+        }
+      },
+      "work": {
+        "crossing_edges": 12582294,
+        "recipients": 2227213,
+        "peak_incoming": 237295,
+        "peak_work": 238366,
+        "peak_over_mean": 1.001588,
+        "max_cells": 5835,
+        "max_recipients": 62061,
+        "random_same_sizes": {
+          "crossing_edges": 14808414.584355,
+          "recipients": 5416539.19528
+        }
+      }
+    },
+    {
+      "minimum": 5,
+      "groups": 2,
+      "directed_pairs": 2700513,
+      "active_senders": 129351,
+      "cells": {
+        "crossing_edges": 838894,
+        "recipients": 101818,
+        "peak_incoming": 1426996,
+        "peak_work": 1496623,
+        "peak_over_mean": 1.054046,
+        "max_cells": 69628,
+        "max_recipients": 52184,
+        "random_same_sizes": {
+          "crossing_edges": 1350266.196287,
+          "recipients": 123654.274922
+        }
+      },
+      "work": {
+        "crossing_edges": 834921,
+        "recipients": 102068,
+        "peak_incoming": 1353728,
+        "peak_work": 1419886,
+        "peak_over_mean": 1.000001,
+        "max_cells": 73097,
+        "max_recipients": 53980,
+        "random_same_sizes": {
+          "crossing_edges": 1346913.520438,
+          "recipients": 123596.787268
+        }
+      }
+    },
+    {
+      "minimum": 5,
+      "groups": 4,
+      "directed_pairs": 2700513,
+      "active_senders": 129351,
+      "cells": {
+        "crossing_edges": 1094014,
+        "recipients": 190822,
+        "peak_incoming": 806985,
+        "peak_work": 841799,
+        "peak_over_mean": 1.185729,
+        "max_cells": 34814,
+        "max_recipients": 60369,
+        "random_same_sizes": {
+          "crossing_edges": 2025399.294431,
+          "recipients": 337293.879068
+        }
+      },
+      "work": {
+        "crossing_edges": 1144558,
+        "recipients": 194429,
+        "peak_incoming": 688301,
+        "peak_work": 709950,
+        "peak_over_mean": 1.000011,
+        "max_cells": 45579,
+        "max_recipients": 64321,
+        "random_same_sizes": {
+          "crossing_edges": 1964609.526181,
+          "recipients": 329630.132233
+        }
+      }
+    },
+    {
+      "minimum": 5,
+      "groups": 8,
+      "directed_pairs": 2700513,
+      "active_senders": 129351,
+      "cells": {
+        "crossing_edges": 1451605,
+        "recipients": 306449,
+        "peak_incoming": 532644,
+        "peak_work": 550051,
+        "peak_over_mean": 1.549566,
+        "max_cells": 17407,
+        "max_recipients": 55099,
+        "random_same_sizes": {
+          "crossing_edges": 2362965.843503,
+          "recipients": 658437.289983
+        }
+      },
+      "work": {
+        "crossing_edges": 1458714,
+        "recipients": 318127,
+        "peak_incoming": 345051,
+        "peak_work": 355046,
+        "peak_over_mean": 1.000211,
+        "max_cells": 27287,
+        "max_recipients": 54990,
+        "random_same_sizes": {
+          "crossing_edges": 2324691.946366,
+          "recipients": 638389.228426
+        }
+      }
+    },
+    {
+      "minimum": 5,
+      "groups": 16,
+      "directed_pairs": 2700513,
+      "active_senders": 129351,
+      "cells": {
+        "crossing_edges": 1728970,
+        "recipients": 452888,
+        "peak_incoming": 303651,
+        "peak_work": 312354,
+        "peak_over_mean": 1.759885,
+        "max_cells": 8704,
+        "max_recipients": 48969,
+        "random_same_sizes": {
+          "crossing_edges": 2531749.117621,
+          "recipients": 1062450.992687
+        }
+      },
+      "work": {
+        "crossing_edges": 1699476,
+        "recipients": 445696,
+        "peak_incoming": 173925,
+        "peak_work": 177566,
+        "peak_over_mean": 1.000454,
+        "max_cells": 16623,
+        "max_recipients": 40376,
+        "random_same_sizes": {
+          "crossing_edges": 2506177.669739,
+          "recipients": 1018546.735786
+        }
+      }
+    },
+    {
+      "minimum": 5,
+      "groups": 32,
+      "directed_pairs": 2700513,
+      "active_senders": 129351,
+      "cells": {
+        "crossing_edges": 1945914,
+        "recipients": 633126,
+        "peak_incoming": 235700,
+        "peak_work": 240051,
+        "peak_over_mean": 2.705021,
+        "max_cells": 4352,
+        "max_recipients": 39560,
+        "random_same_sizes": {
+          "crossing_edges": 2616140.754541,
+          "recipients": 1485775.411053
+        }
+      },
+      "work": {
+        "crossing_edges": 2011210,
+        "recipients": 647446,
+        "peak_incoming": 87253,
+        "peak_work": 88950,
+        "peak_over_mean": 1.002335,
+        "max_cells": 11015,
+        "max_recipients": 29720,
+        "random_same_sizes": {
+          "crossing_edges": 2599701.134953,
+          "recipients": 1422009.539035
+        }
+      }
+    },
+    {
+      "minimum": 5,
+      "groups": 64,
+      "directed_pairs": 2700513,
+      "active_senders": 129351,
+      "cells": {
+        "crossing_edges": 2175292,
+        "recipients": 890386,
+        "peak_incoming": 122529,
+        "peak_work": 124704,
+        "peak_over_mean": 2.810461,
+        "max_cells": 2176,
+        "max_recipients": 25003,
+        "random_same_sizes": {
+          "crossing_edges": 2658336.573001,
+          "recipients": 1861558.058556
+        }
+      },
+      "work": {
+        "crossing_edges": 2238291,
+        "recipients": 903297,
+        "peak_incoming": 43670,
+        "peak_work": 44641,
+        "peak_over_mean": 1.006077,
+        "max_cells": 8042,
+        "max_recipients": 22859,
+        "random_same_sizes": {
+          "crossing_edges": 2647874.235044,
+          "recipients": 1791084.29097
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "fish": 100,
+  "trials": [
+    [
+      21,
+      125
+    ],
+    [
+      126,
+      230
+    ]
+  ],
+  "counts": [
+    [
+      70526,
+      62123
+    ],
+    [
+      71433,
+      62723
+    ]
+  ],
+  "min_per_cell": [
+    [
+      5,
+      5
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "table_cells": 3600,
+  "max_error_ms": 0.00011615263906250561,
+  "scores": {
+    "bout_duration": {
+      "selected_counts": [
+        0,
+        0,
+        0,
+        100,
+        0
+      ],
+      "scores": {
+        "population": {
+          "mae_ms": 75.2476839081188,
+          "reliable_n": 89,
+          "reliable_mae_ms": 75.31486694323732,
+          "wins": 44,
+          "ties": 0,
+          "improvement_ms": -11.3772141335429,
+          "improvement_interval": [
+            -21.199857700898985,
+            -1.677572111270233
+          ]
+        },
+        "constant": {
+          "mae_ms": 72.02491369862561,
+          "reliable_n": 89,
+          "reliable_mae_ms": 70.59425935438387,
+          "wins": 23,
+          "ties": 20,
+          "improvement_ms": -8.154443924049719,
+          "improvement_interval": [
+            -10.980814544342076,
+            -5.283990694690617
+          ]
+        },
+        "0": {
+          "mae_ms": 63.8704697745759,
+          "reliable_n": 89,
+          "reliable_mae_ms": 61.439455319579,
+          "wins": 0,
+          "ties": 100,
+          "improvement_ms": 0.0,
+          "improvement_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "25": {
+          "mae_ms": 61.494031978335244,
+          "reliable_n": 89,
+          "reliable_mae_ms": 59.04404416426353,
+          "wins": 52,
+          "ties": 32,
+          "improvement_ms": 2.376437796240662,
+          "improvement_interval": [
+            1.660688040397652,
+            3.1548387880946853
+          ]
+        },
+        "50": {
+          "mae_ms": 60.327446473808635,
+          "reliable_n": 89,
+          "reliable_mae_ms": 57.723647427982726,
+          "wins": 50,
+          "ties": 31,
+          "improvement_ms": 3.5430233007672736,
+          "improvement_interval": [
+            2.2494325294987103,
+            4.932180733845609
+          ]
+        },
+        "75": {
+          "mae_ms": 60.19065219076405,
+          "reliable_n": 89,
+          "reliable_mae_ms": 57.455520648162235,
+          "wins": 44,
+          "ties": 31,
+          "improvement_ms": 3.6798175838118383,
+          "improvement_interval": [
+            1.941234259142882,
+            5.549285986128303
+          ]
+        },
+        "100": {
+          "mae_ms": 61.04077910365913,
+          "reliable_n": 89,
+          "reliable_mae_ms": 58.16917771404077,
+          "wins": 43,
+          "ties": 26,
+          "improvement_ms": 2.829690670916757,
+          "improvement_interval": [
+            0.7010069649662415,
+            5.081627783312169
+          ]
+        },
+        "other_fish_choice": {
+          "mae_ms": 60.19065219076405,
+          "reliable_n": 89,
+          "reliable_mae_ms": 57.455520648162235,
+          "wins": 44,
+          "ties": 31,
+          "improvement_ms": 3.6798175838118383,
+          "improvement_interval": [
+            1.941234259142882,
+            5.549285986128303
+          ]
+        }
+      },
+      "lag_contrast_mae_ms": {
+        "population": 27.472268926930756,
+        "0": 27.58697347679582,
+        "25": 28.354565435112416,
+        "50": 31.02442614551558,
+        "75": 34.93289434899529,
+        "100": 39.67882614832736,
+        "other_fish_choice": 34.93289434899529
+      }
+    },
+    "next_interbout_duration": {
+      "selected_counts": [
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      "scores": {
+        "population": {
+          "mae_ms": 479.1464807518067,
+          "reliable_n": 70,
+          "reliable_mae_ms": 390.10419368919537,
+          "wins": 31,
+          "ties": 0,
+          "improvement_ms": -98.4501895448355,
+          "improvement_interval": [
+            -157.88281630508715,
+            -35.16368212165726
+          ]
+        },
+        "constant": {
+          "mae_ms": 421.19871896618855,
+          "reliable_n": 70,
+          "reliable_mae_ms": 304.5255660409638,
+          "wins": 19,
+          "ties": 5,
+          "improvement_ms": -40.50242775921732,
+          "improvement_interval": [
+            -50.000904252821925,
+            -30.892151490032884
+          ]
+        },
+        "0": {
+          "mae_ms": 380.69629120697124,
+          "reliable_n": 70,
+          "reliable_mae_ms": 261.9368638555663,
+          "wins": 0,
+          "ties": 100,
+          "improvement_ms": 0.0,
+          "improvement_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "25": {
+          "mae_ms": 372.4684786217296,
+          "reliable_n": 70,
+          "reliable_mae_ms": 251.55293020102343,
+          "wins": 66,
+          "ties": 14,
+          "improvement_ms": 8.227812585241637,
+          "improvement_interval": [
+            5.206318698065079,
+            11.265626008788987
+          ]
+        },
+        "50": {
+          "mae_ms": 374.969696638283,
+          "reliable_n": 70,
+          "reliable_mae_ms": 252.74666384712836,
+          "wins": 53,
+          "ties": 10,
+          "improvement_ms": 5.726594568688297,
+          "improvement_interval": [
+            -0.5111551412406112,
+            12.048663730240673
+          ]
+        },
+        "75": {
+          "mae_ms": 387.24940973857525,
+          "reliable_n": 70,
+          "reliable_mae_ms": 262.68409326286417,
+          "wins": 42,
+          "ties": 7,
+          "improvement_ms": -6.553118531604068,
+          "improvement_interval": [
+            -16.743946859067346,
+            3.5121922306999234
+          ]
+        },
+        "100": {
+          "mae_ms": 410.1333958159357,
+          "reliable_n": 70,
+          "reliable_mae_ms": 282.6879795518359,
+          "wins": 35,
+          "ties": 5,
+          "improvement_ms": -29.43710460896437,
+          "improvement_interval": [
+            -43.909336521572065,
+            -15.504067790823681
+          ]
+        },
+        "other_fish_choice": {
+          "mae_ms": 372.4684786217296,
+          "reliable_n": 70,
+          "reliable_mae_ms": 251.55293020102343,
+          "wins": 66,
+          "ties": 14,
+          "improvement_ms": 8.227812585241637,
+          "improvement_interval": [
+            5.206318698065079,
+            11.265626008788987
+          ]
+        }
+      },
+      "lag_contrast_mae_ms": {
+        "population": 324.9193640246646,
+        "0": 320.9448315532797,
+        "25": 312.2382925029074,
+        "50": 324.7202090642898,
+        "75": 354.2855691840242,
+        "100": 401.28795187860237,
+        "other_fish_choice": 312.2382925029074
+      }
+    }
+  }
+}

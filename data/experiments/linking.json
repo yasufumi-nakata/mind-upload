@@ -1,0 +1,124 @@
+{
+  "source": "10.1038/s41586-024-08168-4",
+  "commit": "a5081645d3d3e5743ade58ea632c28b003794345",
+  "first_hour": {
+    "behavior": 22,
+    "matched": 15,
+    "by_condition": {
+      "low": {
+        "n": 7,
+        "x": -1.2189231881250473,
+        "y": 4.381049641327925,
+        "agree": 4,
+        "pairs": 21
+      },
+      "high": {
+        "n": 8,
+        "x": 3.616283523191339,
+        "y": 9.689638753509026,
+        "agree": 20,
+        "pairs": 28
+      }
+    },
+    "within": {
+      "agree": 24,
+      "pairs": 49
+    },
+    "between": {
+      "agree": 34,
+      "pairs": 56
+    },
+    "within_permutations": 203212800,
+    "central_95": [
+      14,
+      35
+    ],
+    "leave_one_out_pct": [
+      42.857142857142854,
+      55.81395348837209
+    ]
+  },
+  "wake": {
+    "behavior": 9,
+    "matched": 9,
+    "by_condition": {
+      "low": {
+        "n": 4,
+        "x": 3.8351958177448626,
+        "y": 2.6181014946846046,
+        "agree": 4,
+        "pairs": 6
+      },
+      "high": {
+        "n": 5,
+        "x": 6.881637353551076,
+        "y": 11.289856951945925,
+        "agree": 5,
+        "pairs": 10
+      }
+    },
+    "within": {
+      "agree": 9,
+      "pairs": 16
+    },
+    "between": {
+      "agree": 12,
+      "pairs": 20
+    },
+    "within_permutations": 2880,
+    "central_95": [
+      3,
+      13
+    ],
+    "leave_one_out_pct": [
+      46.15384615384615,
+      66.66666666666667
+    ]
+  },
+  "errors": {
+    "A_loo": {
+      "n": 15,
+      "baseline_mae_pp": 7.87237566429051,
+      "with_neural_mae_pp": 7.579531522254687,
+      "improved": 8,
+      "tied": 0
+    },
+    "B_loo": {
+      "n": 9,
+      "baseline_mae_pp": 5.105200564315617,
+      "with_neural_mae_pp": 5.729798286397706,
+      "improved": 3,
+      "tied": 0
+    },
+    "A_to_B": {
+      "slope": -1.2627849634582917,
+      "n": 9,
+      "baseline_mae_pp": 4.171815956066046,
+      "with_neural_mae_pp": 7.982952720763717,
+      "improved": 2,
+      "tied": 0,
+      "target_centered": {
+        "n": 9,
+        "baseline_mae_pp": 4.171815956066046,
+        "with_neural_mae_pp": 7.52479275216936,
+        "improved": 3,
+        "tied": 0
+      }
+    },
+    "B_to_A": {
+      "slope": 0.2567980721103333,
+      "n": 15,
+      "baseline_mae_pp": 7.140155357825785,
+      "with_neural_mae_pp": 7.316462056346592,
+      "improved": 7,
+      "tied": 0,
+      "target_centered": {
+        "n": 15,
+        "baseline_mae_pp": 7.140155357825785,
+        "with_neural_mae_pp": 7.341741064337616,
+        "improved": 7,
+        "tied": 0
+      }
+    }
+  }
+}

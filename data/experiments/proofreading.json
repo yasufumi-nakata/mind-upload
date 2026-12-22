@@ -1,0 +1,316 @@
+{
+  "cells": 183,
+  "fast_cells": 60,
+  "measured": 182,
+  "reference_check": {
+    "one": {
+      "voxel": 0,
+      "synapse": 0
+    },
+    "two": {
+      "voxel": 0,
+      "synapse": 0
+    },
+    "fast": {
+      "voxel": 0,
+      "synapse": 0
+    }
+  },
+  "recorded_edits": [
+    {
+      "round": 1,
+      "edits": 6676,
+      "median": 18,
+      "large": 2003,
+      "median_large": 7,
+      "none": 1
+    },
+    {
+      "round": 2,
+      "edits": 3285,
+      "median": 7,
+      "large": 465,
+      "median_large": 1,
+      "none": 17
+    },
+    {
+      "round": 3,
+      "edits": 4704,
+      "median": 9,
+      "large": 467,
+      "median_large": 0,
+      "none": 28
+    }
+  ],
+  "paper_f1": [
+    {
+      "voxel": {
+        "mean": 0.6653615645976757,
+        "median": 0.7299258405349672,
+        "undefined": 0
+      },
+      "synapse": {
+        "mean": 0.6419369150100986,
+        "median": 0.723954642097803,
+        "undefined": 1
+      }
+    },
+    {
+      "voxel": {
+        "mean": 0.9679240730676495,
+        "median": 0.9893952332130457,
+        "undefined": 0
+      },
+      "synapse": {
+        "mean": 0.9416142596959247,
+        "median": 0.9875115349123347,
+        "undefined": 1
+      }
+    },
+    {
+      "voxel": {
+        "mean": 0.9839093239862188,
+        "median": 0.9986218698787241,
+        "undefined": 0
+      },
+      "synapse": {
+        "mean": 0.9697612219439238,
+        "median": 0.9977722082985241,
+        "undefined": 1
+      }
+    }
+  ],
+  "matched_f1": [
+    {
+      "voxel": {
+        "mean": 0.7289518448188247,
+        "median": 0.7769548855040498,
+        "undefined": 0
+      },
+      "synapse": {
+        "mean": 0.7456036652991525,
+        "median": 0.7991340344596107,
+        "undefined": 0
+      }
+    },
+    {
+      "voxel": {
+        "mean": 0.9748949845397152,
+        "median": 0.991626635010077,
+        "undefined": 0
+      },
+      "synapse": {
+        "mean": 0.9581738898856667,
+        "median": 0.991846120195281,
+        "undefined": 0
+      }
+    },
+    {
+      "voxel": {
+        "mean": 0.9924496258638108,
+        "median": 0.9990557351058507,
+        "undefined": 0
+      },
+      "synapse": {
+        "mean": 0.9864273677029401,
+        "median": 0.9990107803427339,
+        "undefined": 0
+      }
+    },
+    {
+      "voxel": {
+        "mean": 0.9684594303499665,
+        "median": 0.9876452864683296,
+        "undefined": 0
+      },
+      "synapse": {
+        "mean": 0.9445309566584443,
+        "median": 0.9883919477862007,
+        "undefined": 0
+      }
+    }
+  ],
+  "cross_tab": [
+    [
+      {
+        "minimum": 0.9,
+        "both": 25,
+        "voxel_only": 5,
+        "synapse_only": 32,
+        "neither": 120
+      },
+      {
+        "minimum": 0.95,
+        "both": 11,
+        "voxel_only": 1,
+        "synapse_only": 34,
+        "neither": 136
+      },
+      {
+        "minimum": 0.98,
+        "both": 1,
+        "voxel_only": 1,
+        "synapse_only": 26,
+        "neither": 154
+      },
+      {
+        "minimum": 0.99,
+        "both": 0,
+        "voxel_only": 0,
+        "synapse_only": 15,
+        "neither": 167
+      }
+    ],
+    [
+      {
+        "minimum": 0.9,
+        "both": 160,
+        "voxel_only": 11,
+        "synapse_only": 1,
+        "neither": 10
+      },
+      {
+        "minimum": 0.95,
+        "both": 146,
+        "voxel_only": 12,
+        "synapse_only": 2,
+        "neither": 22
+      },
+      {
+        "minimum": 0.98,
+        "both": 102,
+        "voxel_only": 23,
+        "synapse_only": 4,
+        "neither": 53
+      },
+      {
+        "minimum": 0.99,
+        "both": 74,
+        "voxel_only": 15,
+        "synapse_only": 8,
+        "neither": 85
+      }
+    ],
+    [
+      {
+        "minimum": 0.9,
+        "both": 172,
+        "voxel_only": 5,
+        "synapse_only": 1,
+        "neither": 4
+      },
+      {
+        "minimum": 0.95,
+        "both": 166,
+        "voxel_only": 7,
+        "synapse_only": 1,
+        "neither": 8
+      },
+      {
+        "minimum": 0.98,
+        "both": 144,
+        "voxel_only": 15,
+        "synapse_only": 2,
+        "neither": 21
+      },
+      {
+        "minimum": 0.99,
+        "both": 120,
+        "voxel_only": 15,
+        "synapse_only": 5,
+        "neither": 42
+      }
+    ]
+  ],
+  "synapse_transitions": [
+    {
+      "minimum": 0.9,
+      "below_twice": 9,
+      "rise": 12,
+      "fall": 0,
+      "high_twice": 161
+    },
+    {
+      "minimum": 0.95,
+      "below_twice": 14,
+      "rise": 20,
+      "fall": 1,
+      "high_twice": 147
+    },
+    {
+      "minimum": 0.98,
+      "below_twice": 35,
+      "rise": 41,
+      "fall": 1,
+      "high_twice": 105
+    },
+    {
+      "minimum": 0.99,
+      "below_twice": 57,
+      "rise": 43,
+      "fall": 0,
+      "high_twice": 82
+    }
+  ],
+  "fast_vs_one": [
+    {
+      "minimum": 0.9,
+      "below_twice": 4,
+      "rise": 2,
+      "fall": 5,
+      "high_twice": 49
+    },
+    {
+      "minimum": 0.95,
+      "below_twice": 5,
+      "rise": 3,
+      "fall": 4,
+      "high_twice": 48
+    },
+    {
+      "minimum": 0.98,
+      "below_twice": 15,
+      "rise": 5,
+      "fall": 8,
+      "high_twice": 32
+    },
+    {
+      "minimum": 0.99,
+      "below_twice": 22,
+      "rise": 5,
+      "fall": 12,
+      "high_twice": 21
+    }
+  ],
+  "example": {
+    "cell": 1214,
+    "after_one": {
+      "voxel": {
+        "tp": 39491796,
+        "fp": 34051,
+        "fn": 2292469,
+        "f1": 0.9713870766774986
+      },
+      "synapse": {
+        "tp": 1485,
+        "fp": 0,
+        "fn": 550,
+        "f1": 0.84375
+      }
+    },
+    "after_two": {
+      "voxel": {
+        "tp": 41776236,
+        "fp": 31029,
+        "fn": 8029,
+        "f1": 0.9995327517034321
+      },
+      "synapse": {
+        "tp": 2034,
+        "fp": 7,
+        "fn": 1,
+        "f1": 0.9980372914622179
+      }
+    }
+  }
+}

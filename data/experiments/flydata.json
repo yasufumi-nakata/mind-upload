@@ -1,0 +1,106 @@
+{
+  "release": "10.5281/zenodo.10676866",
+  "neurons": 139255,
+  "rows": 16847997,
+  "regions": 78,
+  "unassigned_rows": 3193,
+  "unassigned_contacts": 4185,
+  "match": {
+    "model_cells": 138639,
+    "not_listed": 616,
+    "not_listed_with_partners": 0,
+    "isolates_in_model": 0,
+    "same_ordered_pairs": true,
+    "same_contact_counts": true
+  },
+  "by_threshold": [
+    {
+      "minimum": 1,
+      "pairs": 15091983,
+      "contacts": 54492922,
+      "reciprocal_pairs": 2007259,
+      "largest_strong": 135403,
+      "isolates": 616,
+      "input_only": 634,
+      "output_only": 1549,
+      "row_first_rows": 16847997,
+      "row_first_pairs": 15091983,
+      "row_first_contacts": 54492922,
+      "row_first_lost": 0,
+      "only_assigned": 15090058,
+      "multiple_regions": 1272406
+    },
+    {
+      "minimum": 3,
+      "pairs": 4916231,
+      "contacts": 41637434,
+      "reciprocal_pairs": 404353,
+      "largest_strong": 126668,
+      "isolates": 2773,
+      "input_only": 2590,
+      "output_only": 6756,
+      "row_first_rows": 5137409,
+      "row_first_pairs": 4660395,
+      "row_first_contacts": 39768844,
+      "row_first_lost": 255836,
+      "only_assigned": 4915912,
+      "multiple_regions": 1042541
+    },
+    {
+      "minimum": 5,
+      "pairs": 2700513,
+      "contacts": 34153566,
+      "reciprocal_pairs": 188724,
+      "largest_strong": 119756,
+      "isolates": 5074,
+      "input_only": 4830,
+      "output_only": 8989,
+      "row_first_rows": 2710038,
+      "row_first_pairs": 2484367,
+      "row_first_contacts": 31578726,
+      "row_first_lost": 216146,
+      "only_assigned": 2700370,
+      "multiple_regions": 724108
+    },
+    {
+      "minimum": 10,
+      "pairs": 1066822,
+      "contacts": 23664861,
+      "reciprocal_pairs": 61509,
+      "largest_strong": 94650,
+      "isolates": 14810,
+      "input_only": 13324,
+      "output_only": 14124,
+      "row_first_rows": 992305,
+      "row_first_pairs": 925205,
+      "row_first_contacts": 20589466,
+      "row_first_lost": 141617,
+      "only_assigned": 1066778,
+      "multiple_regions": 374183
+    },
+    {
+      "minimum": 20,
+      "pairs": 366864,
+      "contacts": 14410844,
+      "reciprocal_pairs": 17725,
+      "largest_strong": 32823,
+      "isolates": 49462,
+      "input_only": 21001,
+      "output_only": 19387,
+      "row_first_rows": 311165,
+      "row_first_pairs": 294572,
+      "row_first_contacts": 11640531,
+      "row_first_lost": 72292,
+      "only_assigned": 366843,
+      "multiple_regions": 160355
+    }
+  ],
+  "example": {
+    "pre": "720575940597856265",
+    "post": "720575940626927887",
+    "regions": {
+      "LO_R": 3,
+      "ME_R": 2
+    }
+  }
+}

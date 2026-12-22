@@ -1,0 +1,257 @@
+{
+  "fish": 100,
+  "cases": 1800,
+  "dt_ms": 5,
+  "delay_frames": 44,
+  "checks": 3600,
+  "agreements": 3600,
+  "maximum_ms": 8.881784197001252e-13,
+  "paired": [
+    {
+      "lag_ms": 75,
+      "measured_bout": {
+        "mean_ms": 4.047760367393491,
+        "median_ms": 4.5682340860364885,
+        "positive": 57,
+        "negative": 43
+      },
+      "measured_rest": {
+        "mean_ms": 210.38838952779787,
+        "median_ms": 204.69594001770054,
+        "positive": 82,
+        "negative": 18
+      },
+      "model_rest": {
+        "mean_ms": 134.0,
+        "median_ms": 130.0,
+        "positive": 88,
+        "negative": 0
+      }
+    },
+    {
+      "lag_ms": 150,
+      "measured_bout": {
+        "mean_ms": 14.556705206632614,
+        "median_ms": 13.762220740318494,
+        "positive": 77,
+        "negative": 23
+      },
+      "measured_rest": {
+        "mean_ms": 385.0580689311025,
+        "median_ms": 351.853787899017,
+        "positive": 91,
+        "negative": 9
+      },
+      "model_rest": {
+        "mean_ms": 250.65,
+        "median_ms": 255.0,
+        "positive": 88,
+        "negative": 0
+      }
+    },
+    {
+      "lag_ms": 225,
+      "measured_bout": {
+        "mean_ms": 10.0900168716908,
+        "median_ms": 7.613420486450501,
+        "positive": 58,
+        "negative": 42
+      },
+      "measured_rest": {
+        "mean_ms": 463.61464351415566,
+        "median_ms": 445.6677138805345,
+        "positive": 92,
+        "negative": 8
+      },
+      "model_rest": {
+        "mean_ms": 351.1,
+        "median_ms": 355.0,
+        "positive": 87,
+        "negative": 0
+      }
+    },
+    {
+      "lag_ms": 300,
+      "measured_bout": {
+        "mean_ms": 7.932437807321566,
+        "median_ms": 4.358023405075046,
+        "positive": 59,
+        "negative": 41
+      },
+      "measured_rest": {
+        "mean_ms": 589.0622010827066,
+        "median_ms": 603.14893722534,
+        "positive": 94,
+        "negative": 6
+      },
+      "model_rest": {
+        "mean_ms": 430.85,
+        "median_ms": 445.0,
+        "positive": 88,
+        "negative": 0
+      }
+    }
+  ],
+  "restart": [
+    {
+      "omitted": 0,
+      "cases": 400,
+      "matched": 400,
+      "censored": 0,
+      "shorter": 0,
+      "longer": 0,
+      "mae_ms": 0.0,
+      "median_abs_ms": 0.0
+    },
+    {
+      "omitted": 1,
+      "cases": 400,
+      "matched": 29,
+      "censored": 35,
+      "shorter": 0,
+      "longer": 336,
+      "mae_ms": 875.4931506849315,
+      "median_abs_ms": 730.0
+    },
+    {
+      "omitted": 2,
+      "cases": 400,
+      "matched": 0,
+      "censored": 0,
+      "shorter": 400,
+      "longer": 0,
+      "mae_ms": 1383.875,
+      "median_abs_ms": 1347.5
+    },
+    {
+      "omitted": 3,
+      "cases": 400,
+      "matched": 2,
+      "censored": 35,
+      "shorter": 150,
+      "longer": 213,
+      "mae_ms": 617.5479452054794,
+      "median_abs_ms": 460.0
+    },
+    {
+      "omitted": 4,
+      "cases": 400,
+      "matched": 64,
+      "censored": 0,
+      "shorter": 336,
+      "longer": 0,
+      "mae_ms": 273.2625,
+      "median_abs_ms": 280.0
+    },
+    {
+      "omitted": 5,
+      "cases": 400,
+      "matched": 31,
+      "censored": 33,
+      "shorter": 1,
+      "longer": 335,
+      "mae_ms": 822.0435967302452,
+      "median_abs_ms": 640.0
+    },
+    {
+      "omitted": 6,
+      "cases": 400,
+      "matched": 0,
+      "censored": 0,
+      "shorter": 400,
+      "longer": 0,
+      "mae_ms": 1387.925,
+      "median_abs_ms": 1350.0
+    },
+    {
+      "omitted": 7,
+      "cases": 400,
+      "matched": 1,
+      "censored": 33,
+      "shorter": 163,
+      "longer": 203,
+      "mae_ms": 609.4686648501363,
+      "median_abs_ms": 490.0
+    },
+    {
+      "omitted": 8,
+      "cases": 400,
+      "matched": 49,
+      "censored": 0,
+      "shorter": 351,
+      "longer": 0,
+      "mae_ms": 291.65,
+      "median_abs_ms": 240.0
+    },
+    {
+      "omitted": 9,
+      "cases": 400,
+      "matched": 13,
+      "censored": 31,
+      "shorter": 51,
+      "longer": 305,
+      "mae_ms": 772.7642276422764,
+      "median_abs_ms": 615.0
+    },
+    {
+      "omitted": 10,
+      "cases": 400,
+      "matched": 0,
+      "censored": 0,
+      "shorter": 400,
+      "longer": 0,
+      "mae_ms": 1384.8,
+      "median_abs_ms": 1347.5
+    },
+    {
+      "omitted": 11,
+      "cases": 400,
+      "matched": 0,
+      "censored": 28,
+      "shorter": 186,
+      "longer": 186,
+      "mae_ms": 634.7311827956989,
+      "median_abs_ms": 517.5
+    },
+    {
+      "omitted": 12,
+      "cases": 400,
+      "matched": 49,
+      "censored": 0,
+      "shorter": 351,
+      "longer": 0,
+      "mae_ms": 477.4125,
+      "median_abs_ms": 440.0
+    },
+    {
+      "omitted": 13,
+      "cases": 400,
+      "matched": 15,
+      "censored": 28,
+      "shorter": 86,
+      "longer": 271,
+      "mae_ms": 676.0887096774194,
+      "median_abs_ms": 472.5
+    },
+    {
+      "omitted": 14,
+      "cases": 400,
+      "matched": 0,
+      "censored": 0,
+      "shorter": 400,
+      "longer": 0,
+      "mae_ms": 1387.925,
+      "median_abs_ms": 1350.0
+    },
+    {
+      "omitted": 15,
+      "cases": 400,
+      "matched": 1,
+      "censored": 28,
+      "shorter": 225,
+      "longer": 146,
+      "mae_ms": 652.741935483871,
+      "median_abs_ms": 577.5
+    }
+  ]
+}
