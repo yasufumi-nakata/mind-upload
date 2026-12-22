@@ -263,7 +263,7 @@ def site_html_files(root):
     """Keep private worktrees out of this checkout's HTML and reference checks."""
     for directory, children, files in os.walk(root):
         if Path(directory) == root:
-            children[:] = [d for d in children if d not in {'.git', '.claude', '.mindupload'}]
+            children[:] = [d for d in children if d not in {'.git', '.claude', '.mindupload', 'games'}]  # games/: 書き出したゲーム本体（サイトのページではない）
         for name in files:
             if name.endswith('.html'):
                 yield Path(directory) / name

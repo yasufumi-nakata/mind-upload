@@ -1285,6 +1285,10 @@ for project in PROJECTS:
         example_ja += f'<p><a href="{artifact}">{label_ja}</a></p>'
         example_en += f'<p><a href="{artifact}">{label_en}</a></p>'
     sections.append(s('evidence-example', title_ja, title_en, example_ja, example_en))
+    if project['id'] == 'engram':
+        sections.insert(0, s('play-in-browser', 'ブラウザで遊ぶ', 'Play in your browser',
+            '<p>インストールせずに，パソコンのブラウザで遊べます．日本語と英語に対応しています．</p><p><a class="button" href="/ja/projects/engram/play/">遊び方とゲームの入口</a></p>',
+            '<p>You can play in a desktop web browser without installing anything. The game is available in Japanese and English.</p><p><a class="button" href="/projects/engram/play/">How to play and start the game</a></p>'))
     if project['id'] == 'theory':
         sections.append(s('formal-program', '理論的なマインドアップロード研究の形式化（Prove2Me）',
             'A formal program for theoretical mind uploading (Prove2Me)',
@@ -1310,6 +1314,39 @@ for project in PROJECTS:
     key = 'projects/' + project['id'] + '/index'
     page(key, ja['title'], en['title'], ja['summary'], en['summary'], sections)
     PAGES[key]['project'] = {'ja': {'status': ja['status'], 'subtitle': ja['subtitle'], 'tagline': ja['tagline']}, 'en': {'status': en['status'], 'subtitle': en['subtitle'], 'tagline': en['tagline']}}
+
+# ENGRAM のブラウザ版．ゲーム本体は /games/engram/（Godotの書き出し）に置き，ここは案内のページ．
+ENGRAM_PLAY_JA = '/games/engram/?lang=ja'
+ENGRAM_PLAY_EN = '/games/engram/?lang=en'
+page('projects/engram/play/index', 'ENGRAMをブラウザで遊ぶ', 'Play ENGRAM in your browser',
+     '研究・生活ゲーム「ENGRAM｜記憶をつなぐ研究所」を，インストールせずにパソコンのブラウザで遊べます．日本語と英語に対応しています．',
+     'Play ENGRAM, a game about research and everyday life, in a desktop web browser without installing anything. The game is available in Japanese and English.', [
+    s('play', 'ゲームを始める', 'Start the game',
+      f'<p><a class="button" href="{ENGRAM_PLAY_JA}">ENGRAMを開く（日本語）</a></p>'
+      f'<p><a href="{ENGRAM_PLAY_EN}">英語で開く（English）</a></p>'
+      '<p>最初の読み込みは約90 MBです．WebGL 2に対応したパソコンのChrome・Edge・Firefox・Safariで遊べます．スマートフォンには対応していません．</p>'
+      '<p>進行は，このブラウザの中に自動で保存されます．言語はタイトル画面の「English／日本語」で切り替えられます．</p>',
+      f'<p><a class="button" href="{ENGRAM_PLAY_EN}">Open ENGRAM (English)</a></p>'
+      f'<p><a href="{ENGRAM_PLAY_JA}">Open in Japanese (日本語)</a></p>'
+      '<p>The first load is about 90 MB. Use desktop Chrome, Edge, Firefox or Safari with WebGL 2. Phones are not supported.</p>'
+      '<p>Progress is saved automatically in this browser. Switch languages with “English / 日本語” on the title screen.</p>'),
+    s('controls', '操作', 'Controls',
+      '<ul><li>WASD：歩く</li><li>マウス：見回す（画面をクリックすると視点を操作できます）</li><li>E：使う</li><li>Tab：移動先</li><li>N：研究ノート</li><li>Esc：メニュー</li></ul>',
+      '<ul><li>WASD: walk</li><li>Mouse: look around (click the game to capture the mouse)</li><li>E: use</li><li>Tab: destinations</li><li>N: research notes</li><li>Esc: menu</li></ul>'),
+    s('about-the-game', 'どんなゲームか', 'About the game',
+      '<p>小さな研究所で，箱を運び，装置を配線し，脳波の記録を比べるところから始まります．</p>'
+      '<p>12章を通じて，線虫やショウジョウバエ，マウス，ヒトの脳波へと研究が進みます．物語の後半では，作品の中の設定としてマインドアップロード後の暮らしを描きます．</p>',
+      '<p>You start in a small lab by carrying boxes, wiring equipment and comparing EEG recordings.</p>'
+      '<p>Over 12 chapters the research moves from nematodes and fruit flies to mice and human EEG. Later chapters depict life after mind uploading as part of the story.</p>'),
+    s('scope', '作品と科学の区別', 'Fiction and science',
+      '<p>ゲーム内の出来事，研究の成果，記録の数値は作品上の設定です．現実の技術の実証や，マインドアップロードの実現時期の予測を意味しません．</p>'
+      '<p>英語の文は生成AIで翻訳し，書式を自動で検査しました．人による校閲はまだ行っていません．</p>',
+      '<p>Events, research results and recorded values in the game are fictional. They do not demonstrate real technology or predict when mind uploading might become possible.</p>'
+      '<p>The English text was translated with generative AI and its formatting was checked automatically. It has not yet been reviewed by a person.</p>'),
+])
+PAGES['projects/engram/play/index']['project'] = {
+    'ja': {'status': 'ブラウザ版', 'subtitle': 'ENGRAM｜記憶をつなぐ研究所', 'tagline': '研究する日々から，記憶と未来を考える．'},
+    'en': {'status': 'Browser version', 'subtitle': 'ENGRAM: A laboratory connecting memories', 'tagline': 'Explore memory and the future through a life in research.'}}
 
 # Individual research notes keep the paired prose and its calculations together.
 _notes = runpy.run_path(str(Path(__file__).with_name('experiments') / 'guide.py'))
