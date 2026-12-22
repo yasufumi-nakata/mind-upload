@@ -37,6 +37,7 @@ body:
       label: "問題の種類 / Type of problem"
       options:
         - "事実・数値の誤り / Factual or numerical error"
+        - "実験ノートの計算結果 / Research note calculation"
         - "出典と記述が合わない / Statement does not match the cited source"
         - "主張が根拠より強い / Claim is stronger than the evidence"
         - "情報が古い / Outdated information"
@@ -48,7 +49,7 @@ body:
     id: evidence
     attributes:
       label: "根拠 / Evidence"
-      description: "DOIまたは公式URLと、頁・図・表・節などの参照箇所を記載してください。全文・要旨・図説明のどれを確認したかも添えてください。/ Give a DOI or official URL and the page, figure, table or section. State whether you read the full text, the abstract or a caption."
+      description: "DOIまたは公式URLと、頁・図・表・節などの参照箇所を記載してください。全文・要旨・図説明のどれを確認したかも添えてください。実験ノートの計算では、対象の表やJSONの項目と比較した値も役立ちます。/ Give a DOI or official URL and the page, figure, table or section. State whether you read the full text, the abstract or a caption. For calculations, name the table or JSON field and the values you compared."
     validations:
       required: true
   - type: textarea

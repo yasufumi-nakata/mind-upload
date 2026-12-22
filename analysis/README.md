@@ -207,11 +207,11 @@ Use all 20 three-of-six movie splits and score transfer to another scan on the t
 
 [日本語](https://mind-upload.com/ja/experiments/targets.html) · [English](https://mind-upload.com/experiments/targets.html) · [targets.py](targets.py) · [JSON](../data/experiments/targets.json) · 5 files · 6.37 MB
 
-Dingらの補足表1・2・21・22と版1507の領域・校正情報を使います。p値の補正は表2・22の各12行が対象です。
+Dingらの補足表1・2・21・22と版1507の領域・校正情報を使います。p値の補正は表2・22の各12行が対象です。強い結合を選ぶ別の試算では、Cossellらの図3に対応する本文の45組、上位11組、78%を使います。各組の上限は仮定です。最小値を式と線形計画法で照合します。
 
-Link Ding Supplementary Tables 1, 2, 21 and 22 to areas and proofreading in release 1507. Recheck multiplicity corrections over 12 rows per table in Tables 2 and 22.
+Link Ding Supplementary Tables 1, 2, 21 and 22 to areas and proofreading in release 1507. Recheck multiplicity corrections over 12 rows per table in Tables 2 and 22. A separate sensitivity analysis uses 45 pairs, the top 11 and 78% from the text for Cossell Fig. 3. The caps are hypothetical. Compare the formula with a linear program.
 
-[Ding Z (2025)](https://doi.org/10.1038/s41586-025-08840-3) · [The MICrONS Consortium (2025)](https://doi.org/10.1038/s41586-025-08790-w)
+[Ding Z (2025)](https://doi.org/10.1038/s41586-025-08840-3) · [The MICrONS Consortium (2025)](https://doi.org/10.1038/s41586-025-08790-w) · [Cossell L (2015), text for Fig. 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC4843963/)
 
 ## partners
 

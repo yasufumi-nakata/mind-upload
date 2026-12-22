@@ -75,6 +75,8 @@ Edit the source files below. Do not edit generated files by hand.
 | Source file | Contents |
 | --- | --- |
 | `content/site_content.py` | Bilingual page text and the project overviews |
+| `content/experiments/` | Paired Japanese and English research notes, task links and index |
+| `analysis/` and `data/experiments/` | Reproducible calculations and published aggregates. For changes to a result, follow [the run instructions](analysis/README.md) and compare the affected note with its JSON. Keep source data outside the repository. |
 | `content/dashboard.py` | Six-domain dashboard and five planning windows |
 | `content/routes.py` | Complementary research routes |
 | `content/research_plan.py` | Stages, stable task IDs and the achievement rubric |
@@ -197,6 +199,8 @@ python3 scripts/check_site.py
 | 原稿 | 内容 |
 | --- | --- |
 | `content/site_content.py` | 日英の本文とプロジェクトの紹介 |
+| `content/experiments/` | 日英の実験ノート、課題との対応、索引 |
+| `analysis/` と `data/experiments/` | 再計算するコードと公開集計値です。結果を変更したときは[実行手順](analysis/README.md)に沿って、該当ノートをJSONと照合してください。元データはリポジトリの外に置きます。 |
 | `content/dashboard.py` | 6領域の進捗表と5つの計画期間 |
 | `content/routes.py` | 相補的な研究ルート |
 | `content/research_plan.py` | 段階、課題ID、達成率の基準 |

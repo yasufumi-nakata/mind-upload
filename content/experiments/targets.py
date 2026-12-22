@@ -8,6 +8,8 @@ takeaways = [
      '<a href="#steps">From higher visual areas to primary visual cortex</a>, two contrasts add up to a mean correlation gap of 0.0359.'),
     ('<a href="#ensemble">受け手同士の相関</a>は、複数の記録から一つの応答を補うときにも役立ちます。',
      '<a href="#ensemble">Correlations among recipients</a> also matter when pooling records to fill in a missing response.'),
+    ('<a href="#strength">強い結合を11組中10組まで選べたら</a>、残りの1組にどれだけの重みが集中するかを調べます。',
+     '<a href="#strength">If we identify ten of the eleven strongest connections</a>, how much weight could the missed one carry?'),
 ]
 base = 'https://github.com/cajal/microns-funconn-2025/blob/bc9302a21443453b1f39819676f2388e91bd43a3/'
 plot = base + 'figures/common_input.py#L25-L32'
@@ -33,6 +35,36 @@ def tests(ja):
                  ('Projection', 'Senders', 'Sender–recipient p', 'Recipient–recipient p', 'Adjusted recipient–recipient p'),
                  [(k, x['n_model'], *(f'{x[t]:.3g}' for t in ('pre_post_p', 'post_post_p', 'post_post_adjusted')))
                   for k, x in areas.items()])
+
+
+def weight_panel(ja):
+    rows = d['strength']['rows']
+    assert d['strength']['caps'] == [1.0, 0.15, 0.1]
+    assert d['strength']['pairs'] == 45 and d['strength']['top'] == 11
+    assert d['strength']['share'] == 0.78
+    metrics = (('群内で無作為に選ぶ平均', '順位と合計だけでの最小値', '1組15%までの最小値', '1組10%までの最小値')
+               if ja else ('Mean under random selection within groups', 'Minimum from rank and total alone',
+                           'Minimum with a 15% cap', 'Minimum with a 10% cap'))
+    values = [(str(row['hits']), [f'{x:.1%}' for x in (row['mean'], *row['minimum'])]) for row in rows]
+    return (compare('選んだ11組と上位11組の一致数' if ja else
+                    'How many of the 11 selected pairs are in the true top 11?', metrics, values, 10)
+            + table('選んだ11組が占める振幅の割合。本サイトの仮定に基づく計算です。' if ja else
+                    'Share of summed amplitudes captured by the selected 11 pairs under the stated assumptions.',
+                    ('一致数' if ja else 'Hits', *metrics), [[n, *v] for n, v in values]))
+
+
+def derivation(ja):
+    if ja:
+        return detail('順位と合計から最小値を求める方法',
+                      '<p>選んだ11組のうち、上位に入る数を h とします。上位11組の合計を78%、残る34組を22%と置きます。両群の中で無作為に選ぶと、期待値は 78 × h / 11 ＋ 22 × (11 − h) / 34 です。以下、数値の単位は合計に対する%です。</p>'
+                      '<p>選んだ下位の組の合計を y とします。選ばずに残った下位の組は 23 ＋ h 組で、平均は (22 − y) / (23 ＋ h) です。選んだ上位 h 組はどれもこの平均以上です。したがって、選んだ全体の合計は h × (22 − y) / (23 ＋ h) ＋ y 以上です。y が0のとき、この下限は最も小さくなります。</p>'
+                      '<p>さらに、1組の上限を c とすれば、上位の取りこぼしは最大でも (11 − h) × c です。二つの条件から得る最小値は <strong>22 × h / (23 ＋ h) と 78 − (11 − h) × c の大きい方</strong>です。上限を追加しない列では c を100とします。</p>'
+                      '<p>45個の重みを大きい順に並べ、二つの群の合計を固定して線形計画法でも検算しました。同順位と重み0を許したときの最小値です。重みがすべて異なる正の値なら、この端に近づけます。78%は原著の丸めた値を固定した仮定です。</p>')
+    return detail('Derive the minimum from ranks and group totals',
+                  '<p>Let h of the 11 selections be true top pairs. Take the top 11 to account for 78% and the other 34 for 22%. Uniform draws within each group give an expected share of 78 × h / 11 + 22 × (11 − h) / 34, in percent of the total.</p>'
+                  '<p>Let y be the share from selected lower pairs. The 23 + h unselected lower pairs average (22 − y) / (23 + h). Every selected top pair reaches at least that average. The selected share is therefore at least h × (22 − y) / (23 + h) + y, smallest at y = 0.</p>'
+                  '<p>If each pair also has a cap c, missed top pairs carry at most (11 − h) × c. The minimum is <strong>the larger of 22 × h / (23 + h) and 78 − (11 − h) × c</strong>. Use c = 100 for the column with no further cap.</p>'
+                  '<p>We also minimized over 45 ordered weights by linear programming with the two totals fixed. This minimum allows ties and zeros. Strictly ordered positive weights can approach it. The calculation holds the paper’s rounded 78% fixed.</p>')
 
 
 sections = [
@@ -64,6 +96,22 @@ sections = [
               + tests(False)
               + f'<p>The table headings mention paired t-tests. The statistic column and the <a href="{code}#L240-L276">public test code</a> following the <a href="{code}#L178-L208">weighted correlation calculation</a> indicate Wilcoxon signed-rank tests. Applying the Benjamini–Hochberg procedure to the 12 p-values in Table 22 recovers the adjusted entries. Our recalculation starts at the adjustment step.</p>')
      + '<p>Shared variation survives averaging across recipients. This matters when filling in a missing recording. We test <a href="sampling.html">a formula separating similarity to the sender from similarity among recipients</a> on recorded activity in the same mouse.</p>'),
+    ('strength', '強い結合を一つ見逃すと、どれだけの重みが残るか',
+     'How much weight do we keep if we miss one strong connection?',
+     '<p>配線を読むとき、どの相手とつながるかに加え、その相手にどれだけ強く作用するかも知りたいところです。Cossellらは別のマウスの実験で、送り手の発火に続く受け手の電位変化を測りました。ここでは興奮性シナプス後電位の振幅を重みとします。[[COSSELL2015_STRENGTH]]</p>'
+     '<p><strong>原著の結果です。</strong> 図3では、視野のどこに反応するかを表す受容野を、受け手に合わせて位置や向きをそろえました。解析した結合45組のうち、振幅が大きい11組で全体の78%を占めました。複数の受け手にわたる集計です。[[COSSELL2015_STRENGTH]]</p>'
+     '<p><strong>本サイトの試算です。</strong> 配線から優先して調べる11組を選び、上位11組のうち10組を当てたとします。各群の中で無作為に選べば、振幅の合計の平均71.6%を拾えます。ところが順位と群の合計だけを条件にすると、最小値は6.7%です。1組が占める割合に10%の上限を仮定すると、最小値は68.0%に上がります。</p>'
+     + weight_panel(True)
+     + '<p>6.7%は、見逃した1組に全体の約71.3%を集めた極端な配分で生じます。表の上限は感度を調べる仮定です。原著で観測された個々の振幅や、脳の機能が残る割合を表す数値とは区別します。</p>'
+     + derivation(True)
+     + '<p><strong>次に測る量です。</strong> 配線から選んだ相手と、候補から外れた相手の両方で振幅を測ります。上位の一致数が同じ二つの選び方で、拾えた振幅の合計と、別の刺激に対する電位の予測誤差を比べます。合計が近くても予測が分かれたら、到着時刻と受け手のどの枝に届くかを加えます。</p>',
+     '<p>Besides identifying a partner, we want to know how strongly it is affected. In a separate mouse study, Cossell and colleagues measured how the recipient’s voltage changed after a sender fired. Here the weight is the amplitude of the excitatory postsynaptic potential.[[COSSELL2015_STRENGTH]]</p>'
+     '<p><strong>Original observation.</strong> A receptive field describes where in the visual field a neuron responds. For Figure 3, the authors aligned receptive fields to the receiving neuron. The 11 largest amplitudes accounted for 78% of the sum across the 45 connected pairs analysed. The pairs were pooled across recipients.[[COSSELL2015_STRENGTH]]</p>'
+     '<p><strong>Our sensitivity analysis.</strong> Suppose we select 11 pairs from wiring and identify ten of the true top 11. Uniform selection within each group captures 71.6% of the summed amplitude on average. With just the ranks and group totals, the minimum is 6.7%. If each pair is capped at 10% of the sum, the minimum rises to 68.0%.</p>'
+     + weight_panel(False)
+     + '<p>The extreme 6.7% case concentrates about 71.3% in the one missed top pair. The caps are hypothetical. These numbers describe possible allocations of the sum. Individual recorded amplitudes and the fraction of brain function retained would require different evidence.</p>'
+     + derivation(False)
+     + '<p><strong>Next measurement.</strong> Measure amplitudes for both selected and excluded partners. For two rules with the same top-pair count, compare the summed amplitude captured and the voltage prediction error on new stimuli. If totals are close but predictions diverge, add arrival times and the receiving branch.</p>'),
     ('release', '148細胞を別の版で探す', 'Locate the 148 cells in a later release',
      '<p>本サイトでは補足表1の核の番号から、MICrONSの版1507で148細胞すべてを特定できました。高次視覚野の二つの区分で、ALからRLへ1細胞、RLからALへ7細胞の表記が変わります。V1とHVAに分けると全件で一致します。[[6TNZ57MZ]]</p>'
      '<p>原著で軸索全体をたどる対象だった84細胞のうち、版1507では57細胞に領域をまたぐ枝を優先する印が付きます。<a href="https://www.microns-explorer.org/manifests/mm3-proofreading">どの枝を調べたか</a>を記録した上で、<a href="partners.html">接続相手から活動を補う比較</a>へ進みます。</p>'

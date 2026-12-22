@@ -94,3 +94,20 @@
 .ex-notes article h3 a{text-decoration-thickness:1px;text-underline-offset:.24em}
 .ex-notes article h3 a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media print{.ex-notes article{break-inside:avoid}}
+
+/* The complete catalogue remains visible under the search results. */
+.ex-jump{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:620px){.ex-jump .button{flex:1 1 13rem;text-align:center}}
+.ex-notes small{display:block;color:var(--muted);font-variant-numeric:tabular-nums;word-spacing:.55em;margin-top:.7em}
+.ex-finder:not([hidden]){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;align-items:end;gap:14px 16px;margin:1.5rem 0;padding:clamp(16px,3vw,24px);background:var(--surface);border:1px solid var(--line-strong);border-radius:18px}
+.ex-finder label{display:grid;gap:8px;font-size:.91rem;font-weight:650;color:var(--ink);min-width:0}
+.ex-finder :is(input,select,button){font:400 1rem/1.35 var(--sans);color:var(--ink);min-width:0;width:100%;height:46px;padding:8px 11px;border:1px solid var(--control-border);background:var(--surface);border-radius:8px}
+.ex-finder button{cursor:pointer;background:var(--accent-subtle);font-weight:650;color:var(--accent)}
+.ex-finder :is(input,select,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ex-finder :is(p,ul){grid-column:1/-1;margin:0;padding:0;list-style:none}
+.ex-finder li{margin:0;padding:.65em 0;border-top:1px solid var(--line)}
+.ex-finder li,.ex-notes article h3{text-wrap:balance}
+.ex-finder li::before{display:none}
+.ex-finder [role=status]{font-size:.92rem;line-height:1.55;color:var(--muted)}
+@media(max-width:880px){.ex-finder:not([hidden]){grid-template-columns:minmax(0,1fr)}}
+@media print{.ex-finder:not([hidden]),.ex-jump{display:none}}

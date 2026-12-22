@@ -2,6 +2,7 @@
 import json
 from html import escape
 from pathlib import Path
+import re
 import runpy
 
 HERE = Path(__file__).resolve().parent
@@ -67,14 +68,29 @@ def detail(title, body):
 
 def install(page, section, pages):
     """A note exports a title, lead and an ordered list of paired sections."""
-    parts = {'data': data, 'table': table, 'compare': compare, 'run_links': run_links, 'detail': detail}
+    refs = json.loads((ROOT / 'content' / 'references.json').read_text(encoding='utf-8'))
+    tasks = {}
+
+    def record_links(lang, name, numbers, extra=''):
+        if tasks.setdefault(name, tuple(numbers)) != tuple(numbers):
+            raise ValueError(f'Task numbers differ between languages in {name}.')
+        return run_links(lang, name, numbers, extra)
+
+    parts = {'data': data, 'table': table, 'compare': compare, 'run_links': record_links, 'detail': detail}
     notes = {}
     for name in STUDIES + ('index',):
         note = runpy.run_path(str(HERE / (name + '.py')), init_globals={**parts, 'notes': notes})
         if name != 'index':
             notes[name] = {k: note[k] for k in ('title', 'lead')}
+            notes[name]['tasks'] = tasks[name]
+            ids = sorted({ref for part in note['sections'] for ref in re.findall(r'\[\[([A-Z0-9_]+)\]\]', part[3])})
+            notes[name]['sources'] = ' '.join(
+                ' '.join([refs[ref]['title'], refs[ref]['doi'], refs[ref]['author_display'][0],
+                          *refs[ref].get('search_aliases', ())]) for ref in ids)
         key = 'experiments/' + name
         page(key, *note['title'], *note['lead'], [section(*entry) for entry in note['sections']])
+        if 'intro' in note:
+            pages[key]['intro'] = dict(zip(('ja', 'en'), note['intro']))
         if 'takeaways' in note:
             pages[key]['takeaways'] = {lang: [row[n] for row in note['takeaways']]
                                        for n, lang in enumerate(('ja', 'en'))}

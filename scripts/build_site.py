@@ -52,13 +52,14 @@ NAV_GROUPS = [
         ('validation', '3. 検証', '3. Validation'), ('future', '4. 戦略', '4. Strategy'),
         ('action', '5. 実験案', '5. Experiments')]),
     ('hubs', 'データ・案件・文献', 'Data, projects & library', [
-        ('history', '達成率・年表', 'Score & History'), ('projects/index', 'プロジェクト', 'Projects'),
+        ('history', '達成率・年表', 'Score & History'), ('experiments/index', '実験ノート', 'Research notes'),
+        ('projects/index', 'プロジェクト', 'Projects'),
         ('resources', '文献', 'Library'), ('carboncopies', 'Carboncopies', 'Carboncopies')]),
     ('action', '研究に参加', 'Participate', [
         ('contribute/index', '参加する', 'Contribute')]),
 ]
 NAV = [item for _, _, _, items in NAV_GROUPS for item in items]
-NAV_CLASS = {'carboncopies': 'nav-drawer-only', 'contribute/index': 'nav-cta'}
+NAV_CLASS = {'carboncopies': 'nav-drawer-only', 'experiments/index': 'nav-drawer-only', 'contribute/index': 'nav-cta'}
 
 # The guided reading order shown as a stepper in each chapter hero and as a pager at its end.
 CHAPTER_FLOW = [

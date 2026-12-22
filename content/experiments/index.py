@@ -1,9 +1,15 @@
 """Bilingual catalogue of the site's reproducible analyses."""
+from html import escape
 from pathlib import Path
 import runpy
 
 links = runpy.run_path(str(Path(__file__).with_name('routes.py')))
 title = ('個体の脳を復元するための実験ノート', 'Research notes on reconstructing an individual brain')
+intro = (
+    '<nav class="ex-jump" aria-label="実験ノートの読み方"><a class="button" href="#find">課題や論文から探す</a>'
+    '<a class="button button-secondary" href="#compare">何を残すか比べる</a></nav>',
+    '<nav class="ex-jump" aria-label="Explore the research notes"><a class="button" href="#find">Find a task or paper</a>'
+    '<a class="button button-secondary" href="#compare">Compare what to keep</a></nav>')
 lead = (
     f'何を測り、何を保存すれば、元の個体の反応を予測できるでしょうか。全脳エミュレーションの12課題を、本サイトで公開資料から計算した{len(notes)}本のノートでたどります。',
     f'What should we measure and retain to predict the original individual’s responses? Explore 12 whole-brain emulation tasks through {len(notes)} analyses we ran on public sources.')
@@ -66,16 +72,61 @@ if sorted(members) != sorted(notes):
     raise ValueError('The research catalogue must include every study exactly once.')
 
 
+def finder(ja):
+    short = (('解像度と誤結合', '校正の時間と費用', '活動の計測', '同じ細胞の対応', '刺激と介入',
+              '学習と選択', '組織と分子の保存', '記憶の想起', '計算の速度と電力', '身体・状態の再開', '個体別の検証', '別の標本での検証')
+             if ja else
+             ('Resolution and false joins', 'Review time and cost', 'Record activity', 'Match the same cells',
+              'Stimuli and interventions', 'Learning and choice', 'Preserve tissue and molecules', 'Recall',
+              'Speed and energy', 'Body and restart', 'Individual checks', 'Tests in other samples'))
+    numbers = list(links['NOTES'])
+    options = ''.join(f'<option value="{k}">{k}　{label}</option>' for k, label in zip(numbers, short))
+    all_tasks, keyword, task, clear = (('すべての課題', '表題・概要・筆頭著者・DOI', '研究課題', '条件を消す') if ja else
+                                      ('All tasks', 'Title, overview, first author or DOI', 'Research task', 'Clear'))
+    placeholder = '例　発火、海馬、Ding' if ja else 'Try spikes, hippocampus or Ding'
+    prompt = ('<p>同じマウスでの<a href="partners.html">配線からの予測</a>と、同じハエでの<a href="transfer.html">配線を読み直した影響</a>を比べると、計測の優先順位を考えられます。<a href="#tasks">研究計画の番号順</a>でも読めます。</p>'
+              if ja else
+              '<p>Compare <a href="partners.html">prediction from wiring in one mouse</a> with <a href="transfer.html">reading the same fly wiring twice</a> to decide what to measure first. You can also browse <a href="#tasks">by research plan number</a>.</p>')
+    return (prompt + '<div class="ex-finder" data-note-search hidden data-no-terms="true" role="search">'
+            f'<label>{keyword}<input type="search" placeholder="{placeholder}" autocomplete="off"></label>'
+            f'<label>{task}<select><option value="">{all_tasks}</option>{options}</select></label>'
+            f'<button type="button">{clear}</button><p role="status" aria-live="polite"></p>'
+            '<ul hidden></ul></div>')
+
+
+def choices(ja):
+    if ja:
+        return ('<p>本サイトでは、同じ記録から二つの答えを作ってみます。片方は元の個体の情報を保ち、もう片方は一つだけ情報を取り替えます。差がどこに出るかで、次に残す情報を選びます。</p>'
+                + table('全脳を復元する前に試せる三つの比較',
+                        ('残す情報', '公開データから計算できた差', '次に確かめること'), [
+                            ('細胞の対応', '<a href="across.html#choice">同じマウスの41細胞</a>で、別の撮像で同じ細胞の記録が接続相手からの推定を上回るのは38例です。', '位置や視覚応答の特徴をそろえ、同じ細胞に戻る利点を測ります。'),
+                            ('突起の長さと太さの対応', '<a href="spines.html#shape">116個の突起</a>で、個別の抵抗の平均は109.7 MΩです。平均の形からは52.5 MΩになります。', '長さと断面積の対応を残すと、電流の予測が改善するか比べます。'),
+                            ('進行中の信号', '<a href="restart.html#queue">ハエの回路の再開</a>では、到着前の信号を外すと発火時刻が変わります。', '運動と感覚をつないだ状態でも、停止前の動きから連続して進めるかを試します。')])
+                + '<p>各行は別の系を扱います。これらを結ぶ実験では、ある個体で学習前後の応答を測り、刺激の一部を評価用に残します。保存した構造と状態でその個体への予測が改善したら、学習条件を替えて同じ差が残るかを調べます。差が縮むときは、細胞の対応、接触の形、時間のずれを順に戻して原因を探ります。</p>')
+    return ('<p>Start with two estimates from the same records. Keep information from the individual in one and replace a single element in the other. Where the estimates diverge helps decide what to preserve next.</p>'
+            + table('Three comparisons possible before whole-brain reconstruction',
+                    ('Information to retain', 'Difference measured on public data', 'Next test'), [
+                        ('Cell identity', 'For <a href="across.html#choice">41 cells in one mouse</a>, a separate recording of the same cell beats its recipients in 38 cases.', 'Match position and visual tuning to isolate the benefit of returning to the same cell.'),
+                        ('Paired dimensions', 'For <a href="spines.html#shape">116 spines</a>, the mean individual resistance is 109.7 MΩ. The mean shape gives 52.5 MΩ.', 'Test whether keeping length and cross section paired improves current prediction.'),
+                        ('Signals in transit', 'After <a href="restart.html#queue">a fly circuit restart</a>, omitting pending signals changes spike timing.', 'Test continuity of movement with sensory feedback from the body.')])
+            + '<p>Each row describes a separate system. To connect them, record one animal before and after learning and reserve some stimuli for evaluation. If retaining structure and state improves predictions for that individual, vary the learning condition. If the gain shrinks, restore cell identity, local geometry and timing in turn to locate the source.</p>')
+
+
 def entries(names, lang):
     value = []
     for name in names:
         content = notes[name]
-        value.append(f'<article><h3><a href="{name}.html">{content["title"][lang]}</a></h3>'
-                     f'<p>{content["lead"][lang]}</p></article>')
+        tags = ' '.join(content['tasks'])
+        source = escape(content['sources'], quote=True)
+        value.append(f'<article data-tasks="{tags}" data-sources="{source}"><h3><a href="{name}.html">{content["title"][lang]}</a></h3>'
+                     f'<p>{content["lead"][lang]}</p><small>{tags}</small></article>')
     return '<div class="ex-notes">' + ''.join(value) + '</div>'
 
 
 sections = [
+    ('find', '研究課題や論文から探す', 'Find notes by task or paper', finder(True), finder(False)),
+    ('compare', '元の個体から何を残すか', 'What to retain from the individual', choices(True), choices(False)),
+] + [
     (anchor, ja, en, '<p>' + jp + '</p>' + entries(names, 0), '<p>' + eng + '</p>' + entries(names, 1))
     for anchor, ja, en, jp, eng, names in groups
 ] + [

@@ -6874,8 +6874,8 @@
       "category": "同定・検証・逆問題",
       "publication_status": "peer_reviewed",
       "review_scope": {
-        "ja": "PMC著者版（PMC4843963）の本文・方法と図1の説明で、細胞の再同定、記録法、結合の分母と電位差の測定を確認しました。図像・元記録は再解析していません。",
-        "en": "Checked the PMC author manuscript (PMC4843963), including methods, results and the Fig. 1 caption, for cell matching, paired recordings, the connection denominator and potential amplitudes. Figure images and original recordings were not reanalysed."
+        "ja": "PMC著者版（PMC4843963）の本文・方法と図1〜3の説明を読み、細胞の対応、電位差、受容野の座標変換を確認しました。図3に対応する本文の45組、上位11組、78%が本サイトの試算の入力です。確認範囲は本文と図説明です。",
+        "en": "Read the PMC author manuscript (PMC4843963), including methods and captions to Figs. 1–3. Checked cell matching, voltage measurements and receptive field alignment. Our sensitivity analysis uses 45 pairs, the top 11 and 78% from the text for Fig. 3. Review was limited to text and captions."
       },
       "mentions": [
         {
@@ -6885,6 +6885,14 @@
         {
           "lang": "en",
           "url": "/progress.html#visual-cortex-wiring"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/targets.html#strength"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/targets.html#strength"
         }
       ]
     }

@@ -1,11 +1,14 @@
-"""Follow the identities and comparison units in Ding et al., Supplementary Tables 1, 2, 21 and 22.
+"""Compare the units in Ding et al. Tables 1, 2, 21 and 22 and Cossell et al. Fig. 3.
 
-The source workbook contains summary tests. The arithmetic below neither refits the
-author models nor constructs new p-values from the neurons.
+The Ding workbook supplies summary tests. A separate sensitivity calculation
+uses only the counts and rounded share in Cossell's text accompanying Fig. 3.
 """
+from fractions import Fraction
+
 import numpy as np
 import openpyxl
 import pandas as pd
+from scipy.optimize import linprog
 from scipy.stats import false_discovery_control
 
 from common import files, publish
@@ -97,7 +100,48 @@ def identify(paths, listed):
                 strategy=pd.crosstab(result.status, result.strategy_axon).to_dict("index"))
 
 
+def strength():
+    """How much EPSP amplitude can a shortlist capture, given its hit count?
+
+    The pooled, transformed receptive-field sample in Cossell et al. (2015),
+    doi:10.1038/nature14182, comprises 45 connected pairs. Their top 11 account
+    for a reported 78% of summed amplitudes. Treat it as a rounded input to a
+    hypothetical model. Neither the individual amplitudes nor the actual ranking
+    are inferred. The optional per-connection caps are illustrative assumptions.
+    """
+    n, top, share = 45, 11, Fraction(78, 100)
+    rest = 1 - share
+    caps = (Fraction(1), Fraction(15, 100), Fraction(10, 100))
+    # Check the closed form against a separate optimization over all 45 weights.
+    # For a fixed hit count the least favourable selection takes the smallest
+    # entries of each of the two descending blocks.
+    block = np.arange(n) < top
+    order = np.diff(np.eye(n), axis=0)
+    rows = []
+    for hits in range(top + 1):
+        misses = top - hits
+        chosen = np.zeros(n)
+        chosen[top - hits:top] = 1
+        chosen[n - misses:] = 1
+        assert int(chosen.sum()) == top and int(chosen[:top].sum()) == hits
+        mean = share * hits / top + rest * misses / (n - top)
+        # The omitted weak connections are bounded by the lightest strong one.
+        by_order = rest * hits / (n - top - misses)
+        bounds = []
+        for cap in caps:
+            lower = max(by_order, share - misses * cap)
+            lp = linprog(chosen, A_ub=order, b_ub=np.zeros(n - 1),
+                         A_eq=np.vstack([block, ~block]), b_eq=[float(share), float(rest)],
+                         bounds=(0, float(cap)), method="highs")
+            assert lp.success and abs(lp.fun - float(lower)) < 1e-9
+            assert 0 <= lower <= mean <= share
+            bounds.append(float(lower))
+        rows.append(dict(hits=hits, mean=float(mean), minimum=bounds))
+    return dict(pairs=n, top=top, share=float(share), caps=list(map(float, caps)), rows=rows)
+
+
 if __name__ == "__main__":
     inputs = files(__doc__, INPUTS)
     tabs = source(inputs)
-    publish(dict(mapping=identify(inputs, senders(tabs)), by_projection=compared(tabs)))
+    publish(dict(mapping=identify(inputs, senders(tabs)), by_projection=compared(tabs),
+                 strength=strength()))
