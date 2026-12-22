@@ -11,7 +11,9 @@ normalize_doi = MODULE['normalize_doi']
 validate_references = MODULE['validate_references']
 make_index = MODULE['make_index']
 REFS = json.loads((ROOT / 'content/references.json').read_text())
-PAGES = runpy.run_path(str(ROOT / 'content/site_content.py'))['PAGES']
+SITE = runpy.run_path(str(ROOT / 'content/site_content.py'))
+PAGES = SITE['PAGES']
+page_url = runpy.run_path(str(ROOT / 'content/paths.py'))['page_url']
 DATE = runpy.run_path(str(ROOT / 'content/edition.py'))['DATE']
 
 
@@ -55,7 +57,6 @@ class LiteratureIndexTests(unittest.TestCase):
         self.assertEqual(len(REFS), sum(index['counts']['by_category'].values()))
 
     def test_mentions_are_real_bilingual_page_sections(self):
-        page_url = runpy.run_path(str(ROOT / 'content/paths.py'))['page_url']
         page_for_url = {page_url(key, lang): key for key in PAGES for lang in ('ja', 'en')}
         for record in make_index(REFS, PAGES, DATE)['records']:
             self.assertEqual({'ja', 'en'}, {mention['lang'] for mention in record['mentions']})
@@ -69,10 +70,17 @@ class LiteratureIndexTests(unittest.TestCase):
     def test_project_examples_have_bilingual_citations(self):
         index = make_index(REFS, PAGES, DATE)
         urls = {m['url'] for rec in index['records'] for m in rec['mentions']}
-        for key in PAGES:
-            if key.startswith('projects/') and key != 'projects/index':
-                for prefix in ('/', '/ja/'):
-                    self.assertIn(prefix + key.removesuffix('index') + '#evidence-example', urls)
+        # Each registered project needs evidence on its overview. A nested page
+        # such as the player also needs citations if it presents an example.
+        overviews = {f"projects/{project['id']}/index" for project in SITE['PROJECTS']}
+        self.assertTrue(overviews)
+        examples = {key for key, page in PAGES.items() if key.startswith('projects/')
+                    and any(section['id'] == 'evidence-example' for section in page['sections'])}
+        self.assertLessEqual(overviews, examples)
+        for key in sorted(examples):
+            for lang in ('ja', 'en'):
+                with self.subTest(key=key, lang=lang):
+                    self.assertIn(page_url(key, lang) + '#evidence-example', urls)
 
     def test_index_output_matches_the_source(self):
         self.assertEqual(make_index(REFS, PAGES, DATE), json.loads((ROOT / 'data/literature-index.json').read_text()))

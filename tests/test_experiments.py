@@ -1,6 +1,7 @@
 """Offline checks for the public research notes. Source-data replay is separate."""
 from collections import Counter
 from html.parser import HTMLParser
+from itertools import combinations
 import json
 from pathlib import Path
 import re
@@ -193,6 +194,51 @@ class PublishedNotes(unittest.TestCase):
                 for group in ("within", "across"):
                     for score in row[field][group].values():
                         self.assertLessEqual(score["higher"] + score["lower"], row["complete"])
+
+    def test_manual_and_recorded_coverage_and_priorities(self):
+        pairs = load("across")
+        for key, row in pairs.items():
+            c = row["coverage"]
+            with self.subTest(scans=key):
+                missing = c["only_first"] + c["only_second"]
+                self.assertEqual(c["neither"], 0)
+                self.assertEqual(c["manual"], row["nuclei"] + missing)
+                self.assertEqual(c["both"], row["nuclei"])
+                self.assertEqual(c["unchanged"] + c["expanded"], row["senders"])
+                self.assertEqual(c["extra"], c["extra_sender"] + c["extra_recipients"])
+                self.assertEqual(c["manual_senders"], row["senders"] + c["extra"])
+                self.assertEqual(c["recorded_wins"], row["all_movies"]["across"]["same"]["lower"])
+                self.assertLessEqual(c["fixed_wins"], c["recorded_wins"])
+                self.assertLessEqual(c["recorded_wins"], c["fixed_wins"] + c["expanded"])
+                changed = c["expanded"] + c["extra"]
+                self.assertEqual(c["upper"], c["fixed_wins"] + changed)
+                ranks = c["priorities"]
+                affected = [k for e in ranks for k in e["for_senders"]]
+                self.assertEqual(len(affected), len(set(affected)))
+                self.assertEqual(len(affected), changed)
+                self.assertEqual(len({e["nucleus"] for e in ranks}), c["needed_nuclei"])
+                self.assertEqual(sum(e["needed_in"] == "first" for e in ranks), c["missing_first"])
+                self.assertEqual(sum(e["needed_in"] == "second" for e in ranks), c["missing_second"])
+                # Include nuclei incident to no selected edge when sampling at random.
+                gains = [len(e["for_senders"]) for e in ranks] + [0] * (missing - len(ranks))
+                self.assertEqual(len(gains), missing)
+                self.assertEqual(c["curve"][-1]["n"], missing)
+                for k, step in enumerate(c["curve"]):
+                    self.assertEqual(k, step["n"])
+                    self.assertEqual(step["prioritized"], c["unchanged"] + sum(sorted(gains, reverse=True)[:k]))
+                    self.assertLessEqual(step["uniform_mean"], step["prioritized"])
+                two = [c["unchanged"] + sum(g) for g in combinations(gains, 2)]
+                self.assertAlmostEqual(sum(two) / len(two), c["curve"][2]["uniform_mean"])
+                self.assertEqual(max(two), c["curve"][2]["prioritized"])
+                distribution = Counter(str(n - c["unchanged"]) for n in two)
+                self.assertEqual(dict(distribution), c["two_trace_gains"])
+        ac = pairs["4_7-8_5"]["coverage"]
+        self.assertEqual([ac[k] for k in ("manual", "only_first", "only_second", "both")], [458, 15, 17, 426])
+        self.assertEqual([ac[k] for k in ("unchanged", "expanded", "extra")], [35, 6, 3])
+        self.assertEqual((ac["fixed_wins"], ac["upper"]), (33, 42))
+        self.assertEqual([v["nucleus"] for v in ac["priorities"][:2]], [370005, 459990])
+        self.assertEqual(ac["two_trace_gains"], {"0": 300, "1": 125, "2": 60, "3": 10, "4": 1})
+        self.assertEqual(ac["curve"][2], {"n": 2, "prioritized": 39, "uniform_mean": 35.5625})
 
     def test_fly_inputs_are_never_counted_as_predictions(self):
         example = load("replay")

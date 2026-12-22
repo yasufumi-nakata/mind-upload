@@ -237,9 +237,15 @@ Pool all subsets at each size. Check the identity by enumerating subsets of eigh
 
 [日本語](https://mind-upload.com/ja/experiments/across.html) · [English](https://mind-upload.com/experiments/across.html) · [across.py](across.py) · [JSON](../data/experiments/across.json) · 170 files · 1,937.92 MB
 
-各撮像対に共通の核に限定し、配線と対照を固定して測定回を入れ替えます。
+手作業の対応表と配布された活動記録の列を照合します。両方に記録のある核で配線と対照を固定し、測定回を入れ替えます。さらに、片方の記録を補うとどの送り手で受け手がそろうかを数えます。
 
-Use the nuclei shared by each pair of scans. Keep anatomy and controls fixed while exchanging scans.
+[優先して調べる核](https://mind-upload.com/ja/experiments/across.html#priority)は、版1507の手作業の表で核番号と撮像を選び、細胞番号で校正対象の接続表に結び付けました。活動記録の列は配布版の units.csv から選びます。JSON の coverage にある priorities は、補う核と関係する送り手の対応です。各比較に必要な追加の核が一つであることを確認して、影響する比較が多い順に並べました。
+
+Match manual assignments to the released response columns. Swap scans while holding anatomy and controls fixed among nuclei with both traces. Count which sender comparisons could be completed by recovering a trace from just one scan.
+
+For [priority nuclei](https://mind-upload.com/experiments/across.html#priority), select nucleus IDs and scans from the release 1507 manual table, join roots to synapses from axons selected for proofreading, and look up response columns via the released units.csv. In the JSON, coverage.priorities maps each missing nucleus to the senders that need it. We verify one missing nucleus per incomplete comparison before ranking by the number of affected comparisons.
+
+[原資料の利用条件 / MICrONS source terms](https://www.microns-explorer.org/terms-and-conditions) · [引用方法 / Citation policy](https://www.microns-explorer.org/citation-policy)
 
 [The MICrONS Consortium (2025)](https://doi.org/10.1038/s41586-025-08790-w) · [Wang EY (2025)](https://doi.org/10.1038/s41586-025-08829-y) · [Ding Z (2025)](https://doi.org/10.1038/s41586-025-08840-3)
 

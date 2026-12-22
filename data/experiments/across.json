@@ -429,6 +429,74 @@
         "lost": 1,
         "gained": 1
       }
+    },
+    "coverage": {
+      "manual": 207,
+      "only_first": 1,
+      "only_second": 6,
+      "neither": 0,
+      "both": 200,
+      "partial_columns": 0,
+      "manual_pairs": 24,
+      "manual_contacts": 26,
+      "manual_senders": 8,
+      "unchanged": 8,
+      "expanded": 0,
+      "extra": 0,
+      "extra_sender": 0,
+      "extra_recipients": 0,
+      "recorded_wins": 8,
+      "fixed_wins": 8,
+      "upper": 8,
+      "needed_nuclei": 0,
+      "missing_first": 0,
+      "missing_second": 0,
+      "priorities": [],
+      "curve": [
+        {
+          "n": 0,
+          "prioritized": 8,
+          "uniform_mean": 8.0
+        },
+        {
+          "n": 1,
+          "prioritized": 8,
+          "uniform_mean": 8.0
+        },
+        {
+          "n": 2,
+          "prioritized": 8,
+          "uniform_mean": 8.0
+        },
+        {
+          "n": 3,
+          "prioritized": 8,
+          "uniform_mean": 8.0
+        },
+        {
+          "n": 4,
+          "prioritized": 8,
+          "uniform_mean": 8.0
+        },
+        {
+          "n": 5,
+          "prioritized": 8,
+          "uniform_mean": 8.0
+        },
+        {
+          "n": 6,
+          "prioritized": 8,
+          "uniform_mean": 8.0
+        },
+        {
+          "n": 7,
+          "prioritized": 8,
+          "uniform_mean": 8.0
+        }
+      ],
+      "two_trace_gains": {
+        "0": 21
+      }
     }
   },
   "4_7-8_5": {
@@ -861,6 +929,262 @@
         "lost": 2,
         "gained": 3
       }
+    },
+    "coverage": {
+      "manual": 458,
+      "only_first": 15,
+      "only_second": 17,
+      "neither": 0,
+      "both": 426,
+      "partial_columns": 1,
+      "manual_pairs": 163,
+      "manual_contacts": 182,
+      "manual_senders": 44,
+      "unchanged": 35,
+      "expanded": 6,
+      "extra": 3,
+      "extra_sender": 2,
+      "extra_recipients": 1,
+      "recorded_wins": 38,
+      "fixed_wins": 33,
+      "upper": 42,
+      "needed_nuclei": 7,
+      "missing_first": 4,
+      "missing_second": 3,
+      "priorities": [
+        {
+          "nucleus": 370005,
+          "needed_in": "first",
+          "is_sender": false,
+          "for_senders": [
+            298820,
+            298946
+          ]
+        },
+        {
+          "nucleus": 459990,
+          "needed_in": "first",
+          "is_sender": false,
+          "for_senders": [
+            224565,
+            460053
+          ]
+        },
+        {
+          "nucleus": 227782,
+          "needed_in": "second",
+          "is_sender": false,
+          "for_senders": [
+            294545
+          ]
+        },
+        {
+          "nucleus": 257756,
+          "needed_in": "first",
+          "is_sender": false,
+          "for_senders": [
+            298610
+          ]
+        },
+        {
+          "nucleus": 262868,
+          "needed_in": "second",
+          "is_sender": true,
+          "for_senders": [
+            262868
+          ]
+        },
+        {
+          "nucleus": 365335,
+          "needed_in": "first",
+          "is_sender": true,
+          "for_senders": [
+            365335
+          ]
+        },
+        {
+          "nucleus": 582408,
+          "needed_in": "second",
+          "is_sender": false,
+          "for_senders": [
+            583659
+          ]
+        }
+      ],
+      "curve": [
+        {
+          "n": 0,
+          "prioritized": 35,
+          "uniform_mean": 35.0
+        },
+        {
+          "n": 1,
+          "prioritized": 37,
+          "uniform_mean": 35.28125
+        },
+        {
+          "n": 2,
+          "prioritized": 39,
+          "uniform_mean": 35.5625
+        },
+        {
+          "n": 3,
+          "prioritized": 40,
+          "uniform_mean": 35.84375
+        },
+        {
+          "n": 4,
+          "prioritized": 41,
+          "uniform_mean": 36.125
+        },
+        {
+          "n": 5,
+          "prioritized": 42,
+          "uniform_mean": 36.40625
+        },
+        {
+          "n": 6,
+          "prioritized": 43,
+          "uniform_mean": 36.6875
+        },
+        {
+          "n": 7,
+          "prioritized": 44,
+          "uniform_mean": 36.96875
+        },
+        {
+          "n": 8,
+          "prioritized": 44,
+          "uniform_mean": 37.25
+        },
+        {
+          "n": 9,
+          "prioritized": 44,
+          "uniform_mean": 37.53125
+        },
+        {
+          "n": 10,
+          "prioritized": 44,
+          "uniform_mean": 37.8125
+        },
+        {
+          "n": 11,
+          "prioritized": 44,
+          "uniform_mean": 38.09375
+        },
+        {
+          "n": 12,
+          "prioritized": 44,
+          "uniform_mean": 38.375
+        },
+        {
+          "n": 13,
+          "prioritized": 44,
+          "uniform_mean": 38.65625
+        },
+        {
+          "n": 14,
+          "prioritized": 44,
+          "uniform_mean": 38.9375
+        },
+        {
+          "n": 15,
+          "prioritized": 44,
+          "uniform_mean": 39.21875
+        },
+        {
+          "n": 16,
+          "prioritized": 44,
+          "uniform_mean": 39.5
+        },
+        {
+          "n": 17,
+          "prioritized": 44,
+          "uniform_mean": 39.78125
+        },
+        {
+          "n": 18,
+          "prioritized": 44,
+          "uniform_mean": 40.0625
+        },
+        {
+          "n": 19,
+          "prioritized": 44,
+          "uniform_mean": 40.34375
+        },
+        {
+          "n": 20,
+          "prioritized": 44,
+          "uniform_mean": 40.625
+        },
+        {
+          "n": 21,
+          "prioritized": 44,
+          "uniform_mean": 40.90625
+        },
+        {
+          "n": 22,
+          "prioritized": 44,
+          "uniform_mean": 41.1875
+        },
+        {
+          "n": 23,
+          "prioritized": 44,
+          "uniform_mean": 41.46875
+        },
+        {
+          "n": 24,
+          "prioritized": 44,
+          "uniform_mean": 41.75
+        },
+        {
+          "n": 25,
+          "prioritized": 44,
+          "uniform_mean": 42.03125
+        },
+        {
+          "n": 26,
+          "prioritized": 44,
+          "uniform_mean": 42.3125
+        },
+        {
+          "n": 27,
+          "prioritized": 44,
+          "uniform_mean": 42.59375
+        },
+        {
+          "n": 28,
+          "prioritized": 44,
+          "uniform_mean": 42.875
+        },
+        {
+          "n": 29,
+          "prioritized": 44,
+          "uniform_mean": 43.15625
+        },
+        {
+          "n": 30,
+          "prioritized": 44,
+          "uniform_mean": 43.4375
+        },
+        {
+          "n": 31,
+          "prioritized": 44,
+          "uniform_mean": 43.71875
+        },
+        {
+          "n": 32,
+          "prioritized": 44,
+          "uniform_mean": 44.0
+        }
+      ],
+      "two_trace_gains": {
+        "0": 300,
+        "1": 125,
+        "2": 60,
+        "3": 10,
+        "4": 1
+      }
     }
   },
   "7_5-8_5": {
@@ -1292,6 +1616,116 @@
         "improved": 10,
         "lost": 1,
         "gained": 3
+      }
+    },
+    "coverage": {
+      "manual": 277,
+      "only_first": 6,
+      "only_second": 4,
+      "neither": 0,
+      "both": 267,
+      "partial_columns": 0,
+      "manual_pairs": 45,
+      "manual_contacts": 46,
+      "manual_senders": 17,
+      "unchanged": 14,
+      "expanded": 3,
+      "extra": 0,
+      "extra_sender": 0,
+      "extra_recipients": 0,
+      "recorded_wins": 16,
+      "fixed_wins": 13,
+      "upper": 16,
+      "needed_nuclei": 3,
+      "missing_first": 2,
+      "missing_second": 1,
+      "priorities": [
+        {
+          "nucleus": 393805,
+          "needed_in": "first",
+          "is_sender": false,
+          "for_senders": [
+            427914
+          ]
+        },
+        {
+          "nucleus": 429018,
+          "needed_in": "second",
+          "is_sender": false,
+          "for_senders": [
+            427884
+          ]
+        },
+        {
+          "nucleus": 589250,
+          "needed_in": "first",
+          "is_sender": false,
+          "for_senders": [
+            582210
+          ]
+        }
+      ],
+      "curve": [
+        {
+          "n": 0,
+          "prioritized": 14,
+          "uniform_mean": 14.0
+        },
+        {
+          "n": 1,
+          "prioritized": 15,
+          "uniform_mean": 14.3
+        },
+        {
+          "n": 2,
+          "prioritized": 16,
+          "uniform_mean": 14.6
+        },
+        {
+          "n": 3,
+          "prioritized": 17,
+          "uniform_mean": 14.9
+        },
+        {
+          "n": 4,
+          "prioritized": 17,
+          "uniform_mean": 15.2
+        },
+        {
+          "n": 5,
+          "prioritized": 17,
+          "uniform_mean": 15.5
+        },
+        {
+          "n": 6,
+          "prioritized": 17,
+          "uniform_mean": 15.8
+        },
+        {
+          "n": 7,
+          "prioritized": 17,
+          "uniform_mean": 16.1
+        },
+        {
+          "n": 8,
+          "prioritized": 17,
+          "uniform_mean": 16.4
+        },
+        {
+          "n": 9,
+          "prioritized": 17,
+          "uniform_mean": 16.7
+        },
+        {
+          "n": 10,
+          "prioritized": 17,
+          "uniform_mean": 17.0
+        }
+      ],
+      "two_trace_gains": {
+        "0": 21,
+        "1": 21,
+        "2": 3
       }
     }
   }

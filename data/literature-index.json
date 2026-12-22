@@ -519,6 +519,22 @@
         {
           "lang": "en",
           "url": "/experiments/across.html#exchange"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/across.html#coverage"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/across.html#coverage"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/across.html#priority"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/across.html#priority"
         }
       ]
     },
@@ -2482,6 +2498,14 @@
         {
           "lang": "en",
           "url": "/experiments/across.html#exchange"
+        },
+        {
+          "lang": "ja",
+          "url": "/ja/experiments/across.html#coverage"
+        },
+        {
+          "lang": "en",
+          "url": "/experiments/across.html#coverage"
         }
       ]
     },
