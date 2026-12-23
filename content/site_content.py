@@ -1123,7 +1123,12 @@ def project_cards(group_id, lang):
         url = project_url(project['id'], lang)
         subtitle = f'<p class="project-subtitle">{escape(text["subtitle"])}</p>' if text['subtitle'] != text['title'] else ''
         label = '詳細を読む' if lang == 'ja' else 'Read project overview'
-        cards.append(f'<article class="project-card" data-project="{project["id"]}"><p class="project-status">{escape(text["status"])}</p><h3><a href="{url}">{title}</a></h3>{subtitle}<p class="project-summary">{escape(text["summary"])}</p><div class="project-card-footer"><span>{escape(text["role"])}</span><a href="{url}" aria-label="{title} — {label}">{label}</a></div></article>')
+        play = ''
+        if project['id'] == 'engram':
+            play_label = 'ブラウザで遊ぶ →' if lang == 'ja' else 'Play in your browser →'
+            play_aria = play_label.rstrip(' →')
+            play = f'<a href="{url}play/" aria-label="{title} — {play_aria}">{play_label}</a>'
+        cards.append(f'<article class="project-card" data-project="{project["id"]}"><p class="project-status">{escape(text["status"])}</p><h3><a href="{url}">{title}</a></h3>{subtitle}<p class="project-summary">{escape(text["summary"])}</p><div class="project-card-footer"><span>{escape(text["role"])}</span><a href="{url}" aria-label="{title} — {label}">{label}</a>{play}</div></article>')
     return '<div class="project-grid">' + ''.join(cards) + '</div>'
 
 
@@ -1197,7 +1202,8 @@ def _home_intro(lang):
              '何を測るか、どこまで実証されたか、どう検証するかを、5章の順に読めます。',
              ('science.html', '第1章「何を測るか」から読む →'),
              [('progress.html', '2. 実証の到達点'), ('validation.html', '3. 検証の基準'),
-              ('future.html', '4. 2050年への戦略'), ('action.html', '5. 最初の実験')]),
+              ('future.html', '4. 2050年への戦略'), ('action.html', '5. 最初の実験'),
+              ('projects/engram/play/', '研究ゲーム「ENGRAM」をブラウザで遊ぶ')]),
             ('入口 02 · 研究者・開発者', '公開データで最初の実験を始める',
              'ハエの幼虫が翌日に何を選ぶか、個体の記録と他個体の平均を組み合わせて予測します。',
              ('action.html#odor-choice', '個体の記録で予測を試す →'),
@@ -1222,7 +1228,8 @@ def _home_intro(lang):
              'Five chapters, in order: what to measure, what has been demonstrated, and how to validate it.',
              ('science.html', 'Begin with Chapter 1: what to measure →'),
              [('progress.html', '2. Demonstrated evidence'), ('validation.html', '3. Validation criteria'),
-              ('future.html', '4. Strategy toward 2050'), ('action.html', '5. First experiments')]),
+              ('future.html', '4. Strategy toward 2050'), ('action.html', '5. First experiments'),
+              ('projects/engram/play/', 'Play the research game ENGRAM in your browser')]),
             ('Start 02 · Researchers and developers', 'Begin a first experiment with public data',
              'Predict a larva’s next-day choices by blending its own record with the average of other larvae.',
              ('action.html#odor-choice', 'Try predicting individual choices →'),
@@ -1287,8 +1294,8 @@ for project in PROJECTS:
     sections.append(s('evidence-example', title_ja, title_en, example_ja, example_en))
     if project['id'] == 'engram':
         sections.insert(0, s('play-in-browser', 'ブラウザで遊ぶ', 'Play in your browser',
-            '<p>インストールせずに，パソコンのブラウザで遊べます．日本語と英語に対応しています．</p><p><a class="button" href="/ja/projects/engram/play/">遊び方とゲームの入口</a></p>',
-            '<p>You can play in a desktop web browser without installing anything. The game is available in Japanese and English.</p><p><a class="button" href="/projects/engram/play/">How to play and start the game</a></p>'))
+            '<p>インストールせずに，パソコンのブラウザで遊べます．日本語と英語に対応しています．最初に約90 MBを読み込み，キーボードとマウスを使います．</p><p><a class="button" href="/ja/projects/engram/play/">遊び方とゲームの入口</a></p>',
+            '<p>You can play in a desktop web browser without installing anything. The game is available in Japanese and English. It loads about 90 MB the first time and needs a keyboard and a mouse.</p><p><a class="button" href="/projects/engram/play/">How to play and start the game</a></p>'))
     if project['id'] == 'theory':
         sections.append(s('formal-program', '理論的なマインドアップロード研究の形式化（Prove2Me）',
             'A formal program for theoretical mind uploading (Prove2Me)',
@@ -1322,17 +1329,33 @@ page('projects/engram/play/index', 'ENGRAMをブラウザで遊ぶ', 'Play ENGRA
      '研究・生活ゲーム「ENGRAM｜記憶をつなぐ研究所」を，インストールせずにパソコンのブラウザで遊べます．日本語と英語に対応しています．',
      'Play ENGRAM, a game about research and everyday life, in a desktop web browser without installing anything. The game is available in Japanese and English.', [
     s('play', 'ゲームを始める', 'Start the game',
+      '<p>遊ぶ前に，次の点をご確認ください．</p>'
+      '<ul>'
+      '<li><strong>ダウンロード容量：</strong>最初に約90 MBを読み込みます．</li>'
+      '<li><strong>読み込み時間：</strong>回線によっては，始まるまで数分かかります．読み込み中は進み具合のバーが表示されます．</li>'
+      '<li><strong>推奨環境：</strong>パソコンの新しい版のChrome・Edge・Firefoxです．WebGL 2が必要です．動作はChromeで確かめています．Safariでは確かめていません．スマートフォンとタブレットには対応していません．</li>'
+      '<li><strong>必要なもの：</strong>キーボードとマウスを使います．マウスで見回すには，ゲームの画面をクリックしてください．Escで解除できます．</li>'
+      '<li><strong>保存と言語：</strong>進行は，このブラウザの中に自動で保存されます．言語はタイトル画面の「English／日本語」で切り替えられます．</li>'
+      '</ul>'
       f'<p><a class="button" href="{ENGRAM_PLAY_JA}">ENGRAMを開く（日本語）</a></p>'
-      f'<p><a href="{ENGRAM_PLAY_EN}">英語で開く（English）</a></p>'
-      '<p>最初の読み込みは約90 MBです．WebGL 2に対応したパソコンのChrome・Edge・Firefox・Safariで遊べます．スマートフォンには対応していません．</p>'
-      '<p>進行は，このブラウザの中に自動で保存されます．言語はタイトル画面の「English／日本語」で切り替えられます．</p>',
+      f'<p><a href="{ENGRAM_PLAY_EN}">英語で開く（English）</a></p>',
+      '<p>Before you play, please check the following.</p>'
+      '<ul>'
+      '<li><strong>Download size:</strong> the game loads about 90 MB the first time.</li>'
+      '<li><strong>Loading time:</strong> depending on your connection, it can take a few minutes to start. A progress bar is shown while it loads.</li>'
+      '<li><strong>Recommended:</strong> a recent version of Chrome, Edge or Firefox on a desktop or laptop computer. WebGL 2 is required. We have tested the game in Chrome. It has not been tested in Safari. Phones and tablets are not supported.</li>'
+      '<li><strong>What you need:</strong> a keyboard and a mouse. To look around with the mouse, click the game screen. Press Esc to release the mouse.</li>'
+      '<li><strong>Saving and language:</strong> progress is saved automatically in this browser. Switch languages with “English / 日本語” on the title screen.</li>'
+      '</ul>'
       f'<p><a class="button" href="{ENGRAM_PLAY_EN}">Open ENGRAM (English)</a></p>'
-      f'<p><a href="{ENGRAM_PLAY_JA}">Open in Japanese (日本語)</a></p>'
-      '<p>The first load is about 90 MB. Use desktop Chrome, Edge, Firefox or Safari with WebGL 2. Phones are not supported.</p>'
-      '<p>Progress is saved automatically in this browser. Switch languages with “English / 日本語” on the title screen.</p>'),
+      f'<p><a href="{ENGRAM_PLAY_JA}">Open in Japanese (日本語)</a></p>'),
     s('controls', '操作', 'Controls',
-      '<ul><li>WASD：歩く</li><li>マウス：見回す（画面をクリックすると視点を操作できます）</li><li>E：使う</li><li>Tab：移動先</li><li>N：研究ノート</li><li>Esc：メニュー</li></ul>',
-      '<ul><li>WASD: walk</li><li>Mouse: look around (click the game to capture the mouse)</li><li>E: use</li><li>Tab: destinations</li><li>N: research notes</li><li>Esc: menu</li></ul>'),
+      '<p>ゲームのタイトル画面と，研究室の左下に出る一覧と同じです．</p>'
+      '<ul><li>WASD：歩く</li><li>マウス：見回す（ゲームの画面をクリックすると操作できます．Escで解除します）</li><li>E：使う</li><li>F：くわしい画面（作業台）を開く</li><li>G：持っている物を戻す</li><li>H：手順リストを開く・閉じる</li><li>Tab：移動先（一番上が今の目標です）</li><li>N：研究ノート</li><li>Esc：メニュー</li></ul>'
+      '<p>タイトル画面のメニューは，Tab・↑↓で選び，Enter・Spaceで決定できます．</p>',
+      '<p>These match the list on the title screen and in the lower left of the lab.</p>'
+      '<ul><li>WASD: walk</li><li>Mouse: look around (click the game screen to start; press Esc to release)</li><li>E: use</li><li>F: open details (the workbench)</li><li>G: put back what you are holding</li><li>H: show or hide the step list</li><li>Tab: destinations (the current goal is at the top)</li><li>N: research notes</li><li>Esc: menu</li></ul>'
+      '<p>On the title screen, choose with Tab or the arrow keys and press Enter or Space.</p>'),
     s('about-the-game', 'どんなゲームか', 'About the game',
       '<p>小さな研究所で，箱を運び，装置を配線し，脳波の記録を比べるところから始まります．</p>'
       '<p>12章を通じて，線虫やショウジョウバエ，マウス，ヒトの脳波へと研究が進みます．物語の後半では，作品の中の設定としてマインドアップロード後の暮らしを描きます．</p>',
