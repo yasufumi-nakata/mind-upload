@@ -45,20 +45,21 @@ TERMINOLOGY = runpy.run_path(str(ROOT / 'content/terms.py'))
 TERMS = TERMINOLOGY['TERMS']
 BASE = 'https://mind-upload.com'
 H = html.escape
-# Header navigation: the five-chapter guide, the data/project/library hubs, then one action.
+# Header navigation: the five-chapter guide, site sections, then one action.
 NAV_GROUPS = [
     ('guide', '基礎から順に読む', 'Core 5-chapter guide', [
         ('science', '1. 科学', '1. Science'), ('progress', '2. 到達点', '2. Evidence'),
         ('validation', '3. 検証', '3. Validation'), ('future', '4. 戦略', '4. Strategy'),
         ('action', '5. 実験案', '5. Experiments')]),
-    ('hubs', 'データ・案件・文献', 'Data, projects & library', [
+    ('hubs', '資料・プロジェクト・ゲーム', 'Resources, projects & game', [
         ('history', '達成率・年表', 'Score & History'), ('experiments/index', '実験ノート', 'Research notes'),
-        ('projects/index', 'プロジェクト', 'Projects'),
+        ('projects/index', 'プロジェクト', 'Projects'), ('projects/engram/play/index', 'ゲーム', 'Game'),
         ('resources', '文献', 'Library'), ('carboncopies', 'Carboncopies', 'Carboncopies')]),
     ('action', '研究に参加', 'Participate', [
         ('contribute/index', '参加する', 'Contribute')]),
 ]
 NAV = [item for _, _, _, items in NAV_GROUPS for item in items]
+NAV_KEYS = {k for k, _, _ in NAV}
 NAV_CLASS = {'carboncopies': 'nav-drawer-only', 'experiments/index': 'nav-drawer-only', 'contribute/index': 'nav-cta'}
 
 # The guided reading order shown as a stepper in each chapter hero and as a pager at its end.
@@ -385,7 +386,7 @@ def expand_body(body,lang):
     return re.sub(r'\{\{([a-z_]+)\}\}', lambda m: renderers[m[1]](lang) if m[1] in renderers else figure(m[1],lang),body)
 
 def nav_link(k, ja, en, key, lang, is_project, grouped):
-    current = k == key or (is_project and k == 'projects/index')
+    current = k == key or (is_project and key not in NAV_KEYS and k == 'projects/index')
     cls = NAV_CLASS.get(k) if grouped else None
     return (f'<a href="{page_url(k, lang)}"' + (f' class="{cls}"' if cls else '')
             + (' aria-current="page"' if current else '') + f'>{H(ja if lang == "ja" else en)}</a>')

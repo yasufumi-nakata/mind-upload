@@ -139,7 +139,7 @@ img,svg{max-width:100%}
 .nav-group{display:flex;align-items:center;gap:1px}
 .nav-group+.nav-group::before{content:"";flex:none;width:1px;height:18px;margin-inline:6px;background:var(--hero-line)}
 .nav-group-title{display:none}
-.primary-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;padding-inline:7px;border-radius:999px;
+.primary-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;padding-inline:6px;border-radius:999px;
   color:var(--hero-body);font-size:.82rem;font-weight:500;text-decoration:none;white-space:nowrap;transition:color .15s,background-color .15s}
 .primary-nav a.nav-drawer-only:not([aria-current="page"]){display:none}
 .primary-nav a:hover{background:rgba(255,255,255,.07);color:#fff}
@@ -475,7 +475,9 @@ ol.refs a.ref-link:hover{color:var(--accent);text-decoration-color:currentColor}
 ol.refs i{color:var(--muted)}
 
 /* ---------- home: the current position in the title card, then a bento of ways in ---------- */
-.hero-thesis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:48px 0 0}
+.hero-game{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:24px;color:var(--hero-body);font-size:.86rem}
+.hero-game .button,.hero-game .button:hover{background:var(--grad);color:var(--hero-cta-fg);padding-inline:18px}
+.hero-thesis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 0}
 .thesis-item{position:relative;min-width:0;padding:20px 22px 22px;border:1px solid var(--hero-line);border-radius:var(--radius);
   background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .thesis-item::before{content:"";position:absolute;inset:-1px;padding:1px;border-radius:inherit;pointer-events:none;
@@ -520,7 +522,7 @@ body[data-page="index"] .research-figure img{max-height:460px}
 @media (max-width:899.98px){
   .entry-doors{grid-template-columns:minmax(0,1fr)}
   .entry-door-primary{grid-row:auto}
-  .hero-thesis{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:36px}
+  .hero-thesis{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
   .thesis-item{padding:16px 18px}
 }
 
@@ -643,7 +645,8 @@ body[data-page="index"] .research-figure img{max-height:460px}
   .site-header+main>.ch-hero{padding-top:0}
   .ch-hero::before,.ch-hero::after,.ch-hero .badge::before,.thesis-item::before{display:none}
   .ch-hero h1{background:none;-webkit-text-fill-color:#111}
-  .ch-hero :is(h1,.lead,.badge,.ch-meta span,strong,a,.thesis-label,.thesis-item p){color:#111}
+  .ch-hero :is(h1,.lead,.badge,.ch-meta span,strong,a,.hero-game,.thesis-label,.thesis-item p){color:#111}
+  .hero-game .button{padding:0;background:none;box-shadow:none}
   .ch-hero .badge,.ch-meta span{padding:0;border:0;background:none}
   .thesis-item{border-color:#bbb;background:none}
   main>:not(.ch-hero){padding-inline:0}

@@ -1196,14 +1196,14 @@ def _home_intro(lang):
             ('次に確かめること',
              '同じ個体で、脳の配線と活動を学習の記録に結び付けます。<strong>どの匂いを覚えたか、翌日に何を選ぶか。</strong>両方を予測して、個体の記憶を復元するための手掛かりを絞ります。'),
         ]
+        play_label, play_device = 'ゲーム「ENGRAM」で遊ぶ', 'PCブラウザ用'
         label = '目的別の読み始め方'
         doors = [
             ('入口 01 · はじめての方', '基礎から全体像を順に読む',
              '何を測るか、どこまで実証されたか、どう検証するかを、5章の順に読めます。',
              ('science.html', '第1章「何を測るか」から読む →'),
              [('progress.html', '2. 実証の到達点'), ('validation.html', '3. 検証の基準'),
-              ('future.html', '4. 2050年への戦略'), ('action.html', '5. 最初の実験'),
-              ('projects/engram/play/', '研究ゲーム「ENGRAM」をブラウザで遊ぶ')]),
+              ('future.html', '4. 2050年への戦略'), ('action.html', '5. 最初の実験')]),
             ('入口 02 · 研究者・開発者', '公開データで最初の実験を始める',
              'ハエの幼虫が翌日に何を選ぶか、個体の記録と他個体の平均を組み合わせて予測します。',
              ('action.html#odor-choice', '個体の記録で予測を試す →'),
@@ -1222,14 +1222,14 @@ def _home_intro(lang):
             ('What to test next',
              'Link wiring, activity and learning in the same individual. <strong>Which odor did it learn, and what will it choose tomorrow?</strong> Predicting both helps identify the information needed to recover a particular memory.'),
         ]
+        play_label, play_device = 'Play ENGRAM', 'Desktop browsers only'
         label = 'Where to start, by purpose'
         doors = [
             ('Start 01 · New to the field', 'Read the whole picture from the foundations',
              'Five chapters, in order: what to measure, what has been demonstrated, and how to validate it.',
              ('science.html', 'Begin with Chapter 1: what to measure →'),
              [('progress.html', '2. Demonstrated evidence'), ('validation.html', '3. Validation criteria'),
-              ('future.html', '4. Strategy toward 2050'), ('action.html', '5. First experiments'),
-              ('projects/engram/play/', 'Play the research game ENGRAM in your browser')]),
+              ('future.html', '4. Strategy toward 2050'), ('action.html', '5. First experiments')]),
             ('Start 02 · Researchers and developers', 'Begin a first experiment with public data',
              'Predict a larva’s next-day choices by blending its own record with the average of other larvae.',
              ('action.html#odor-choice', 'Try predicting individual choices →'),
@@ -1239,6 +1239,11 @@ def _home_intro(lang):
              ('contribute/', 'Contribute with an agent or computer →'),
              [('resources.html#library', f'Reviewed literature and official web sources ({sources})')]),
         ]
+    game = (f'<div class="hero-game"><a class="button" href="{project_url("engram", lang)}play/" aria-describedby="game-device">'
+            '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M7 5h10c2.3 0 3.6 1.7 4 4l1 7a2.6 2.6 0 0 1-4.4 2.2L14.5 15h-5l-3.1 3.2A2.6 2.6 0 0 1 2 16l1-7c.4-2.3 1.7-4 4-4Z"/>'
+            '<path d="M5.5 10.5h4m-2-2v4m8-1h.1m2-2.5h.1"/></svg>'
+            f'{play_label}</a><span id="game-device">{play_device}</span></div>')
     items = ''.join(f'<div class="thesis-item"><span class="thesis-label">{name}</span><p>{text}</p></div>' for name, text in thesis)
     cards = []
     for i, (step, title, text, (href, cta), more) in enumerate(doors):
@@ -1247,7 +1252,7 @@ def _home_intro(lang):
                      f'<h2>{title}</h2><p>{text}</p>'
                      f'<p class="door-cta"><a class="button{"" if i == 0 else " button-secondary"}" href="{base}{href}">{cta}</a></p>'
                      f'<p class="door-sub">{links}</p></article>')
-    return (f'<div class="hero-thesis" data-no-terms="true">{items}</div>',
+    return (f'{game}<div class="hero-thesis" data-no-terms="true">{items}</div>',
             f'<div class="entry-doors" data-no-terms="true" role="group" aria-label="{label}">{"".join(cards)}</div>')
 
 
